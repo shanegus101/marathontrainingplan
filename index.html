@@ -1,0 +1,4219 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Elite Hybrid Training Program</title>
+
+ 
+
+<style>
+
+    :root {
+
+        --primary: #1a202c;
+
+        --accent-red: #e53e3e;
+
+        --accent-blue: #3182ce;
+
+        --accent-green: #38a169;
+
+        --accent-orange: #dd6b20;
+
+        --bg-color: #f4f6f8;
+
+        --card-bg: #ffffff;
+
+        --text-main: #2d3748;
+
+        --text-muted: #718096;
+
+        --border-color: #e2e8f0;
+
+    }
+
+ 
+
+    * {
+
+        box-sizing: border-box;
+
+    }
+
+ 
+
+    html {
+
+        scroll-behavior: smooth;
+
+    }
+
+ 
+
+    body {
+
+        margin: 0;
+
+        padding: 0;
+
+        font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+
+        background-color: var(--bg-color);
+
+        color: var(--text-main);
+
+        line-height: 1.6;
+
+    }
+
+ 
+
+    button,
+
+    select {
+
+        font: inherit;
+
+    }
+
+ 
+
+    button:focus-visible,
+
+    select:focus-visible {
+
+        outline: 3px solid rgba(49, 130, 206, 0.3);
+
+        outline-offset: 2px;
+
+    }
+
+ 
+
+    .container {
+
+        width: min(1150px, calc(100% - 40px));
+
+        margin: 0 auto;
+
+    }
+
+ 
+
+    .app-page {
+
+        display: none;
+
+        padding: 28px 0 60px;
+
+    }
+
+ 
+
+    .app-page.active {
+
+        display: block;
+
+    }
+
+ 
+
+    /* Navigation */
+
+ 
+
+    .app-nav {
+
+        position: sticky;
+
+        top: 0;
+
+        z-index: 1000;
+
+        color: #fff;
+
+        background: rgba(26, 32, 44, 0.98);
+
+        border-bottom: 4px solid var(--accent-red);
+
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+
+    }
+
+ 
+
+    .app-nav-inner {
+
+        width: min(1150px, calc(100% - 40px));
+
+        min-height: 68px;
+
+        margin: 0 auto;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: space-between;
+
+        gap: 20px;
+
+    }
+
+ 
+
+    .app-brand {
+
+        font-size: 13pt;
+
+        font-weight: 800;
+
+        letter-spacing: 0.6px;
+
+        text-transform: uppercase;
+
+    }
+
+ 
+
+    .app-tabs {
+
+        display: flex;
+
+        gap: 8px;
+
+    }
+
+ 
+
+    .app-tab {
+
+        appearance: none;
+
+        border: 1px solid #4a5568;
+
+        border-radius: 6px;
+
+        padding: 9px 14px;
+
+        color: #cbd5e0;
+
+        background: transparent;
+
+        font-size: 10pt;
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+        transition: 0.2s ease;
+
+    }
+
+ 
+
+    .app-tab:hover {
+
+        color: #fff;
+
+        border-color: #fff;
+
+    }
+
+ 
+
+    .app-tab.active {
+
+        color: #fff;
+
+        background: var(--accent-red);
+
+        border-color: var(--accent-red);
+
+    }
+
+ 
+
+    /* Shared page content */
+
+ 
+
+    header,
+
+    .planner-hero {
+
+        color: #fff;
+
+        background: var(--primary);
+
+        padding: 30px;
+
+        border-radius: 8px;
+
+        text-align: center;
+
+        border-bottom: 5px solid var(--accent-red);
+
+        margin-bottom: 30px;
+
+    }
+
+ 
+
+    header h1,
+
+    .planner-hero h1 {
+
+        margin: 0 0 10px;
+
+        font-size: clamp(24px, 4vw, 38px);
+
+        line-height: 1.2;
+
+        text-transform: uppercase;
+
+        letter-spacing: 1.5px;
+
+    }
+
+ 
+
+    header p,
+
+    .planner-hero p {
+
+        margin: 0;
+
+        color: #cbd5e0;
+
+        font-size: 12pt;
+
+    }
+
+ 
+
+    h2 {
+
+        color: var(--primary);
+
+        font-size: 18pt;
+
+        border-left: 6px solid var(--accent-red);
+
+        padding-left: 12px;
+
+        margin: 40px 0 20px;
+
+    }
+
+ 
+
+    h3 {
+
+        color: #4a5568;
+
+        font-size: 14pt;
+
+        margin: 25px 0 10px;
+
+    }
+
+ 
+
+    .card,
+
+    .step-card,
+
+    .session-detail {
+
+        background: var(--card-bg);
+
+        border: 1px solid var(--border-color);
+
+        border-radius: 8px;
+
+        padding: 20px;
+
+        margin-bottom: 25px;
+
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+
+    }
+
+ 
+
+    .callout {
+
+        background: #ebf8ff;
+
+        border-left: 4px solid var(--accent-blue);
+
+        padding: 15px;
+
+        margin: 20px 0;
+
+        border-radius: 4px;
+
+        font-size: 11pt;
+
+    }
+
+ 
+
+    .warning-callout {
+
+        color: #7b341e;
+
+        background: #fffaf0;
+
+        border-left: 4px solid var(--accent-orange);
+
+        padding: 14px;
+
+        margin: 18px 0;
+
+        border-radius: 4px;
+
+    }
+
+ 
+
+    .grid-2 {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 20px;
+
+    }
+
+ 
+
+    .table-scroll {
+
+        width: 100%;
+
+        overflow-x: auto;
+
+    }
+
+ 
+
+    table {
+
+        width: 100%;
+
+        border-collapse: collapse;
+
+        margin: 15px 0;
+
+        background: #fff;
+
+    }
+
+ 
+
+    th,
+
+    td {
+
+        border: 1px solid var(--border-color);
+
+        padding: 12px;
+
+        text-align: left;
+
+        font-size: 10pt;
+
+        vertical-align: top;
+
+    }
+
+ 
+
+    th {
+
+        color: #fff;
+
+        background: var(--primary);
+
+        font-weight: 600;
+
+    }
+
+ 
+
+    tr:nth-child(even) {
+
+        background: #f8fafc;
+
+    }
+
+ 
+
+    .chart-box {
+
+        background: #fff;
+
+        border: 1px solid var(--border-color);
+
+        border-radius: 8px;
+
+        padding: 20px;
+
+        margin-bottom: 25px;
+
+        text-align: center;
+
+        overflow-x: auto;
+
+    }
+
+ 
+
+    .chart-box svg {
+
+        max-width: 100%;
+
+    }
+
+ 
+
+    /* Calendar */
+
+ 
+
+    .calendar-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+
+        gap: 8px;
+
+        margin-top: 15px;
+
+    }
+
+ 
+
+    .calendar-grid.eight {
+
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+
+    }
+
+ 
+
+    .cal-day {
+
+        min-height: 90px;
+
+        padding: 10px;
+
+        background: #f7fafc;
+
+        border: 1px solid var(--border-color);
+
+        border-radius: 6px;
+
+        font-size: 9.5pt;
+
+    }
+
+ 
+
+    .cal-day-header {
+
+        color: var(--accent-blue);
+
+        font-weight: bold;
+
+        margin-bottom: 5px;
+
+        padding-bottom: 3px;
+
+        border-bottom: 1px solid #edf2f7;
+
+    }
+
+ 
+
+    .cal-badge {
+
+        display: inline-block;
+
+        padding: 2px 6px;
+
+        margin-top: 4px;
+
+        border-radius: 4px;
+
+        font-size: 8.5pt;
+
+        font-weight: bold;
+
+    }
+
+ 
+
+    .badge-lift {
+
+        color: #9b2c2c;
+
+        background: #fed7d7;
+
+    }
+
+ 
+
+    .badge-run {
+
+        color: #2b6cb0;
+
+        background: #ebf8ff;
+
+    }
+
+ 
+
+    .badge-tempo {
+
+        color: #22543d;
+
+        background: #c6f6d5;
+
+    }
+
+ 
+
+    .badge-long {
+
+        color: #9c4221;
+
+        background: #feebc8;
+
+    }
+
+ 
+
+    .badge-rest {
+
+        color: #4a5568;
+
+        background: #e2e8f0;
+
+    }
+
+ 
+
+    /* Planner */
+
+ 
+
+    .planner-hero {
+
+        text-align: left;
+
+    }
+
+ 
+
+    .planner-hero h1 {
+
+        text-transform: none;
+
+    }
+
+ 
+
+    .step-heading {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        margin-bottom: 18px;
+
+    }
+
+ 
+
+    .step-heading h2 {
+
+        border: 0;
+
+        margin: 0;
+
+        padding: 0;
+
+        font-size: 17pt;
+
+    }
+
+ 
+
+    .step-number {
+
+        width: 34px;
+
+        height: 34px;
+
+        flex: 0 0 34px;
+
+        display: grid;
+
+        place-items: center;
+
+        border-radius: 50%;
+
+        color: #fff;
+
+        background: var(--accent-red);
+
+        font-weight: 800;
+
+    }
+
+ 
+
+    .macrocycle-options {
+
+        display: grid;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 16px;
+
+    }
+
+ 
+
+    .selection-card,
+
+    .phase-button {
+
+        appearance: none;
+
+        width: 100%;
+
+        color: var(--text-main);
+
+        background: #fff;
+
+        border: 2px solid var(--border-color);
+
+        border-radius: 9px;
+
+        cursor: pointer;
+
+        text-align: left;
+
+        transition: 0.15s ease;
+
+    }
+
+ 
+
+    .selection-card {
+
+        padding: 18px;
+
+    }
+
+ 
+
+    .selection-card:hover,
+
+    .phase-button:hover {
+
+        border-color: var(--accent-blue);
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 6px 15px rgba(49, 130, 206, 0.1);
+
+    }
+
+ 
+
+    .selection-card.selected,
+
+    .phase-button.selected {
+
+        border-color: var(--accent-red);
+
+        background: #fff5f5;
+
+    }
+
+ 
+
+    .selection-card strong {
+
+        display: block;
+
+        color: var(--primary);
+
+        margin-bottom: 5px;
+
+        font-size: 12pt;
+
+    }
+
+ 
+
+    .selection-card span {
+
+        color: var(--text-muted);
+
+        font-size: 10pt;
+
+    }
+
+ 
+
+    .form-label {
+
+        display: block;
+
+        margin-bottom: 7px;
+
+        font-weight: 700;
+
+    }
+
+ 
+
+    .app-select {
+
+        width: min(100%, 440px);
+
+        padding: 11px 12px;
+
+        color: var(--text-main);
+
+        background: #fff;
+
+        border: 1px solid #cbd5e0;
+
+        border-radius: 6px;
+
+    }
+
+ 
+
+    .phase-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+
+        gap: 10px;
+
+    }
+
+ 
+
+    .phase-button {
+
+        min-height: 120px;
+
+        padding: 12px;
+
+        background: #f7fafc;
+
+    }
+
+ 
+
+    .phase-number {
+
+        display: block;
+
+        color: var(--accent-blue);
+
+        margin-bottom: 8px;
+
+        font-size: 9pt;
+
+        font-weight: 800;
+
+        text-transform: uppercase;
+
+    }
+
+ 
+
+    .phase-title {
+
+        display: block;
+
+        margin-top: 7px;
+
+        font-weight: 800;
+
+    }
+
+ 
+
+    .phase-subtitle,
+
+    .session-meta {
+
+        display: block;
+
+        color: var(--text-muted);
+
+        font-size: 9pt;
+
+        margin-top: 4px;
+
+    }
+
+ 
+
+    .session-detail {
+
+        display: none;
+
+        border-top: 5px solid var(--accent-blue);
+
+        padding: 24px;
+
+    }
+
+ 
+
+    .session-detail.visible {
+
+        display: block;
+
+    }
+
+ 
+
+    .session-heading {
+
+        display: flex;
+
+        justify-content: space-between;
+
+        align-items: flex-start;
+
+        gap: 15px;
+
+        margin-bottom: 15px;
+
+    }
+
+ 
+
+    .session-heading h2 {
+
+        border: 0;
+
+        margin: 0;
+
+        padding: 0;
+
+    }
+
+ 
+
+    .run-prescription {
+
+        padding: 25px;
+
+        margin: 18px 0;
+
+        text-align: center;
+
+        background: #ebf8ff;
+
+        border: 1px solid #bee3f8;
+
+        border-radius: 8px;
+
+    }
+
+ 
+
+    .run-distance {
+
+        color: var(--accent-blue);
+
+        font-size: clamp(34px, 7vw, 54px);
+
+        line-height: 1;
+
+        font-weight: 900;
+
+    }
+
+ 
+
+    .run-type {
+
+        margin-top: 9px;
+
+        font-size: 13pt;
+
+        font-weight: 700;
+
+    }
+
+ 
+
+    .progress-actions {
+
+        display: flex;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+
+        margin-top: 20px;
+
+    }
+
+ 
+
+    .action-button {
+
+        appearance: none;
+
+        border: 0;
+
+        border-radius: 6px;
+
+        padding: 10px 15px;
+
+        color: #fff;
+
+        background: var(--accent-blue);
+
+        font-weight: 700;
+
+        cursor: pointer;
+
+    }
+
+ 
+
+    .action-button.secondary {
+
+        color: var(--text-main);
+
+        background: #edf2f7;
+
+        border: 1px solid #cbd5e0;
+
+    }
+
+ 
+
+    .action-button:hover {
+
+        filter: brightness(0.94);
+
+    }
+
+ 
+
+    .saved-message {
+
+        color: #276749;
+
+        font-weight: 700;
+
+        margin-top: 12px;
+
+    }
+
+ 
+
+    /* Analytics summary */
+
+ 
+
+    .analytics-stat-grid {
+
+        display: grid;
+
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        gap: 15px;
+
+        margin-bottom: 25px;
+
+    }
+
+ 
+
+    .analytics-stat {
+
+        padding: 20px;
+
+        text-align: center;
+
+        background: #fff;
+
+        border: 1px solid var(--border-color);
+
+        border-radius: 8px;
+
+    }
+
+ 
+
+    .analytics-stat strong {
+
+        display: block;
+
+        color: var(--accent-blue);
+
+        font-size: 24pt;
+
+        line-height: 1.2;
+
+    }
+
+ 
+
+    .analytics-stat span {
+
+        color: var(--text-muted);
+
+        font-size: 9pt;
+
+        text-transform: uppercase;
+
+        letter-spacing: 0.6px;
+
+    }
+
+ 
+
+    @media (max-width: 850px) {
+
+        .calendar-grid,
+
+        .calendar-grid.eight {
+
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        }
+
+ 
+
+        .analytics-stat-grid {
+
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        }
+
+    }
+
+ 
+
+    @media (max-width: 700px) {
+
+        .container,
+
+        .app-nav-inner {
+
+            width: min(100% - 24px, 1150px);
+
+        }
+
+ 
+
+        .app-nav-inner {
+
+            padding: 10px 0;
+
+            flex-direction: column;
+
+        }
+
+ 
+
+        .app-brand {
+
+            text-align: center;
+
+        }
+
+ 
+
+        .app-tabs {
+
+            width: 100%;
+
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+        }
+
+ 
+
+        .app-tab {
+
+            padding: 9px 4px;
+
+        }
+
+ 
+
+        .grid-2,
+
+        .macrocycle-options {
+
+            grid-template-columns: 1fr;
+
+        }
+
+ 
+
+        .session-heading {
+
+            flex-direction: column;
+
+        }
+
+ 
+
+        header,
+
+        .planner-hero {
+
+            padding: 24px 18px;
+
+        }
+
+    }
+
+ 
+
+    @media (max-width: 430px) {
+
+        .analytics-stat-grid,
+
+        .calendar-grid,
+
+        .calendar-grid.eight {
+
+            grid-template-columns: 1fr;
+
+        }
+
+    }
+
+</style>
+
+</head>
+
+ 
+
+<body>
+
+ 
+
+<nav class="app-nav" aria-label="Primary navigation">
+
+    <div class="app-nav-inner">
+
+        <div class="app-brand">Elite Hybrid Training</div>
+
+ 
+
+        <div class="app-tabs">
+
+            <button class="app-tab" type="button" data-route="planner">
+
+                Planner
+
+            </button>
+
+            <button class="app-tab" type="button" data-route="analytics">
+
+                Analytics
+
+            </button>
+
+            <button class="app-tab" type="button" data-route="full">
+
+                Full Program
+
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+ 
+
+<main>
+
+    <!-- =====================================================
+
+         PLANNER PAGE
+
+         ===================================================== -->
+
+ 
+
+    <section id="page-planner" class="app-page">
+
+        <div class="container">
+
+            <div class="planner-hero">
+
+                <h1>What are you training today?</h1>
+
+                <p>
+
+                    Select your macrocycle, current program week, and rolling
+
+                    phase to open today's session.
+
+                </p>
+
+            </div>
+
+ 
+
+            <div class="step-card">
+
+                <div class="step-heading">
+
+                    <span class="step-number">1</span>
+
+                    <h2>Select your macrocycle</h2>
+
+                </div>
+
+ 
+
+                <div id="macrocycleOptions" class="macrocycle-options"></div>
+
+            </div>
+
+ 
+
+            <div id="weekStep" class="step-card" hidden>
+
+                <div class="step-heading">
+
+                    <span class="step-number">2</span>
+
+                    <h2>Select your program week</h2>
+
+                </div>
+
+ 
+
+                <label class="form-label" for="weekSelect">
+
+                    Current week
+
+                </label>
+
+ 
+
+                <select id="weekSelect" class="app-select"></select>
+
+ 
+
+                <div id="weekSummary" class="callout"></div>
+
+            </div>
+
+ 
+
+            <div id="phaseStep" class="step-card" hidden>
+
+                <div class="step-heading">
+
+                    <span class="step-number">3</span>
+
+                    <h2>Select today's rolling phase</h2>
+
+                </div>
+
+ 
+
+                <p style="color: var(--text-muted); margin-top: 0;">
+
+                    Continue to the next phase in sequence even if you miss a
+
+                    calendar day.
+
+                </p>
+
+ 
+
+                <div id="phaseGrid" class="phase-grid"></div>
+
+            </div>
+
+ 
+
+            <article
+
+                id="sessionDetail"
+
+                class="session-detail"
+
+                aria-live="polite"
+
+            ></article>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- =====================================================
+
+         ANALYTICS PAGE
+
+         ===================================================== -->
+
+ 
+
+    <section id="page-analytics" class="app-page">
+
+        <div class="container">
+
+            <header>
+
+                <h1>Program Analytics</h1>
+
+                <p>
+
+                    Periodization, lifting volume, and running progression
+
+                </p>
+
+            </header>
+
+ 
+
+            <div class="analytics-stat-grid">
+
+                <div class="analytics-stat">
+
+                    <strong>26</strong>
+
+                    <span>Program Weeks</span>
+
+                </div>
+
+                <div class="analytics-stat">
+
+                    <strong>2</strong>
+
+                    <span>Macrocycles</span>
+
+                </div>
+
+                <div class="analytics-stat">
+
+                    <strong>3</strong>
+
+                    <span>Lifting Blocks</span>
+
+                </div>
+
+                <div class="analytics-stat">
+
+                    <strong>26.2</strong>
+
+                    <span>Race Miles</span>
+
+                </div>
+
+            </div>
+
+ 
+
+            <div id="analyticsHost"></div>
+
+        </div>
+
+    </section>
+
+ 
+
+    <!-- =====================================================
+
+         FULL PROGRAM PAGE
+
+         ===================================================== -->
+
+ 
+
+    <section id="page-full" class="app-page">
+
+        <div class="container">
+
+ 
+
+            <header>
+
+                <h1>
+
+                    Elite Hybrid Training Program: Definitive Macrocycle 1 &amp; 2 Blueprint
+
+                </h1>
+
+                <p>
+
+                    Updated Muscle-Based Volume Distribution and Exact Weekly
+
+                    Running Mileage Progressions
+
+                </p>
+
+            </header>
+
+ 
+
+            <h2>1. Workout Block Warm-Up Protocols</h2>
+
+ 
+
+            <div class="grid-2">
+
+                <div class="card">
+
+                    <h3>Block A Warm-Up — Anterior &amp; Push</h3>
+
+                    <ul>
+
+                        <li>
+
+                            <strong>Mobility:</strong>
+
+                            Prying Squat Hold — 1 minute
+
+                        </li>
+
+                        <li>
+
+                            <strong>Dynamic:</strong>
+
+                            World's Greatest Stretch — 5 per side
+
+                        </li>
+
+                        <li>
+
+                            <strong>Upper Priming:</strong>
+
+                            Band Pull-Aparts — 2 × 15
+
+                        </li>
+
+                        <li>
+
+                            <strong>Block A Plyometric:</strong>
+
+                            Depth Drops to Broad Jump — 3 × 3. Focus on rapid
+
+                            deceleration and horizontal explosive transfer.
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+ 
+
+                <div class="card">
+
+                    <h3>Block B Warm-Up — Posterior &amp; Pull</h3>
+
+                    <ul>
+
+                        <li>
+
+                            <strong>Mobility:</strong>
+
+                            90/90 Hip Switches — 1 minute
+
+                        </li>
+
+                        <li>
+
+                            <strong>Dynamic:</strong>
+
+                            Inchworms with Push-Up — 5 reps
+
+                        </li>
+
+                        <li>
+
+                            <strong>Scapula Priming:</strong>
+
+                            Light-Band Face Pulls — 2 × 15
+
+                        </li>
+
+                        <li>
+
+                            <strong>Block B Plyometric:</strong>
+
+                            Broad Jumps with Stick Landing — 3 × 4. Emphasize
+
+                            posterior-chain loading and soft absorption.
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+ 
+
+            <div class="card">
+
+                <h3>
+
+                    Block C Warm-Up — Vertical Push, Unilateral &amp; Core
+
+                </h3>
+
+                <ul>
+
+                    <li>
+
+                        <strong>Mobility:</strong>
+
+                        Thoracic Foam Rolling and T-Spine Openers — 1 minute
+
+                    </li>
+
+                    <li>
+
+                        <strong>Dynamic:</strong>
+
+                        Lateral Lunges with Reach — 5 per side
+
+                    </li>
+
+                    <li>
+
+                        <strong>Core Activation:</strong>
+
+                        Dead Bugs — 2 × 10 per side
+
+                    </li>
+
+                    <li>
+
+                        <strong>Block C Plyometric:</strong>
+
+                        Single-Leg Lateral Pogo Hops — 3 × 20 seconds per leg.
+
+                        Build ankle stiffness and frontal-plane stability.
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+ 
+
+            <!-- This section is copied into the Analytics tab. -->
+
+            <div id="analyticsSource">
+
+                <h2>2. Visual Periodization &amp; Comparative Analytics</h2>
+
+ 
+
+                <div class="chart-box">
+
+                    <h3>Macro Timeline &amp; Volume Shift</h3>
+
+ 
+
+                    <svg
+
+                        width="100%"
+
+                        height="100"
+
+                        viewBox="0 0 800 100"
+
+                        role="img"
+
+                        aria-label="Macrocycle timeline"
+
+                    >
+
+                        <line
+
+                            x1="50"
+
+                            y1="45"
+
+                            x2="750"
+
+                            y2="45"
+
+                            stroke="#cbd5e0"
+
+                            stroke-width="6"
+
+                            stroke-linecap="round"
+
+                        />
+
+ 
+
+                        <rect
+
+                            x="50"
+
+                            y="32"
+
+                            width="220"
+
+                            height="26"
+
+                            fill="#e53e3e"
+
+                            rx="4"
+
+                        />
+
+ 
+
+                        <text
+
+                            x="160"
+
+                            y="49"
+
+                            fill="#fff"
+
+                            font-size="11"
+
+                            font-weight="bold"
+
+                            text-anchor="middle"
+
+                        >
+
+                            Macro 1: Hypertrophy — 8 Weeks
+
+                        </text>
+
+ 
+
+                        <rect
+
+                            x="280"
+
+                            y="32"
+
+                            width="470"
+
+                            height="26"
+
+                            fill="#3182ce"
+
+                            rx="4"
+
+                        />
+
+ 
+
+                        <text
+
+                            x="515"
+
+                            y="49"
+
+                            fill="#fff"
+
+                            font-size="11"
+
+                            font-weight="bold"
+
+                            text-anchor="middle"
+
+                        >
+
+                            Macro 2: Marathon Build &amp; Taper — 18 Weeks
+
+                        </text>
+
+ 
+
+                        <text
+
+                            x="50"
+
+                            y="86"
+
+                            fill="#718096"
+
+                            font-size="10"
+
+                        >
+
+                            Mid-September
+
+                        </text>
+
+ 
+
+                        <text
+
+                            x="270"
+
+                            y="86"
+
+                            fill="#718096"
+
+                            font-size="10"
+
+                        >
+
+                            Mid-November
+
+                        </text>
+
+ 
+
+                        <text
+
+                            x="750"
+
+                            y="86"
+
+                            fill="#718096"
+
+                            font-size="10"
+
+                            text-anchor="end"
+
+                        >
+
+                            May — Race Day
+
+                        </text>
+
+                    </svg>
+
+                </div>
+
+ 
+
+                <div class="grid-2">
+
+                    <div class="chart-box">
+
+                        <h3>Lifting Volume by Muscle Group</h3>
+
+                        <p style="font-size: 9pt; color: var(--text-muted);">
+
+                            Macrocycle 1 versus Macrocycle 2 direct working-set
+
+                            volume.
+
+                        </p>
+
+ 
+
+                        <svg
+
+                            width="100%"
+
+                            height="210"
+
+                            viewBox="0 0 420 210"
+
+                            role="img"
+
+                            aria-label="Lifting volume bar chart"
+
+                        >
+
+                            <line x1="40" y1="170" x2="400" y2="170" stroke="#cbd5e0" stroke-width="2"/>
+
+                            <line x1="40" y1="25" x2="40" y2="170" stroke="#cbd5e0" stroke-width="2"/>
+
+ 
+
+                            <line x1="40" y1="50" x2="400" y2="50" stroke="#edf2f7" stroke-dasharray="3,3"/>
+
+                            <line x1="40" y1="90" x2="400" y2="90" stroke="#edf2f7" stroke-dasharray="3,3"/>
+
+                            <line x1="40" y1="130" x2="400" y2="130" stroke="#edf2f7" stroke-dasharray="3,3"/>
+
+ 
+
+                            <text x="34" y="53" font-size="8" fill="#718096" text-anchor="end">12</text>
+
+                            <text x="34" y="93" font-size="8" fill="#718096" text-anchor="end">8</text>
+
+                            <text x="34" y="133" font-size="8" fill="#718096" text-anchor="end">4</text>
+
+                            <text x="34" y="173" font-size="8" fill="#718096" text-anchor="end">0</text>
+
+ 
+
+                            <rect x="61" y="100" width="14" height="70" fill="#e53e3e"/>
+
+                            <rect x="78" y="130" width="14" height="40" fill="#3182ce"/>
+
+                            <text x="76" y="188" font-size="8" text-anchor="middle">Quads</text>
+
+ 
+
+                            <rect x="126" y="100" width="14" height="70" fill="#e53e3e"/>
+
+                            <rect x="143" y="120" width="14" height="50" fill="#3182ce"/>
+
+                            <text x="141" y="188" font-size="8" text-anchor="middle">Glute/Ham</text>
+
+ 
+
+                            <rect x="198" y="80" width="14" height="90" fill="#e53e3e"/>
+
+                            <rect x="215" y="120" width="14" height="50" fill="#3182ce"/>
+
+                            <text x="213" y="188" font-size="8" text-anchor="middle">Push/Tri</text>
+
+ 
+
+                            <rect x="270" y="70" width="14" height="100" fill="#e53e3e"/>
+
+                            <rect x="287" y="110" width="14" height="60" fill="#3182ce"/>
+
+                            <text x="285" y="188" font-size="8" text-anchor="middle">Pull/Bi</text>
+
+ 
+
+                            <rect x="337" y="80" width="14" height="90" fill="#e53e3e"/>
+
+                            <rect x="354" y="110" width="14" height="60" fill="#3182ce"/>
+
+                            <text x="352" y="188" font-size="8" text-anchor="middle">Core</text>
+
+ 
+
+                            <rect x="235" y="12" width="9" height="9" fill="#e53e3e"/>
+
+                            <text x="249" y="20" font-size="8">Macro 1</text>
+
+ 
+
+                            <rect x="310" y="12" width="9" height="9" fill="#3182ce"/>
+
+                            <text x="324" y="20" font-size="8">Macro 2</text>
+
+                        </svg>
+
+                    </div>
+
+ 
+
+                    <div class="chart-box">
+
+                        <h3>Weekly Running Mileage Trend</h3>
+
+                        <p style="font-size: 9pt; color: var(--text-muted);">
+
+                            Base development, marathon build, taper, and race.
+
+                        </p>
+
+ 
+
+                        <svg
+
+                            width="100%"
+
+                            height="210"
+
+                            viewBox="0 0 420 210"
+
+                            role="img"
+
+                            aria-label="Running mileage trend chart"
+
+                        >
+
+                            <line x1="40" y1="170" x2="395" y2="170" stroke="#cbd5e0" stroke-width="2"/>
+
+                            <line x1="40" y1="25" x2="40" y2="170" stroke="#cbd5e0" stroke-width="2"/>
+
+ 
+
+                            <line x1="40" y1="50" x2="395" y2="50" stroke="#edf2f7" stroke-dasharray="3,3"/>
+
+                            <line x1="40" y1="90" x2="395" y2="90" stroke="#edf2f7" stroke-dasharray="3,3"/>
+
+                            <line x1="40" y1="130" x2="395" y2="130" stroke="#edf2f7" stroke-dasharray="3,3"/>
+
+ 
+
+                            <text x="34" y="53" font-size="8" fill="#718096" text-anchor="end">32 mi</text>
+
+                            <text x="34" y="93" font-size="8" fill="#718096" text-anchor="end">24 mi</text>
+
+                            <text x="34" y="133" font-size="8" fill="#718096" text-anchor="end">16 mi</text>
+
+                            <text x="34" y="173" font-size="8" fill="#718096" text-anchor="end">0</text>
+
+ 
+
+                            <polyline
+
+                                points="45,108 53,104 61,100 69,96 77,92 85,92 93,88 101,116"
+
+                                fill="none"
+
+                                stroke="#e53e3e"
+
+                                stroke-width="3"
+
+                            />
+
+ 
+
+                            <polyline
+
+                                points="112,92 126,86 140,82 154,78 168,74 182,70 196,66 210,60 224,56 238,52 252,48 266,44 280,40 294,40 308,56 322,70 336,98 350,134 364,170 382,66"
+
+                                fill="none"
+
+                                stroke="#3182ce"
+
+                                stroke-width="3"
+
+                            />
+
+ 
+
+                            <text x="45" y="188" font-size="7" text-anchor="middle">W1</text>
+
+                            <text x="101" y="188" font-size="7" text-anchor="middle">W8</text>
+
+                            <text x="112" y="188" font-size="7" text-anchor="middle">W9</text>
+
+                            <text x="238" y="188" font-size="7" text-anchor="middle">W18</text>
+
+                            <text x="308" y="188" font-size="7" text-anchor="middle">W22</text>
+
+                            <text x="350" y="188" font-size="7" text-anchor="middle">W24</text>
+
+                            <text x="382" y="188" font-size="7" text-anchor="middle">Race</text>
+
+ 
+
+                            <line x1="225" y1="14" x2="242" y2="14" stroke="#e53e3e" stroke-width="3"/>
+
+                            <text x="248" y="18" font-size="8">Macro 1</text>
+
+ 
+
+                            <line x1="310" y1="14" x2="327" y2="14" stroke="#3182ce" stroke-width="3"/>
+
+                            <text x="333" y="18" font-size="8">Macro 2</text>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+ 
+
+            <h2>
+
+                3. Macrocycle 1 Lifting Blocks — Hypertrophy Focus
+
+            </h2>
+
+ 
+
+            <div class="grid-2">
+
+                <div class="card">
+
+                    <h3>Macro 1 — Block A: Anterior &amp; Push</h3>
+
+ 
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Movement Category</th>
+
+                                    <th>Exercise</th>
+
+                                    <th>Sets</th>
+
+                                    <th>Reps</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr><td><strong>Squat</strong></td><td>Zercher Squat</td><td>2</td><td>6–10</td></tr>
+
+                                <tr><td><strong>Push</strong></td><td>Bench Press</td><td>2</td><td>6–9</td></tr>
+
+                                <tr><td><strong>Push</strong></td><td>Weighted Dip</td><td>2</td><td>8–12</td></tr>
+
+                                <tr><td><strong>Quadriceps Accessory</strong></td><td>Leg Extension</td><td>3</td><td>10–12</td></tr>
+
+                                <tr><td><strong>Triceps Accessory</strong></td><td>Overhead Rope Tricep Extension</td><td>3</td><td>8–12</td></tr>
+
+                                <tr><td><strong>Rotate</strong></td><td>Weighted Russian Twist</td><td>3</td><td>15–20/side</td></tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+ 
+
+                <div class="card">
+
+                    <h3>Macro 1 — Block B: Posterior &amp; Pull</h3>
+
+ 
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Movement Category</th>
+
+                                    <th>Exercise</th>
+
+                                    <th>Sets</th>
+
+                                    <th>Reps</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr><td><strong>Hinge</strong></td><td>Good Morning</td><td>2</td><td>6–9</td></tr>
+
+                                <tr><td><strong>Pull</strong></td><td>T-Bar Row</td><td>2</td><td>6–10</td></tr>
+
+                                <tr><td><strong>Pull</strong></td><td>Lat Pulldown</td><td>2</td><td>8–12</td></tr>
+
+                                <tr><td><strong>Glute/Hamstring Accessory</strong></td><td>45° Hyperextension</td><td>3</td><td>10–15</td></tr>
+
+                                <tr><td><strong>Biceps Accessory</strong></td><td>EZ Bar Bicep Curl</td><td>3</td><td>8–12</td></tr>
+
+                                <tr><td><strong>Upper Back Accessory</strong></td><td>Face Pull</td><td>3</td><td>12–15</td></tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+ 
+
+            <div class="card">
+
+                <h3>
+
+                    Macro 1 — Block C: Vertical Push, Unilateral &amp; Core
+
+                </h3>
+
+ 
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Movement Category</th>
+
+                                <th>Exercise</th>
+
+                                <th>Sets</th>
+
+                                <th>Reps</th>
+
+                                <th>Execution Notes</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr><td><strong>Push</strong></td><td>Overhead Press</td><td>2</td><td>6–9</td><td>Strict press; core braced.</td></tr>
+
+                            <tr><td><strong>Lunge</strong></td><td>Barbell Reverse Lunge</td><td>2</td><td>8–10/leg</td><td>Explode off the front heel.</td></tr>
+
+                            <tr><td><strong>Carry</strong></td><td>Overhead Carry</td><td>3</td><td>40–50 m</td><td>Heavy bells; ribs tucked.</td></tr>
+
+                            <tr><td><strong>Hamstring Accessory</strong></td><td>Lying Leg Curl</td><td>2</td><td>10–12</td><td>Controlled negative.</td></tr>
+
+                            <tr><td><strong>Rotate</strong></td><td>Woodchop</td><td>3</td><td>10–12/side</td><td>Rotational power.</td></tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+ 
+
+            <h2>
+
+                4. Macrocycle 2 Lifting Blocks — Marathon Build Taper
+
+            </h2>
+
+ 
+
+            <div class="grid-2">
+
+                <div class="card">
+
+                    <h3>Macro 2 — Block A: Anterior &amp; Push</h3>
+
+ 
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Movement Category</th>
+
+                                    <th>Exercise</th>
+
+                                    <th>Sets</th>
+
+                                    <th>Reps</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr><td><strong>Squat</strong></td><td>Goblet Squat — Joint-Friendly Load</td><td>1</td><td>8–10</td></tr>
+
+                                <tr><td><strong>Push</strong></td><td>Bench Press</td><td>1</td><td>6–8</td></tr>
+
+                                <tr><td><strong>Push</strong></td><td>Weighted Dip</td><td>1</td><td>8–10</td></tr>
+
+                                <tr><td><strong>Quadriceps Accessory</strong></td><td>Leg Extension</td><td>2</td><td>10–12</td></tr>
+
+                                <tr><td><strong>Triceps Accessory</strong></td><td>Overhead Rope Tricep Extension</td><td>2</td><td>10–12</td></tr>
+
+                                <tr><td><strong>Rotate</strong></td><td>Weighted Russian Twist</td><td>2</td><td>15/side</td></tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+ 
+
+                <div class="card">
+
+                    <h3>Macro 2 — Block B: Posterior &amp; Pull</h3>
+
+ 
+
+                    <div class="table-scroll">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Movement Category</th>
+
+                                    <th>Exercise</th>
+
+                                    <th>Sets</th>
+
+                                    <th>Reps</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr><td><strong>Hinge</strong></td><td>Good Morning — RPE 8 Cap</td><td>1</td><td>6–8</td></tr>
+
+                                <tr><td><strong>Pull</strong></td><td>T-Bar Row</td><td>1</td><td>6–8</td></tr>
+
+                                <tr><td><strong>Pull</strong></td><td>Lat Pulldown</td><td>1</td><td>8–10</td></tr>
+
+                                <tr><td><strong>Glute/Hamstring Accessory</strong></td><td>45° Hyperextension</td><td>2</td><td>10–12</td></tr>
+
+                                <tr><td><strong>Biceps Accessory</strong></td><td>EZ Bar Bicep Curl</td><td>2</td><td>10–12</td></tr>
+
+                                <tr><td><strong>Upper Back Accessory</strong></td><td>Face Pull</td><td>2</td><td>12–15</td></tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+ 
+
+            <div class="card">
+
+                <h3>
+
+                    Macro 2 — Block C: Vertical Push, Unilateral &amp; Core
+
+                </h3>
+
+ 
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Movement Category</th>
+
+                                <th>Exercise</th>
+
+                                <th>Sets</th>
+
+                                <th>Reps</th>
+
+                                <th>Execution Notes</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr><td><strong>Push</strong></td><td>Overhead Press</td><td>1</td><td>6–8</td><td>Preserve shoulder health.</td></tr>
+
+                            <tr><td><strong>Lunge</strong></td><td>Bodyweight Split Squat</td><td>1</td><td>10–12/leg</td><td>Protect knees during the run build.</td></tr>
+
+                            <tr><td><strong>Carry</strong></td><td>Farmer's Carry</td><td>2</td><td>40 m</td><td>Lower-impact core loading.</td></tr>
+
+                            <tr><td><strong>Hamstring Accessory</strong></td><td>Lying Leg Curl</td><td>2</td><td>10–12</td><td>Controlled negative.</td></tr>
+
+                            <tr><td><strong>Rotate</strong></td><td>Woodchop</td><td>2</td><td>10/side</td><td>Controlled rotation.</td></tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+ 
+
+            <h2>5. Rolling Cycle Calendar Views</h2>
+
+ 
+
+            <div class="callout">
+
+                <strong>Flexible Rolling Architecture:</strong>
+
+                Workouts flow sequentially regardless of the calendar day. If
+
+                a session is missed, resume with the next loop phase.
+
+            </div>
+
+ 
+
+            <h3>Macrocycle 1: 7-Phase Hypertrophy Loop</h3>
+
+ 
+
+            <div class="calendar-grid">
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 1</div>
+
+                    <span class="cal-badge badge-lift">Lift Block A</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 2</div>
+
+                    <span class="cal-badge badge-run">Easy Run</span>
+
+                    <div>Zone 2</div>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 3</div>
+
+                    <span class="cal-badge badge-lift">Lift Block B</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 4</div>
+
+                    <span class="cal-badge badge-rest">Active Rest</span>
+
+                    <div>Mobility</div>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 5</div>
+
+                    <span class="cal-badge badge-lift">Lift Block C</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 6</div>
+
+                    <span class="cal-badge badge-run">Easy Run</span>
+
+                    <div>Zone 2</div>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 7</div>
+
+                    <span class="cal-badge badge-long">Base Long Run</span>
+
+                </div>
+
+            </div>
+
+ 
+
+            <h3>Macrocycle 2: 8-Phase Marathon Build Loop</h3>
+
+ 
+
+            <div class="calendar-grid eight">
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 1</div>
+
+                    <span class="cal-badge badge-lift">Lift A</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 2</div>
+
+                    <span class="cal-badge badge-run">Base Run</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 3</div>
+
+                    <span class="cal-badge badge-tempo">Tempo Run</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 4</div>
+
+                    <span class="cal-badge badge-lift">Lift B</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 5</div>
+
+                    <span class="cal-badge badge-rest">Rest / Off</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 6</div>
+
+                    <span class="cal-badge badge-run">Base Run</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 7</div>
+
+                    <span class="cal-badge badge-lift">Lift C</span>
+
+                </div>
+
+ 
+
+                <div class="cal-day">
+
+                    <div class="cal-day-header">Phase 8</div>
+
+                    <span class="cal-badge badge-long">Long Run</span>
+
+                </div>
+
+            </div>
+
+ 
+
+            <h2>6. Complete Week-by-Week Running Schedules</h2>
+
+ 
+
+            <h3>Macrocycle 1: Hypertrophy &amp; Base Building</h3>
+
+ 
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Week</th>
+
+                            <th>Total Mileage</th>
+
+                            <th>Run Breakdown — Base, Base, Long</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr><td><strong>Week 1</strong></td><td>14 miles</td><td>(4, 4, 6)</td></tr>
+
+                        <tr><td><strong>Week 2</strong></td><td>15 miles</td><td>(4, 4, 7)</td></tr>
+
+                        <tr><td><strong>Week 3</strong></td><td>16 miles</td><td>(4, 5, 7)</td></tr>
+
+                        <tr><td><strong>Week 4</strong></td><td>17 miles</td><td>(5, 5, 7)</td></tr>
+
+                        <tr><td><strong>Week 5</strong></td><td>18 miles</td><td>(5, 5, 8)</td></tr>
+
+                        <tr><td><strong>Week 6</strong></td><td>18 miles</td><td>(5, 5, 8)</td></tr>
+
+                        <tr><td><strong>Week 7</strong></td><td>19 miles</td><td>(5.5, 5.5, 8)</td></tr>
+
+                        <tr><td><strong>Week 8 — Deload</strong></td><td>12 miles</td><td>(3, 3, 6)</td></tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+ 
+
+            <h3>Macrocycle 2: Marathon Build &amp; Taper</h3>
+
+ 
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Week</th>
+
+                            <th>Total Mileage</th>
+
+                            <th>Run Breakdown — Base, Tempo, Base, Long</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr><td><strong>Week 9</strong></td><td>18 miles</td><td>(3, 2, 3, 10)</td></tr>
+
+                        <tr><td><strong>Week 10</strong></td><td>19.5 miles</td><td>(4, 2.5, 3, 10)</td></tr>
+
+                        <tr><td><strong>Week 11</strong></td><td>20.5 miles</td><td>(4, 2.5, 3, 11)</td></tr>
+
+                        <tr><td><strong>Week 12</strong></td><td>21.5 miles</td><td>(4, 3, 3, 11.5)</td></tr>
+
+                        <tr><td><strong>Week 13</strong></td><td>22.5 miles</td><td>(4, 3.5, 3, 12)</td></tr>
+
+                        <tr><td><strong>Week 14</strong></td><td>23.5 miles</td><td>(3.5, 4, 3, 13)</td></tr>
+
+                        <tr><td><strong>Week 15</strong></td><td>24.5 miles</td><td>(3, 4.5, 3, 14)</td></tr>
+
+                        <tr><td><strong>Week 16</strong></td><td>26 miles</td><td>(3, 4.5, 3.5, 15)</td></tr>
+
+                        <tr><td><strong>Week 17</strong></td><td>27 miles</td><td>(3, 5, 3, 16)</td></tr>
+
+                        <tr><td><strong>Week 18</strong></td><td>28 miles</td><td>(3, 5, 3, 17)</td></tr>
+
+                        <tr><td><strong>Week 19</strong></td><td>29 miles</td><td>(3, 5, 3, 18)</td></tr>
+
+                        <tr><td><strong>Week 20</strong></td><td>30 miles</td><td>(3, 5, 3, 19)</td></tr>
+
+                        <tr><td><strong>Week 21</strong></td><td>31 miles</td><td>(3, 5, 3, 20)</td></tr>
+
+                        <tr><td><strong>Week 22</strong></td><td>32 miles</td><td>(3, 5, 3, 21)</td></tr>
+
+                        <tr><td><strong>Week 22 — Step-back</strong></td><td>27 miles</td><td>(3, 2, 0, 22)</td></tr>
+
+                        <tr><td><strong>Week 23</strong></td><td>22 miles</td><td>(3, 2, 2, 15)</td></tr>
+
+                        <tr><td><strong>Week 24</strong></td><td>16 miles</td><td>(3, 0, 3, 10)</td></tr>
+
+                        <tr><td><strong>Week 25</strong></td><td>8 miles</td><td>(5, 0, 3, 0)</td></tr>
+
+                        <tr><td><strong>Week 26</strong></td><td>Race</td><td>26.2 miles — Race Day</td></tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+ 
+
+        </div>
+
+    </section>
+
+</main>
+
+ 
+
+<script>
+
+(function () {
+
+    "use strict";
+
+ 
+
+    const warmups = {
+
+        A: {
+
+            title: "Block A Warm-Up — Anterior & Push",
+
+            items: [
+
+                ["Mobility", "Prying Squat Hold", "1 minute"],
+
+                ["Dynamic", "World's Greatest Stretch", "5 per side"],
+
+                ["Upper Priming", "Band Pull-Aparts", "2 × 15"],
+
+                [
+
+                    "Plyometric",
+
+                    "Depth Drops to Broad Jump",
+
+                    "3 × 3; use rapid deceleration and explosive transfer."
+
+                ]
+
+            ]
+
+        },
+
+        B: {
+
+            title: "Block B Warm-Up — Posterior & Pull",
+
+            items: [
+
+                ["Mobility", "90/90 Hip Switches", "1 minute"],
+
+                ["Dynamic", "Inchworms with Push-Up", "5 reps"],
+
+                ["Scapula Priming", "Light-Band Face Pulls", "2 × 15"],
+
+                [
+
+                    "Plyometric",
+
+                    "Broad Jumps with Stick Landing",
+
+                    "3 × 4; emphasize soft absorption."
+
+                ]
+
+            ]
+
+        },
+
+        C: {
+
+            title: "Block C Warm-Up — Vertical Push, Unilateral & Core",
+
+            items: [
+
+                [
+
+                    "Mobility",
+
+                    "Thoracic Foam Rolling and T-Spine Openers",
+
+                    "1 minute"
+
+                ],
+
+                ["Dynamic", "Lateral Lunges with Reach", "5 per side"],
+
+                ["Core Activation", "Dead Bugs", "2 × 10 per side"],
+
+                [
+
+                    "Plyometric",
+
+                    "Single-Leg Lateral Pogo Hops",
+
+                    "3 × 20 seconds per leg"
+
+                ]
+
+            ]
+
+        }
+
+    };
+
+ 
+
+    const liftBlocks = {
+
+        m1: {
+
+            A: {
+
+                title: "Macrocycle 1 — Block A: Anterior & Push",
+
+                note: "Hypertrophy focus. Complete the prescribed working sets to technical failure.",
+
+                exercises: [
+
+                    ["Squat", "Zercher Squat", "2", "6–10", ""],
+
+                    ["Push", "Bench Press", "2", "6–9", ""],
+
+                    ["Push", "Weighted Dip", "2", "8–12", ""],
+
+                    ["Quadriceps Accessory", "Leg Extension", "3", "10–12", ""],
+
+                    ["Triceps Accessory", "Overhead Rope Tricep Extension", "3", "8–12", ""],
+
+                    ["Rotate", "Weighted Russian Twist", "3", "15–20/side", ""]
+
+                ]
+
+            },
+
+            B: {
+
+                title: "Macrocycle 1 — Block B: Posterior & Pull",
+
+                note: "Hypertrophy focus. Complete the prescribed working sets to technical failure.",
+
+                exercises: [
+
+                    ["Hinge", "Good Morning", "2", "6–9", ""],
+
+                    ["Pull", "T-Bar Row", "2", "6–10", ""],
+
+                    ["Pull", "Lat Pulldown", "2", "8–12", ""],
+
+                    ["Glute/Hamstring Accessory", "45° Hyperextension", "3", "10–15", ""],
+
+                    ["Biceps Accessory", "EZ Bar Bicep Curl", "3", "8–12", ""],
+
+                    ["Upper Back Accessory", "Face Pull", "3", "12–15", ""]
+
+                ]
+
+            },
+
+            C: {
+
+                title: "Macrocycle 1 — Block C: Vertical Push, Unilateral & Core",
+
+                note: "Maintain clean technique as fatigue accumulates.",
+
+                exercises: [
+
+                    ["Push", "Overhead Press", "2", "6–9", "Strict press; core braced."],
+
+                    ["Lunge", "Barbell Reverse Lunge", "2", "8–10/leg", "Explode off the front heel."],
+
+                    ["Carry", "Overhead Carry", "3", "40–50 m", "Heavy bells; ribs tucked."],
+
+                    ["Hamstring Accessory", "Lying Leg Curl", "2", "10–12", "Controlled negative."],
+
+                    ["Rotate", "Woodchop", "3", "10–12/side", "Emphasize rotational power."]
+
+                ]
+
+            }
+
+        },
+
+        m2: {
+
+            A: {
+
+                title: "Macrocycle 2 — Block A: Anterior & Push",
+
+                note: "Reduced lifting volume supports the marathon build.",
+
+                exercises: [
+
+                    ["Squat", "Goblet Squat", "1", "8–10", "Use a lighter, joint-friendly load."],
+
+                    ["Push", "Bench Press", "1", "6–8", ""],
+
+                    ["Push", "Weighted Dip", "1", "8–10", ""],
+
+                    ["Quadriceps Accessory", "Leg Extension", "2", "10–12", ""],
+
+                    ["Triceps Accessory", "Overhead Rope Tricep Extension", "2", "10–12", ""],
+
+                    ["Rotate", "Weighted Russian Twist", "2", "15/side", ""]
+
+                ]
+
+            },
+
+            B: {
+
+                title: "Macrocycle 2 — Block B: Posterior & Pull",
+
+                note: "Keep hinge work at or below RPE 8.",
+
+                exercises: [
+
+                    ["Hinge", "Good Morning", "1", "6–8", "Do not exceed RPE 8."],
+
+                    ["Pull", "T-Bar Row", "1", "6–8", ""],
+
+                    ["Pull", "Lat Pulldown", "1", "8–10", ""],
+
+                    ["Glute/Hamstring Accessory", "45° Hyperextension", "2", "10–12", ""],
+
+                    ["Biceps Accessory", "EZ Bar Bicep Curl", "2", "10–12", ""],
+
+                    ["Upper Back Accessory", "Face Pull", "2", "12–15", ""]
+
+                ]
+
+            },
+
+            C: {
+
+                title: "Macrocycle 2 — Block C: Vertical Push, Unilateral & Core",
+
+                note: "Reduced impact and lower-body loading protect running quality.",
+
+                exercises: [
+
+                    ["Push", "Overhead Press", "1", "6–8", "Preserve shoulder health."],
+
+                    ["Lunge", "Bodyweight Split Squat", "1", "10–12/leg", "Protect the knees during the run build."],
+
+                    ["Carry", "Farmer's Carry", "2", "40 m", "Lower-impact core loading."],
+
+                    ["Hamstring Accessory", "Lying Leg Curl", "2", "10–12", "Controlled negative."],
+
+                    ["Rotate", "Woodchop", "2", "10/side", "Use controlled rotation."]
+
+                ]
+
+            }
+
+        }
+
+    };
+
+ 
+
+    const program = {
+
+        m1: {
+
+            name: "Macrocycle 1",
+
+            subtitle: "Hypertrophy and Base Building",
+
+            description: "An 8-week hypertrophy block with a 7-phase rolling loop.",
+
+            weeks: [
+
+                { key: "1", label: "Week 1", total: "14 miles", runs: [4, 4, 6] },
+
+                { key: "2", label: "Week 2", total: "15 miles", runs: [4, 4, 7] },
+
+                { key: "3", label: "Week 3", total: "16 miles", runs: [4, 5, 7] },
+
+                { key: "4", label: "Week 4", total: "17 miles", runs: [5, 5, 7] },
+
+                { key: "5", label: "Week 5", total: "18 miles", runs: [5, 5, 8] },
+
+                { key: "6", label: "Week 6", total: "18 miles", runs: [5, 5, 8] },
+
+                { key: "7", label: "Week 7", total: "19 miles", runs: [5.5, 5.5, 8] },
+
+                { key: "8", label: "Week 8 — Deload", total: "12 miles", runs: [3, 3, 6] }
+
+            ],
+
+            phases: [
+
+                { number: 1, type: "lift", title: "Lift Block A", block: "A" },
+
+                { number: 2, type: "run", title: "Easy Run", runIndex: 0, runStyle: "Zone 2" },
+
+                { number: 3, type: "lift", title: "Lift Block B", block: "B" },
+
+                { number: 4, type: "rest", title: "Active Rest", runStyle: "Mobility" },
+
+                { number: 5, type: "lift", title: "Lift Block C", block: "C" },
+
+                { number: 6, type: "run", title: "Easy Run", runIndex: 1, runStyle: "Zone 2" },
+
+                { number: 7, type: "run", title: "Base Long Run", runIndex: 2, runStyle: "Long aerobic run" }
+
+            ]
+
+        },
+
+ 
+
+        m2: {
+
+            name: "Macrocycle 2",
+
+            subtitle: "Marathon Build and CNS Taper",
+
+            description: "An 18-week marathon build using an 8-phase rolling loop.",
+
+            weeks: [
+
+                { key: "9", label: "Week 9", total: "18 miles", runs: [3, 2, 3, 10] },
+
+                { key: "10", label: "Week 10", total: "19.5 miles", runs: [4, 2.5, 3, 10] },
+
+                { key: "11", label: "Week 11", total: "20.5 miles", runs: [4, 2.5, 3, 11] },
+
+                { key: "12", label: "Week 12", total: "21.5 miles", runs: [4, 3, 3, 11.5] },
+
+                { key: "13", label: "Week 13", total: "22.5 miles", runs: [4, 3.5, 3, 12] },
+
+                { key: "14", label: "Week 14", total: "23.5 miles", runs: [3.5, 4, 3, 13] },
+
+                { key: "15", label: "Week 15", total: "24.5 miles", runs: [3, 4.5, 3, 14] },
+
+                { key: "16", label: "Week 16", total: "26 miles", runs: [3, 4.5, 3.5, 15] },
+
+                { key: "17", label: "Week 17", total: "27 miles", runs: [3, 5, 3, 16] },
+
+                { key: "18", label: "Week 18", total: "28 miles", runs: [3, 5, 3, 17] },
+
+                { key: "19", label: "Week 19", total: "29 miles", runs: [3, 5, 3, 18] },
+
+                { key: "20", label: "Week 20", total: "30 miles", runs: [3, 5, 3, 19] },
+
+                { key: "21", label: "Week 21", total: "31 miles", runs: [3, 5, 3, 20] },
+
+                { key: "22a", label: "Week 22", total: "32 miles", runs: [3, 5, 3, 21] },
+
+                {
+
+                    key: "22b",
+
+                    label: "Week 22 — Step-back",
+
+                    total: "27 miles",
+
+                    runs: [3, 2, 0, 22]
+
+                },
+
+                { key: "23", label: "Week 23", total: "22 miles", runs: [3, 2, 2, 15] },
+
+                { key: "24", label: "Week 24", total: "16 miles", runs: [3, 0, 3, 10] },
+
+                { key: "25", label: "Week 25", total: "8 miles", runs: [5, 0, 3, 0] },
+
+                {
+
+                    key: "26",
+
+                    label: "Week 26 — Race Week",
+
+                    total: "26.2-mile race",
+
+                    runs: [0, 0, 0, 26.2],
+
+                    raceWeek: true
+
+                }
+
+            ],
+
+            phases: [
+
+                { number: 1, type: "lift", title: "Lift Block A", block: "A" },
+
+                { number: 2, type: "run", title: "Base Run", runIndex: 0, runStyle: "Easy aerobic" },
+
+                { number: 3, type: "run", title: "Tempo Run", runIndex: 1, runStyle: "Tempo effort" },
+
+                { number: 4, type: "lift", title: "Lift Block B", block: "B" },
+
+                { number: 5, type: "rest", title: "Rest / Off", runStyle: "Full recovery" },
+
+                { number: 6, type: "run", title: "Base Run", runIndex: 2, runStyle: "Easy aerobic" },
+
+                { number: 7, type: "lift", title: "Lift Block C", block: "C" },
+
+                { number: 8, type: "run", title: "Long Run", runIndex: 3, runStyle: "Long aerobic run" }
+
+            ]
+
+        }
+
+    };
+
+ 
+
+    const pages = document.querySelectorAll(".app-page");
+
+    const tabs = document.querySelectorAll(".app-tab");
+
+    const macrocycleOptions = document.getElementById("macrocycleOptions");
+
+    const weekStep = document.getElementById("weekStep");
+
+    const weekSelect = document.getElementById("weekSelect");
+
+    const weekSummary = document.getElementById("weekSummary");
+
+    const phaseStep = document.getElementById("phaseStep");
+
+    const phaseGrid = document.getElementById("phaseGrid");
+
+    const sessionDetail = document.getElementById("sessionDetail");
+
+    const analyticsHost = document.getElementById("analyticsHost");
+
+ 
+
+    let analyticsLoaded = false;
+
+ 
+
+    function badge(type, title) {
+
+        let className = "badge-rest";
+
+ 
+
+        if (type === "lift") {
+
+            className = "badge-lift";
+
+        } else if (type === "run") {
+
+            className = title && title.toLowerCase().includes("tempo")
+
+                ? "badge-tempo"
+
+                : title && title.toLowerCase().includes("long")
+
+                    ? "badge-long"
+
+                    : "badge-run";
+
+        }
+
+ 
+
+        return (
+
+            '<span class="cal-badge ' +
+
+            className +
+
+            '">' +
+
+            (type === "rest" ? "Recovery" : type === "lift" ? "Lift" : "Run") +
+
+            "</span>"
+
+        );
+
+    }
+
+ 
+
+    function getRouteParts() {
+
+        const hash = window.location.hash.replace(/^#\/?/, "");
+
+ 
+
+        if (!hash) {
+
+            return ["planner"];
+
+        }
+
+ 
+
+        return hash.split("/").filter(Boolean);
+
+    }
+
+ 
+
+    function navigate(parts) {
+
+        window.location.hash = parts.join("/");
+
+    }
+
+ 
+
+    function getWeek(macrocycleId, weekKey) {
+
+        const macrocycle = program[macrocycleId];
+
+ 
+
+        if (!macrocycle) {
+
+            return null;
+
+        }
+
+ 
+
+        return macrocycle.weeks.find(function (week) {
+
+            return week.key === String(weekKey);
+
+        }) || macrocycle.weeks[0];
+
+    }
+
+ 
+
+    function setActivePage(route) {
+
+        pages.forEach(function (page) {
+
+            page.classList.toggle("active", page.id === "page-" + route);
+
+        });
+
+ 
+
+        tabs.forEach(function (tab) {
+
+            tab.classList.toggle("active", tab.dataset.route === route);
+
+        });
+
+ 
+
+        if (route === "analytics") {
+
+            loadAnalytics();
+
+        }
+
+ 
+
+        window.scrollTo(0, 0);
+
+    }
+
+ 
+
+    function loadAnalytics() {
+
+        if (analyticsLoaded) {
+
+            return;
+
+        }
+
+ 
+
+        const source = document.getElementById("analyticsSource");
+
+ 
+
+        if (source) {
+
+            const clone = source.cloneNode(true);
+
+            clone.removeAttribute("id");
+
+            analyticsHost.appendChild(clone);
+
+            analyticsLoaded = true;
+
+        }
+
+    }
+
+ 
+
+    function renderMacrocycleOptions(selectedId) {
+
+        macrocycleOptions.innerHTML = Object.keys(program).map(function (id) {
+
+            const macrocycle = program[id];
+
+ 
+
+            return (
+
+                '<button type="button" class="selection-card' +
+
+                (id === selectedId ? " selected" : "") +
+
+                '" data-macrocycle="' +
+
+                id +
+
+                '">' +
+
+                "<strong>" +
+
+                macrocycle.name +
+
+                ": " +
+
+                macrocycle.subtitle +
+
+                "</strong>" +
+
+                "<span>" +
+
+                macrocycle.description +
+
+                "</span>" +
+
+                "</button>"
+
+            );
+
+        }).join("");
+
+ 
+
+        macrocycleOptions.querySelectorAll("[data-macrocycle]").forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                const id = button.dataset.macrocycle;
+
+                const firstWeek = program[id].weeks[0];
+
+ 
+
+                navigate(["planner", id, firstWeek.key]);
+
+            });
+
+        });
+
+    }
+
+ 
+
+    function renderWeekSelector(macrocycleId, selectedWeekKey) {
+
+        const macrocycle = program[macrocycleId];
+
+ 
+
+        weekSelect.innerHTML = macrocycle.weeks.map(function (week) {
+
+            return (
+
+                '<option value="' +
+
+                week.key +
+
+                '"' +
+
+                (week.key === selectedWeekKey ? " selected" : "") +
+
+                ">" +
+
+                week.label +
+
+                " — " +
+
+                week.total +
+
+                "</option>"
+
+            );
+
+        }).join("");
+
+ 
+
+        weekStep.hidden = false;
+
+        renderWeekSummary(macrocycleId, selectedWeekKey);
+
+    }
+
+ 
+
+    function renderWeekSummary(macrocycleId, weekKey) {
+
+        const week = getWeek(macrocycleId, weekKey);
+
+        const breakdown = week.runs.map(function (distance) {
+
+            return distance + " mi";
+
+        }).join(" / ");
+
+ 
+
+        weekSummary.innerHTML =
+
+            "<strong>" +
+
+            week.label +
+
+            ":</strong> " +
+
+            week.total +
+
+            "<br><span>Run sequence: " +
+
+            breakdown +
+
+            "</span>";
+
+    }
+
+ 
+
+    function renderPhases(macrocycleId, selectedPhaseNumber) {
+
+        const macrocycle = program[macrocycleId];
+
+ 
+
+        phaseGrid.innerHTML = macrocycle.phases.map(function (phase) {
+
+            return (
+
+                '<button type="button" class="phase-button' +
+
+                (Number(selectedPhaseNumber) === phase.number ? " selected" : "") +
+
+                '" data-phase="' +
+
+                phase.number +
+
+                '">' +
+
+                '<span class="phase-number">Phase ' +
+
+                phase.number +
+
+                "</span>" +
+
+                badge(phase.type, phase.title) +
+
+                '<span class="phase-title">' +
+
+                phase.title +
+
+                "</span>" +
+
+                (phase.runStyle
+
+                    ? '<span class="phase-subtitle">' + phase.runStyle + "</span>"
+
+                    : "") +
+
+                "</button>"
+
+            );
+
+        }).join("");
+
+ 
+
+        phaseStep.hidden = false;
+
+ 
+
+        phaseGrid.querySelectorAll("[data-phase]").forEach(function (button) {
+
+            button.addEventListener("click", function () {
+
+                navigate([
+
+                    "planner",
+
+                    macrocycleId,
+
+                    weekSelect.value,
+
+                    button.dataset.phase
+
+                ]);
+
+            });
+
+        });
+
+    }
+
+ 
+
+    function renderPlanner(macrocycleId, weekKey, phaseNumber) {
+
+        renderMacrocycleOptions(macrocycleId);
+
+ 
+
+        sessionDetail.classList.remove("visible");
+
+        sessionDetail.innerHTML = "";
+
+ 
+
+        if (!program[macrocycleId]) {
+
+            weekStep.hidden = true;
+
+            phaseStep.hidden = true;
+
+            return;
+
+        }
+
+ 
+
+        const week = getWeek(macrocycleId, weekKey);
+
+ 
+
+        renderWeekSelector(macrocycleId, week.key);
+
+        renderPhases(macrocycleId, phaseNumber);
+
+ 
+
+        if (phaseNumber) {
+
+            renderSession(macrocycleId, week.key, Number(phaseNumber));
+
+        }
+
+    }
+
+ 
+
+    function renderSession(macrocycleId, weekKey, phaseNumber) {
+
+        const macrocycle = program[macrocycleId];
+
+        const week = getWeek(macrocycleId, weekKey);
+
+        const phase = macrocycle.phases.find(function (item) {
+
+            return item.number === phaseNumber;
+
+        });
+
+ 
+
+        if (!phase) {
+
+            return;
+
+        }
+
+ 
+
+        if (phase.type === "lift") {
+
+            renderLiftSession(macrocycleId, week, phase);
+
+        } else if (phase.type === "run") {
+
+            renderRunSession(macrocycleId, week, phase);
+
+        } else {
+
+            renderRecoverySession(macrocycleId, week, phase);
+
+        }
+
+ 
+
+        sessionDetail.classList.add("visible");
+
+ 
+
+        window.setTimeout(function () {
+
+            sessionDetail.scrollIntoView({
+
+                behavior: "smooth",
+
+                block: "start"
+
+            });
+
+        }, 50);
+
+    }
+
+ 
+
+    function renderLiftSession(macrocycleId, week, phase) {
+
+        const block = liftBlocks[macrocycleId][phase.block];
+
+        const warmup = warmups[phase.block];
+
+ 
+
+        const warmupRows = warmup.items.map(function (item) {
+
+            return (
+
+                "<tr>" +
+
+                "<td><strong>" + item[0] + "</strong></td>" +
+
+                "<td>" + item[1] + "</td>" +
+
+                "<td>" + item[2] + "</td>" +
+
+                "</tr>"
+
+            );
+
+        }).join("");
+
+ 
+
+        const exerciseRows = block.exercises.map(function (exercise) {
+
+            return (
+
+                "<tr>" +
+
+                "<td><strong>" + exercise[0] + "</strong></td>" +
+
+                "<td>" + exercise[1] + "</td>" +
+
+                "<td>" + exercise[2] + "</td>" +
+
+                "<td>" + exercise[3] + "</td>" +
+
+                "<td>" + (exercise[4] || "—") + "</td>" +
+
+                "</tr>"
+
+            );
+
+        }).join("");
+
+ 
+
+        sessionDetail.innerHTML =
+
+            '<div class="session-heading">' +
+
+                "<div>" +
+
+                    "<h2>" + block.title + "</h2>" +
+
+                    '<div class="session-meta">' +
+
+                        week.label +
+
+                        " · Rolling Phase " +
+
+                        phase.number +
+
+                    "</div>" +
+
+                "</div>" +
+
+                badge("lift", phase.title) +
+
+            "</div>" +
+
+ 
+
+            '<div class="callout"><strong>Training note:</strong> ' +
+
+                block.note +
+
+            "</div>" +
+
+ 
+
+            "<h3>" + warmup.title + "</h3>" +
+
+ 
+
+            '<div class="table-scroll">' +
+
+                "<table>" +
+
+                    "<thead><tr>" +
+
+                        "<th>Category</th>" +
+
+                        "<th>Movement</th>" +
+
+                        "<th>Prescription</th>" +
+
+                    "</tr></thead>" +
+
+                    "<tbody>" + warmupRows + "</tbody>" +
+
+                "</table>" +
+
+            "</div>" +
+
+ 
+
+            "<h3>Working Session</h3>" +
+
+ 
+
+            '<div class="table-scroll">' +
+
+                "<table>" +
+
+                    "<thead><tr>" +
+
+                        "<th>Category</th>" +
+
+                        "<th>Exercise</th>" +
+
+                        "<th>Sets</th>" +
+
+                        "<th>Reps</th>" +
+
+                        "<th>Notes</th>" +
+
+                    "</tr></thead>" +
+
+                    "<tbody>" + exerciseRows + "</tbody>" +
+
+                "</table>" +
+
+            "</div>" +
+
+ 
+
+            renderProgressActions(macrocycleId, week.key, phase.number);
+
+    }
+
+ 
+
+    function renderRunSession(macrocycleId, week, phase) {
+
+        const distance = week.runs[phase.runIndex];
+
+        const isRace =
+
+            macrocycleId === "m2" &&
+
+            week.raceWeek &&
+
+            phase.runIndex === 3;
+
+ 
+
+        let title = phase.title;
+
+        let distanceDisplay = distance + " miles";
+
+        let guidance = getRunGuidance(phase, isRace);
+
+ 
+
+        if (isRace) {
+
+            title = "Marathon Race Day";
+
+            distanceDisplay = "26.2 miles";
+
+        } else if (distance === 0) {
+
+            distanceDisplay = "No run";
+
+            guidance =
+
+                "No mileage is assigned to this run slot for " +
+
+                week.label +
+
+                ". Use the phase for rest, mobility, or an easy walk.";
+
+        }
+
+ 
+
+        sessionDetail.innerHTML =
+
+            '<div class="session-heading">' +
+
+                "<div>" +
+
+                    "<h2>" + title + "</h2>" +
+
+                    '<div class="session-meta">' +
+
+                        program[macrocycleId].name +
+
+                        " · " +
+
+                        week.label +
+
+                        " · Rolling Phase " +
+
+                        phase.number +
+
+                    "</div>" +
+
+                "</div>" +
+
+                badge("run", phase.title) +
+
+            "</div>" +
+
+ 
+
+            '<div class="run-prescription">' +
+
+                '<div class="run-distance">' + distanceDisplay + "</div>" +
+
+                '<div class="run-type">' + phase.runStyle + "</div>" +
+
+            "</div>" +
+
+ 
+
+            '<div class="callout"><strong>Session guidance:</strong> ' +
+
+                guidance +
+
+            "</div>" +
+
+ 
+
+            "<p><strong>Weekly target:</strong> " + week.total + "</p>" +
+
+ 
+
+            renderProgressActions(macrocycleId, week.key, phase.number);
+
+    }
+
+ 
+
+    function getRunGuidance(phase, isRace) {
+
+        if (isRace) {
+
+            return "Execute your race-day pacing, fueling, and hydration plan. Start conservatively and avoid exceeding planned effort early.";
+
+        }
+
+ 
+
+        if (phase.title.toLowerCase().includes("tempo")) {
+
+            return "Include an easy warm-up and cool-down within the listed mileage. Run the quality portion at a controlled, comfortably hard effort.";
+
+        }
+
+ 
+
+        if (phase.title.toLowerCase().includes("long")) {
+
+            return "Keep the effort primarily aerobic and conversational. Practice hydration and fueling as the run length increases.";
+
+        }
+
+ 
+
+        return "Run at an easy Zone 2 or conversational effort. Build aerobic fitness without compromising the next training phase.";
+
+    }
+
+ 
+
+    function renderRecoverySession(macrocycleId, week, phase) {
+
+        const activeRest = macrocycleId === "m1";
+
+ 
+
+        const items = activeRest
+
+            ? [
+
+                "20–30 minutes of easy walking or cycling",
+
+                "Hip, ankle, thoracic, and shoulder mobility",
+
+                "Light soft-tissue work if helpful",
+
+                "Avoid adding unscheduled high-intensity work"
+
+            ]
+
+            : [
+
+                "No formal training is required",
+
+                "Prioritize sleep, hydration, and nutrition",
+
+                "Use only gentle walking or mobility if desired",
+
+                "Review readiness before continuing to the next phase"
+
+            ];
+
+ 
+
+        sessionDetail.innerHTML =
+
+            '<div class="session-heading">' +
+
+                "<div>" +
+
+                    "<h2>" + phase.title + "</h2>" +
+
+                    '<div class="session-meta">' +
+
+                        program[macrocycleId].name +
+
+                        " · " +
+
+                        week.label +
+
+                        " · Rolling Phase " +
+
+                        phase.number +
+
+                    "</div>" +
+
+                "</div>" +
+
+                badge("rest", phase.title) +
+
+            "</div>" +
+
+ 
+
+            '<div class="callout"><strong>Recovery objective:</strong> ' +
+
+                (activeRest
+
+                    ? "Promote circulation and restore movement without generating meaningful fatigue."
+
+                    : "Allow fatigue to dissipate before the next training phase.") +
+
+            "</div>" +
+
+ 
+
+            "<h3>Recommended approach</h3>" +
+
+            "<ul>" +
+
+                items.map(function (item) {
+
+                    return "<li>" + item + "</li>";
+
+                }).join("") +
+
+            "</ul>" +
+
+ 
+
+            renderProgressActions(macrocycleId, week.key, phase.number);
+
+    }
+
+ 
+
+    function renderProgressActions(macrocycleId, weekKey, phaseNumber) {
+
+        return (
+
+            '<div class="progress-actions">' +
+
+                '<button type="button" class="action-button" ' +
+
+                    'data-save-progress="' +
+
+                    macrocycleId + "|" + weekKey + "|" + phaseNumber +
+
+                '">' +
+
+                    "Save as Current Phase" +
+
+                "</button>" +
+
+                '<button type="button" class="action-button secondary" data-next-phase>' +
+
+                    "Open Next Phase" +
+
+                "</button>" +
+
+            "</div>" +
+
+            '<div id="savedMessage" class="saved-message" aria-live="polite"></div>'
+
+        );
+
+    }
+
+ 
+
+    function attachSessionActions() {
+
+        const saveButton = sessionDetail.querySelector("[data-save-progress]");
+
+        const nextButton = sessionDetail.querySelector("[data-next-phase]");
+
+ 
+
+        if (saveButton) {
+
+            saveButton.addEventListener("click", function () {
+
+                localStorage.setItem(
+
+                    "eliteHybridCurrentPhase",
+
+                    saveButton.dataset.saveProgress
+
+                );
+
+ 
+
+                const message = document.getElementById("savedMessage");
+
+ 
+
+                if (message) {
+
+                    message.textContent = "Current phase saved on this device.";
+
+                }
+
+            });
+
+        }
+
+ 
+
+        if (nextButton) {
+
+            nextButton.addEventListener("click", function () {
+
+                const parts = getRouteParts();
+
+                const macrocycleId = parts[1];
+
+                const weekKey = parts[2];
+
+                const currentPhase = Number(parts[3]);
+
+                const phases = program[macrocycleId].phases;
+
+                const currentIndex = phases.findIndex(function (phase) {
+
+                    return phase.number === currentPhase;
+
+                });
+
+                const nextIndex = (currentIndex + 1) % phases.length;
+
+ 
+
+                navigate([
+
+                    "planner",
+
+                    macrocycleId,
+
+                    weekKey,
+
+                    phases[nextIndex].number
+
+                ]);
+
+            });
+
+        }
+
+    }
+
+ 
+
+    function applyRoute() {
+
+        const parts = getRouteParts();
+
+        const allowedRoutes = ["planner", "analytics", "full"];
+
+        const route = allowedRoutes.includes(parts[0])
+
+            ? parts[0]
+
+            : "planner";
+
+ 
+
+        setActivePage(route);
+
+ 
+
+        if (route === "planner") {
+
+            renderPlanner(parts[1], parts[2], parts[3]);
+
+            attachSessionActions();
+
+        }
+
+    }
+
+ 
+
+    tabs.forEach(function (tab) {
+
+        tab.addEventListener("click", function () {
+
+            navigate([tab.dataset.route]);
+
+        });
+
+    });
+
+ 
+
+    weekSelect.addEventListener("change", function () {
+
+        const parts = getRouteParts();
+
+        const macrocycleId = parts[1];
+
+ 
+
+        navigate(["planner", macrocycleId, weekSelect.value]);
+
+    });
+
+ 
+
+    window.addEventListener("hashchange", applyRoute);
+
+ 
+
+    if (!window.location.hash) {
+
+        const saved = localStorage.getItem("eliteHybridCurrentPhase");
+
+ 
+
+        if (saved) {
+
+            const savedParts = saved.split("|");
+
+ 
+
+            history.replaceState(
+
+                null,
+
+                "",
+
+                "#planner/" +
+
+                    savedParts[0] +
+
+                    "/" +
+
+                    savedParts[1] +
+
+                    "/" +
+
+                    savedParts[2]
+
+            );
+
+        } else {
+
+            history.replaceState(null, "", "#planner");
+
+        }
+
+    }
+
+ 
+
+    applyRoute();
+
+})();
+
+</script>
+
+ 
+
+</body>
+
+</html>
