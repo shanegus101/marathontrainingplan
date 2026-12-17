@@ -1548,6 +1548,37 @@
 
     }
 
+
+    .backup-panel {
+        background: var(--card-bg);
+        border: 1px solid #a0aec0;
+        border-left: 4px solid #2b6cb0;
+        border-radius: 8px;
+        margin: 16px auto 0;
+        padding: 12px 16px;
+    }
+    .backup-panel h2 { margin: 0 0 4px; font-size: 1.125rem; }
+    .backup-panel p { margin: 4px 0 10px; }
+    .backup-panel button {
+        min-height: 44px;
+        max-width: 100%;
+        border: 1px solid #2b6cb0;
+        border-radius: 6px;
+        padding: 8px 12px;
+        background: #2b6cb0;
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .backup-panel details { margin-top: 8px; }
+    .backup-panel summary {
+        cursor: pointer;
+        min-height: 44px;
+        display: list-item;
+        padding: 8px 0;
+    }
+    .backup-panel button:disabled { opacity: .65; cursor: wait; }
+
 </style>
 
 </head>
@@ -1595,6 +1626,19 @@
     </div>
 
 </nav>
+
+<section class="container backup-panel" aria-labelledby="legacyBackupTitle">
+    <h2 id="legacyBackupTitle">Back up your workouts</h2>
+    <p id="legacyBackupStatus" role="status">Looking for saved workouts on this device.</p>
+    <button type="button" id="legacyBackupExport" aria-describedby="legacyBackupStatus">Export Macrocycle 1 JSON</button>
+    <details>
+        <summary>Original app data</summary>
+        <p>This archive keeps the original workout records and resume position as stored by this app.</p>
+        <button type="button" id="legacyBackupRaw">Export original records</button>
+    </details>
+</section>
+
+
 
  
 
@@ -5822,6 +5866,313 @@
 
  
 
+
+<script>
+(() => {
+"use strict";
+const workoutHistory = (() => {
+    const FORMAT = "rolling-workout-backup";
+    const VERSION = 1;
+    const MAX_BACKUP_CHARS = 8 * 1024 * 1024;
+    const MAX_NOTE_CHARS = 1024 * 1024;
+    const MAX_WEIGHT_CHARS = 16 * 1024;
+    const EXERCISE_ALIASES = new Map([
+        ["ez-bar-bicep-curl", "ez-bar-curl"],
+        ["ez-bar-biceps-curl", "ez-bar-curl"],
+        ["overhead-rope-tricep-extension", "overhead-rope-triceps-extension"],
+        ["weighted-dips", "weighted-dip"]
+    ]);
+    const LEGACY_PHASES = [
+        null,
+        {
+            title: "Lift Block A",
+            type: "lift",
+            exercises: [
+                ["zercher-squat", "Zercher Squat"],
+                ["bench-press", "Bench Press"],
+                ["weighted-dip", "Weighted Dip"],
+                ["leg-extension", "Leg Extension"],
+                ["overhead-rope-triceps-extension", "Overhead Rope Tricep Extension"],
+                ["weighted-russian-twist", "Weighted Russian Twist"]
+            ]
+        },
+        { title: "Easy Run", type: "run", exercises: [] },
+        {
+            title: "Lift Block B",
+            type: "lift",
+            exercises: [
+                ["good-morning", "Good Morning"],
+                ["t-bar-row", "T-Bar Row"],
+                ["lat-pulldown", "Lat Pulldown"],
+                ["45-degree-hyperextension", "45° Hyperextension"],
+                ["ez-bar-curl", "EZ Bar Bicep Curl"],
+                ["face-pull", "Face Pull"]
+            ]
+        },
+        { title: "Active Rest", type: "rest", exercises: [] },
+        {
+            title: "Lift Block C",
+            type: "lift",
+            exercises: [
+                ["overhead-press", "Overhead Press"],
+                ["barbell-reverse-lunge", "Barbell Reverse Lunge"],
+                ["overhead-carry", "Overhead Carry"],
+                ["lying-leg-curl", "Lying Leg Curl"],
+                ["woodchop", "Woodchop"]
+            ]
+        },
+        { title: "Easy Run", type: "run", exercises: [] },
+        { title: "Base Long Run", type: "run", exercises: [] }
+    ];
+
+    function exerciseId(name) {
+        if (typeof name !== "string") throw new TypeError("Exercise name must be text.");
+        const slug = name.normalize("NFKD").toLowerCase()
+            .replace(/\p{Mark}/gu, "")
+            .replaceAll("°", "-degree")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "");
+        if (!slug) throw new TypeError("Exercise name must contain a letter or number.");
+        return EXERCISE_ALIASES.get(slug) ?? slug;
+    }
+
+    function isObject(value) {
+        return value !== null && typeof value === "object" &&
+            (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null);
+    }
+
+    function hasExactKeys(value, keys) {
+        return isObject(value) && Object.keys(value).length === keys.length &&
+            keys.every((key) => Object.hasOwn(value, key));
+    }
+
+    function isText(value, maxChars) {
+        return typeof value === "string" && value.length <= maxChars;
+    }
+
+    function isTimestamp(value) {
+        if (typeof value !== "string" || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(value)) {
+            return false;
+        }
+        const time = Date.parse(value);
+        return Number.isFinite(time) && new Date(time).toISOString() === value;
+    }
+
+    function exerciseEntry(name, weight, notes) {
+        return { name, weight, notes };
+    }
+
+    function legacyEntry(round, phase, savedAt, notes, exercises) {
+        return { block: "m1", round, phase, savedAt, title: LEGACY_PHASES[phase].title, notes, exercises };
+    }
+
+    function readLegacySession(raw, round, phase) {
+        if (!isText(raw, MAX_BACKUP_CHARS) || !raw) return null;
+        let source;
+        try {
+            source = JSON.parse(raw);
+        } catch {
+            return null;
+        }
+        const definition = LEGACY_PHASES[phase];
+        if (!isObject(source) || source.macrocycleId !== "m1" || source.weekKey !== String(round) ||
+            source.phaseNumber !== phase || source.phaseType !== definition.type ||
+            !isText(source.sessionNotes, MAX_NOTE_CHARS)) {
+            return null;
+        }
+        const exercises = {};
+        if (Array.isArray(source.exercises)) {
+            definition.exercises.forEach(([slug, name], index) => {
+                const exercise = source.exercises[index];
+                if (isObject(exercise) && isText(exercise.weight, MAX_WEIGHT_CHARS) &&
+                    isText(exercise.notes, MAX_NOTE_CHARS) && (exercise.weight || exercise.notes)) {
+                    exercises[slug] = exerciseEntry(name, exercise.weight, exercise.notes);
+                }
+            });
+        }
+        return legacyEntry(round, phase, isTimestamp(source.savedAt) ? source.savedAt : null, source.sessionNotes, exercises);
+    }
+
+    function readLegacy(storage) {
+        const entries = [];
+        for (let round = 1; round <= 8; round += 1) {
+            for (let phase = 1; phase < LEGACY_PHASES.length; phase += 1) {
+                const source = storage.getItem(`eliteHybridSession:m1:${round}:${phase}`);
+                const entry = readLegacySession(source, round, phase);
+                if (entry) entries.push(entry);
+            }
+        }
+        return entries;
+    }
+
+    function invalidBackup() {
+        return new Error("This file is not a supported workout backup.");
+    }
+
+    function validateLegacy(source) {
+        if (!Array.isArray(source) || source.length > 56) throw invalidBackup();
+        const seen = new Set();
+        return source.map((entry) => {
+            if (!hasExactKeys(entry, ["block", "round", "phase", "savedAt", "title", "notes", "exercises"]) ||
+                entry.block !== "m1" || !Number.isInteger(entry.round) || entry.round < 1 || entry.round > 8 ||
+                !Number.isInteger(entry.phase) || entry.phase < 1 || entry.phase >= LEGACY_PHASES.length ||
+                (entry.savedAt !== null && !isTimestamp(entry.savedAt)) ||
+                !isText(entry.notes, MAX_NOTE_CHARS) || !isObject(entry.exercises)) {
+                throw invalidBackup();
+            }
+
+            const definition = LEGACY_PHASES[entry.phase];
+            const key = `${entry.round}:${entry.phase}`;
+            if (entry.title !== definition.title || seen.has(key)) throw invalidBackup();
+            seen.add(key);
+
+            const exercises = {};
+            for (const [slug, name] of definition.exercises) {
+                if (!Object.hasOwn(entry.exercises, slug)) continue;
+                const exercise = entry.exercises[slug];
+                if (!hasExactKeys(exercise, ["name", "weight", "notes"]) || exercise.name !== name ||
+                    !isText(exercise.weight, MAX_WEIGHT_CHARS) || !isText(exercise.notes, MAX_NOTE_CHARS)) {
+                    throw invalidBackup();
+                }
+                exercises[slug] = exerciseEntry(name, exercise.weight, exercise.notes);
+            }
+            if (Object.keys(exercises).length !== Object.keys(entry.exercises).length) throw invalidBackup();
+            return legacyEntry(entry.round, entry.phase, entry.savedAt, entry.notes, exercises);
+        }).sort((first, second) => (first.round - second.round) || (first.phase - second.phase));
+    }
+
+    function validateBackup(data, validatePreview) {
+        const legacy = validateLegacy(data.legacy);
+        if (data.preview === null) return { legacy, preview: null };
+        if (!isObject(data.preview) || typeof validatePreview !== "function") throw invalidBackup();
+        const preview = validatePreview(data.preview);
+        if (!isObject(preview)) throw invalidBackup();
+        return { legacy, preview };
+    }
+
+    function decodeBackup(text, validatePreview) {
+        if (!isText(text, MAX_BACKUP_CHARS)) throw invalidBackup();
+        let data;
+        try {
+            data = JSON.parse(text);
+        } catch {
+            throw invalidBackup();
+        }
+        if (!hasExactKeys(data, ["format", "version", "legacy", "preview"]) ||
+            data.format !== FORMAT || data.version !== VERSION) {
+            throw invalidBackup();
+        }
+        return validateBackup(data, validatePreview);
+    }
+
+    function encodeBackup(data, validatePreview) {
+        if (!hasExactKeys(data, ["legacy", "preview"])) throw invalidBackup();
+        const validated = validateBackup(data, validatePreview);
+        const text = JSON.stringify({ format: FORMAT, version: VERSION, ...validated });
+        if (text.length > MAX_BACKUP_CHARS) throw new Error("The workout backup is too large to export.");
+        return text;
+    }
+
+    return Object.freeze({ readLegacy, decodeBackup, encodeBackup, exerciseId, MAX_BACKUP_CHARS });
+})();
+
+const archiveButton = document.getElementById("legacyBackupExport");
+const rawButton = document.getElementById("legacyBackupRaw");
+const backupStatus = document.getElementById("legacyBackupStatus");
+const legacyPhasePattern = /^eliteHybridSession:(?:m1:[1-8]:[1-7]|m2:(?:9|1[0-9]|2[013456]|22a|22b):[1-8])$/;
+const emptyMessage = "No Macrocycle 1 workouts were found here. Open this update from the same Home Screen icon you used to log them.";
+
+function reportBackup(message) {
+    backupStatus.textContent = message;
+}
+
+function updateBackupCount() {
+    try {
+        const count = workoutHistory.readLegacy(window.localStorage).length;
+        reportBackup(count ? "Found " + count + " saved Macrocycle 1 sessions on this device." : emptyMessage);
+    } catch {
+        reportBackup("The browser did not allow access to this app's saved workouts.");
+    }
+}
+
+function collectOriginalRecords(storage) {
+    const records = [];
+    for (let index = 0; index < storage.length; index += 1) {
+        const key = storage.key(index);
+        if (key !== "eliteHybridCurrentPhase" && !legacyPhasePattern.test(key)) continue;
+        const value = storage.getItem(key);
+        if (value !== null) records.push({ key, value });
+    }
+    return records.sort((first, second) => first.key.localeCompare(second.key));
+}
+
+async function shareBackup(json, filename) {
+    const options = { type: "application/json" };
+    const backup = new File([json], filename, options);
+    try {
+        const shareData = { files: [backup] };
+        if (navigator.canShare?.(shareData) && typeof navigator.share === "function") {
+            await navigator.share(shareData);
+            return "shared";
+        }
+    } catch (error) {
+        if (error?.name === "AbortError") return "cancelled";
+    }
+
+    const url = URL.createObjectURL(backup);
+    const link = document.createElement("a");
+    try {
+        link.href = url;
+        link.download = filename;
+        document.body.append(link);
+        link.click();
+    } finally {
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+    }
+    return "downloaded";
+}
+
+async function exportBackup(originalRecords) {
+    archiveButton.disabled = true;
+    rawButton.disabled = true;
+    try {
+        const storage = window.localStorage;
+        if (originalRecords) {
+            const records = collectOriginalRecords(storage);
+            if (!records.some(record => legacyPhasePattern.test(record.key))) {
+                reportBackup("No original workout records were found in this app.");
+                return;
+            }
+            const json = JSON.stringify({ format: "elite-hybrid-original-storage", version: 1, records });
+            const result = await shareBackup(json, "elite-hybrid-original-records.json");
+            if (result !== "cancelled") reportBackup("Original records export ready. Check Files for the JSON.");
+        } else {
+            const legacy = workoutHistory.readLegacy(storage);
+            if (!legacy.length) {
+                reportBackup(emptyMessage);
+                return;
+            }
+            const json = workoutHistory.encodeBackup({ legacy, preview: null });
+            const result = await shareBackup(json, "elite-hybrid-macrocycle-1-backup.json");
+            if (result !== "cancelled") {
+                reportBackup("Exported " + legacy.length + " Macrocycle 1 sessions. Check Files for the JSON.");
+            }
+        }
+    } catch {
+        reportBackup("The backup could not be prepared. Try again from the original Home Screen icon.");
+    } finally {
+        archiveButton.disabled = false;
+        rawButton.disabled = false;
+    }
+}
+
+archiveButton.addEventListener("click", () => exportBackup(false));
+rawButton.addEventListener("click", () => exportBackup(true));
+updateBackupCount();
+
+})();
+</script>
 </body>
 
 </html>
