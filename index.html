@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; font-src data:; style-src 'sha256-6RqMBcFhyTuOYpXd3DV4q6Pw2TajHcolUHO0VB7Sp6U='; script-src 'sha256-3pcfKLHRqFA/Q0XE0RHv0nlJt2lDuqiJKApArByTNjs='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; font-src data:; style-src 'sha256-vJvfjzceVM2D8KTf1TwHHMnAf/tREy/yzwZyki+MnrA='; script-src 'sha256-3c9JObXtkGkBnxbjJDMQH3C30hibjvi1euYWPMc7GYQ='">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f2ea">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -340,6 +340,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .stepper-field { min-width: 0; display: grid; gap: 4px; }
     .stepper-button { min-width: 44px; padding-inline: 5px; font-size: .86rem; }
     .plate-breakdown:empty, .progression-nudge:empty { display: none; }
+    .next-target { display: block; margin-top: 4px; color: var(--accent-ink); font-size: .8rem; font-weight: 650; }
+    .next-target:empty, .next-reason:empty { display: none; }
+    .effort { display: grid; gap: 5px; }
+    .effort-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .effort-pills button { min-width: 44px; padding-inline: 6px; border-radius: 999px; font-size: .88rem; font-variant-numeric: tabular-nums; }
     .warmup-ramp:empty { display: none; }
     .warmup-ramp details { border-top: 1px solid var(--line); }
     .warmup-ramp ol { font-size: .9rem; }
@@ -699,60 +704,78 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       --consistency-empty: #eee7db;
       --consistency-lift: #577664;
       --consistency-cardio: #42747d;
-      --consistency-soccer: #a7652c;
       --consistency-multi: #77586b;
       min-width: 0;
     }
+    .consistency-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .consistency-controls .consistency-arrow {
+      min-width: 44px;
+      padding-inline: 8px;
+      font-size: 1.2rem;
+    }
+    .consistency-month {
+      flex: 1;
+      color: var(--ink);
+      font-weight: 650;
+      text-align: center;
+    }
     .consistency-calendar {
-      table-layout: fixed;
       border-collapse: separate;
-      border-spacing: clamp(1px, .48vw, 5px) 3px;
+      border-spacing: clamp(1px, .48vw, 5px) 4px;
     }
     .consistency-calendar :is(th, td) {
       padding: 0;
       border: 0;
       background: transparent;
-      vertical-align: middle;
+      text-align: center;
     }
-    .consistency-calendar thead td { width: clamp(24px, 6vw, 31px); }
-    .consistency-calendar :is(.consistency-month, .consistency-weekday) {
-      color: var(--muted);
-      font-size: .7rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      white-space: nowrap;
+    .consistency-calendar .consistency-weekday { font-size: .7rem; }
+    .consistency-day, .consistency-mark {
+      border-radius: var(--radius);
+      background: var(--consistency-color, var(--consistency-empty));
     }
-    .consistency-calendar .consistency-weekday { font-size: .65rem; }
-    .consistency-mark {
-      display: block;
-      inline-size: 100%;
-      block-size: clamp(14px, 3.7vw, 20px);
-      border-radius: 3px;
-      background: var(--consistency-empty);
-    }
-    .consistency-mark[data-modality="lift"] { background: var(--consistency-lift); }
-    .consistency-mark[data-modality="cardio"] { background: var(--consistency-cardio); }
-    .consistency-mark[data-modality="soccer"] { background: var(--consistency-soccer); }
-    .consistency-mark[data-modality="multi"] {
-      background: var(--consistency-multi);
-      background-image: repeating-linear-gradient(132deg, transparent 0 4px, #ffffff38 4px 5px);
-    }
-    .consistency-cell[data-future] .consistency-mark { opacity: .45; }
-    .consistency-cell[data-today] .consistency-mark { outline: 1px solid var(--ink); outline-offset: -1px; }
-    button.consistency-day,
-    button.consistency-day:active {
-      display: block;
-      min-width: 0;
+    .consistency-day {
+      display: grid;
+      place-items: center;
       width: 100%;
-      min-height: 0;
+      min-height: 44px;
       padding: 0;
-      border: 0;
+      border: 1px solid transparent;
+      color: var(--ink);
+      font-size: .88rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+    .training-consistency [data-modality="lift"] { --consistency-color: var(--consistency-lift); }
+    .training-consistency [data-modality="cardio"] { --consistency-color: var(--consistency-cardio); }
+    .training-consistency [data-modality="multi"] { --consistency-color: var(--consistency-multi); }
+    .consistency-day[data-modality] { color: var(--panel); }
+    .consistency-cell:is([data-adjacent], [data-future]) .consistency-day:not([data-modality]) {
       background: transparent;
-      transform: none;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .consistency-cell[data-adjacent] .consistency-day[data-modality] {
+      background: var(--inset);
+      background: color-mix(in srgb, var(--consistency-color) 18%, var(--panel));
+      border-color: var(--control);
+      color: var(--muted);
+    }
+    .consistency-cell[data-today] .consistency-day {
+      border-color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--ink);
     }
     button.consistency-day:focus-visible {
       outline: 2px solid var(--ink);
-      outline-offset: 1px;
+      outline-offset: -3px;
+    }
+    .consistency-cell:not([data-adjacent]) button.consistency-day:focus-visible {
+      outline-color: var(--panel);
     }
     .consistency-legend {
       display: flex;
@@ -766,13 +789,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .consistency-legend li { display: flex; align-items: center; gap: 5px; margin: 0; }
     .consistency-legend .consistency-mark { width: 12px; height: 12px; }
-    .consistency-picker {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 6px;
-      align-items: end;
-    }
-    .consistency-picker select { min-width: 0; }
     .consistency-activity {
       display: grid;
       gap: 5px;
@@ -782,9 +798,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .consistency-activity:last-child { padding-bottom: 0; border-bottom: 0; }
     .consistency-activity > button { justify-self: start; }
     .consistency-session-detail { padding-block: 0 5px; }
-    @media (min-width: 44rem) and (pointer: fine) {
-      .consistency-picker { max-width: 25rem; }
-    }
   </style>
 </head>
 <body>
@@ -803,7 +816,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div id="view"></div>
     <input id="backupFile" type="file" accept=".json,application/json" hidden>
   </main>
-  <script id="bundledHistory" type="application/json">{"format":"rolling-workout-backup","version":1,"legacy":[{"block":"m1","round":1,"phase":1,"savedAt":"2026-09-14T20:22:05.119Z","title":"Lift Block A","notes":"hrv was off this session and sleep was bad. felt pretty bad this night","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185","notes":"x8"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"x6 (felt weak)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"x8-9"},"leg-extension":{"name":"Leg Extension","weight":"175lb","notes":"x 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5lb","notes":"x 8-10"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"10lb","notes":"x 15"}}},{"block":"m1","round":1,"phase":3,"savedAt":"2026-09-15T21:46:18.439Z","title":"Lift Block B","notes":"Felt Ok!","exercises":{"good-morning":{"name":"Good Morning","weight":"185lb","notes":"2x, one back off at 135lb x 6 for form"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"10, 8 -> 45lb x 6"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb; 180lb","notes":"8 on each"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"12"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"10,10,10"},"face-pull":{"name":"Face Pull","weight":"17.5lb","notes":"12-15"}}},{"block":"m1","round":1,"phase":5,"savedAt":"2026-09-26T18:53:57.851Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115, 105/95lb","notes":"8 reps/ set, last set @95lb 3 reps"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"135lb","notes":"Front foot elevated. Rest between legs. 8 reps/side"},"overhead-carry":{"name":"Overhead Carry","weight":"53lb","notes":"Single Arm"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"140lb; 125lb","notes":"9, 9"},"woodchop":{"name":"Woodchop","weight":"25, 35, 42.5","notes":"10-12"}}},{"block":"m1","round":1,"phase":6,"savedAt":"2026-09-19T00:14:57.317Z","title":"Easy Run","notes":"","exercises":{}},{"block":"m1","round":1,"phase":7,"savedAt":"2026-09-22T21:51:58.296Z","title":"Base Long Run","notes":"5.4 miles cuz did extra milage earlier in the week, 9:40 155avg hr","exercises":{}},{"block":"m1","round":2,"phase":1,"savedAt":"2026-09-22T23:03:53.089Z","title":"Lift Block A","notes":"felt better than last week but my upper body needs to come back to life ","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185lb x 10,10","notes":"+2 reps"},"bench-press":{"name":"Bench Press","weight":"205lb x 7,7","notes":"+1 Rep"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb x 10, 8","notes":"+ 2 reps first set, matched 2nd (net of 9 reps). Did a body weight set after of 6"},"leg-extension":{"name":"Leg Extension","weight":"220, 250, 205","notes":"12, 10, 10.5 (final set slow and controlled)"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5, 32.5, 27.5","notes":"10,11,10"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"10lb","notes":"15, 18, 18"}}},{"block":"m1","round":2,"phase":3,"savedAt":"2026-10-03T20:27:19.961Z","title":"Lift Block B","notes":"Overall Improvements across the board! May need a more extensive warmup for Good mornings to find the groove.","exercises":{"good-morning":{"name":"Good Morning","weight":"185, 205, 135","notes":"x 9, 7, 8"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"9, 9 (barely, 8.75 lowk)"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb","notes":"10, 8"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"14, 13.5, 13.5"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"10, 10, 7.5 preacher - assume bar weighs 20lb"},"face-pull":{"name":"Face Pull","weight":"19, 20.5, 19","notes":"15, 13.5, 13.5"}}},{"block":"m1","round":2,"phase":4,"savedAt":"2026-09-26T17:24:21.961Z","title":"Active Rest","notes":"","exercises":{}},{"block":"m1","round":2,"phase":5,"savedAt":"2026-09-26T20:16:09.080Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115, 105/95lb","notes":"Strict press, 8/side, last set right after 2nd set, 3 reps."},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"135lb","notes":"8/side; rest between legs"},"overhead-carry":{"name":"Overhead Carry","weight":"53lb","notes":"Single Arm"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"160/145lb","notes":"Sub Seated Leg Curl// 10 reps each"},"woodchop":{"name":"Woodchop","weight":"32.5lb","notes":"Emphasize rotational power."}}},{"block":"m1","round":3,"phase":1,"savedAt":"2026-09-30T23:56:32.229Z","title":"Lift Block A","notes":"took a break after zercher to talk with maddy but workout felt great overall !","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"205lb","notes":"7, 7"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"9, 7 (net 8, +1 rep)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"10 (+1) 3rd set superset 6"},"leg-extension":{"name":"Leg Extension","weight":"220lb","notes":"12"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42/32/27","notes":"12 on all"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"~","notes":"Skipped due to Time (see session notes)"}}},{"block":"m1","round":3,"phase":3,"savedAt":"2026-10-03T20:29:50.821Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"185, 205, 155","notes":"185 x 9, 205 x 9, 155 x 9\nother warm up sets as needed"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"2 x 10,\ngo up next week if you hit more than 10!"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb","notes":"10, 9"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"15 on all"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"assume bar weighs 20lb\n10.5, 10, 8"},"face-pull":{"name":"Face Pull","weight":"1x20lb;2x25lb","notes":"16; 13, 13"}}},{"block":"m1","round":3,"phase":5,"savedAt":"2026-10-08T15:32:40.022Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115lb, 115lb/95lb","notes":"9, 6/3"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"165lb, 155lb","notes":"8, 9; rest between legs"},"overhead-carry":{"name":"Overhead Carry","weight":"54lb","notes":"No rest between sides"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"135lb","notes":"2x10"},"woodchop":{"name":"Woodchop","weight":"37.5lb","notes":"10-11; Emphasize rotational power."}}},{"block":"m1","round":4,"phase":1,"savedAt":"2026-10-13T21:29:14.084Z","title":"Lift Block A","notes":"SLC Closed - Made up at Province but alternates used on many of these","exercises":{}},{"block":"m1","round":4,"phase":2,"savedAt":"2026-10-13T21:30:09.079Z","title":"Easy Run","notes":"6 miles performed.\n\nhttps://strava.app.link/vIk6GUfhd7b","exercises":{}},{"block":"m1","round":4,"phase":3,"savedAt":"2026-10-13T22:58:19.869Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"185/215/205/135","notes":"working sets 215/205"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"2 x 12 - go up next week for sure to 100lb"},"lat-pulldown":{"name":"Lat Pulldown","weight":"25lb","notes":"sub weighted pull; 8, 7.5"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"80lb","notes":"12, 10, 10"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"12.5, 11, 10.5"},"face-pull":{"name":"Face Pull","weight":"20.5/22.5","notes":"Seated - 1x 15/ 2x 12"}}},{"block":"m1","round":4,"phase":5,"savedAt":"2026-10-31T15:51:41.208Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115 ; 115->95","notes":"10;"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"*155lb","notes":"*sub bb bulgarian\n(lighter to be safe about the ankle)"},"overhead-carry":{"name":"Overhead Carry","weight":"62lb","notes":"3 sets down and back (SLC)"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"155; 175/125","notes":"11.5; 9/5.5"},"woodchop":{"name":"Woodchop","weight":"44; 42.5; 37.5","notes":"11; 12; 12"}}},{"block":"m1","round":5,"phase":1,"savedAt":"2026-11-06T13:58:37.808Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185lb","notes":"9, 10"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"9, 10/3/5 (205/185/135)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"12, 10/6ish/few negatives (25lb/BW)"},"leg-extension":{"name":"Leg Extension","weight":"2x250; 1x 220","notes":"11,10;11"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5lb","notes":"13, 12, 12"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"*32.5lb","notes":"sub pallopf"}}},{"block":"m1","round":5,"phase":3,"savedAt":"2026-11-11T01:07:13.857Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"215lb; 215/135","notes":"8, 8/8"},"t-bar-row":{"name":"T-Bar Row","weight":"100lb/55lb","notes":"10, 8/8"},"lat-pulldown":{"name":"Lat Pulldown","weight":"*35lb, 25lb/BW","notes":"*sub weighted pull up\n7, 7.5/5"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"85lb","notes":"13,12,12"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"65lb","notes":"10, 9, 8"},"face-pull":{"name":"Face Pull","weight":"25lb","notes":"13"}}},{"block":"m1","round":5,"phase":5,"savedAt":"2026-11-19T01:27:20.973Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"120lb /L95lb","notes":"8 @120\n 6@120/6@95"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"185lb/175lb","notes":"7@185\n8@175\n\nthese 25s and 45s feel awful heavy bro"},"overhead-carry":{"name":"Overhead Carry","weight":"62.5lb","notes":"3x"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"*8","notes":"*Sub BW GHR"},"woodchop":{"name":"Woodchop","weight":"42.5; 37.5","notes":"12; 2 x 12"}}},{"block":"m1","round":6,"phase":1,"savedAt":"2026-11-24T18:51:37.960Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"225lb; 135lb","notes":"8, 7"},"bench-press":{"name":"Bench Press","weight":"205; 185/135","notes":"9; 8/6"},"weighted-dip":{"name":"Weighted Dip","weight":"35; 35/BW","notes":"10; 7.5/3"},"leg-extension":{"name":"Leg Extension","weight":"250lb","notes":"3 x 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5; 37.5","notes":"10; 10, 9"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"*32.5; 37.5","notes":"*Sub Pallopf Press\n12; 12, 10"}}},{"block":"m1","round":6,"phase":3,"savedAt":"2026-12-02T00:29:09.154Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"*255;225","notes":"8; 2x10\n*Sub RDL"},"t-bar-row":{"name":"T-Bar Row","weight":"100; 100/55","notes":"11; 10.5/6.5"},"lat-pulldown":{"name":"Lat Pulldown","weight":"BW*","notes":"*BW Pull Ups"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"70lb","notes":"10,10,10"}}},{"block":"m1","round":6,"phase":5,"savedAt":"2026-12-03T01:53:50.291Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"120lb","notes":"7, 8, 6"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"205/185/135","notes":"6/8/9"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"*GHR BW","notes":"8,10,8"},"woodchop":{"name":"Woodchop","weight":"42.5; 37.5","notes":"12; 12, 12"}}},{"block":"m1","round":7,"phase":1,"savedAt":"2026-12-03T01:49:29.110Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"225lb; 225/135","notes":"9; 7/7"},"bench-press":{"name":"Bench Press","weight":"205lb; 205/135","notes":"10; 6/8"},"weighted-dip":{"name":"Weighted Dip","weight":"BW x 3sets","notes":"20, 17, 11"},"leg-extension":{"name":"Leg Extension","weight":"265; 235","notes":"10; 10, 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"*47.5,37.5","notes":"*Rope Pushdown\n10,10"}}}],"preview":{"sessions":{"0":{"done":true,"plyo":false,"notes":"","savedAt":"2026-12-18T13:40:58.588Z","row":null,"logs":{"zercher-squat":{"weight":"225","backoffWeight":"185","notes":"","sets":[{"weight":"","amount":"9","drops":[]},{"weight":"","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]}]},"bulgarian-split-squat":{"weight":"75","backoffWeight":"","notes":"Dumbbells.","sets":[{"weight":"","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]}]},"lying-leg-curl":{"weight":"185","backoffWeight":"","notes":"","sets":[{"weight":"","amount":"6","drops":[]},{"weight":"155","amount":"10","drops":[]},{"weight":"140","amount":"8","drops":[{"weight":"95","amount":"2"}]}]},"pallof-press":{"weight":"37.5","backoffWeight":"","notes":"","sets":[{"weight":"32.5","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]}]}}}},"soccer":{},"topSets":{"romanian-deadlift-rdl":{"weight":255,"reps":10},"bench-press":{"weight":225,"reps":7},"weighted-chin-up":{"weight":45,"reps":6},"t-bar-row":{"weight":115,"reps":8}},"lowerALogRevision":1}}</script>
+  <script id="bundledHistory" type="application/json">{"format":"rolling-workout-backup","version":1,"legacy":[{"block":"m1","round":1,"phase":1,"savedAt":"2026-09-14T20:22:05.119Z","title":"Lift Block A","notes":"hrv was off this session and sleep was bad. felt pretty bad this night","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185","notes":"x8"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"x6 (felt weak)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"x8-9"},"leg-extension":{"name":"Leg Extension","weight":"175lb","notes":"x 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5lb","notes":"x 8-10"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"10lb","notes":"x 15"}}},{"block":"m1","round":1,"phase":3,"savedAt":"2026-09-15T21:46:18.439Z","title":"Lift Block B","notes":"Felt Ok!","exercises":{"good-morning":{"name":"Good Morning","weight":"185lb","notes":"2x, one back off at 135lb x 6 for form"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"10, 8 -> 45lb x 6"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb; 180lb","notes":"8 on each"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"12"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"10,10,10"},"face-pull":{"name":"Face Pull","weight":"17.5lb","notes":"12-15"}}},{"block":"m1","round":1,"phase":5,"savedAt":"2026-09-26T18:53:57.851Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115, 105/95lb","notes":"8 reps/ set, last set @95lb 3 reps"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"135lb","notes":"Front foot elevated. Rest between legs. 8 reps/side"},"overhead-carry":{"name":"Overhead Carry","weight":"53lb","notes":"Single Arm"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"140lb; 125lb","notes":"9, 9"},"woodchop":{"name":"Woodchop","weight":"25, 35, 42.5","notes":"10-12"}}},{"block":"m1","round":1,"phase":6,"savedAt":"2026-09-19T00:14:57.317Z","title":"Easy Run","notes":"","exercises":{}},{"block":"m1","round":1,"phase":7,"savedAt":"2026-09-22T21:51:58.296Z","title":"Base Long Run","notes":"5.4 miles cuz did extra milage earlier in the week, 9:40 155avg hr","exercises":{}},{"block":"m1","round":2,"phase":1,"savedAt":"2026-09-22T23:03:53.089Z","title":"Lift Block A","notes":"felt better than last week but my upper body needs to come back to life ","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185lb x 10,10","notes":"+2 reps"},"bench-press":{"name":"Bench Press","weight":"205lb x 7,7","notes":"+1 Rep"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb x 10, 8","notes":"+ 2 reps first set, matched 2nd (net of 9 reps). Did a body weight set after of 6"},"leg-extension":{"name":"Leg Extension","weight":"220, 250, 205","notes":"12, 10, 10.5 (final set slow and controlled)"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5, 32.5, 27.5","notes":"10,11,10"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"10lb","notes":"15, 18, 18"}}},{"block":"m1","round":2,"phase":3,"savedAt":"2026-10-03T20:27:19.961Z","title":"Lift Block B","notes":"Overall Improvements across the board! May need a more extensive warmup for Good mornings to find the groove.","exercises":{"good-morning":{"name":"Good Morning","weight":"185, 205, 135","notes":"x 9, 7, 8"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"9, 9 (barely, 8.75 lowk)"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb","notes":"10, 8"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"14, 13.5, 13.5"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"10, 10, 7.5 preacher - assume bar weighs 20lb"},"face-pull":{"name":"Face Pull","weight":"19, 20.5, 19","notes":"15, 13.5, 13.5"}}},{"block":"m1","round":2,"phase":4,"savedAt":"2026-09-26T17:24:21.961Z","title":"Active Rest","notes":"","exercises":{}},{"block":"m1","round":2,"phase":5,"savedAt":"2026-09-26T20:16:09.080Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115, 105/95lb","notes":"Strict press, 8/side, last set right after 2nd set, 3 reps."},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"135lb","notes":"8/side; rest between legs"},"overhead-carry":{"name":"Overhead Carry","weight":"53lb","notes":"Single Arm"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"160/145lb","notes":"Sub Seated Leg Curl// 10 reps each"},"woodchop":{"name":"Woodchop","weight":"32.5lb","notes":"Emphasize rotational power."}}},{"block":"m1","round":3,"phase":1,"savedAt":"2026-09-30T23:56:32.229Z","title":"Lift Block A","notes":"took a break after zercher to talk with maddy but workout felt great overall !","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"205lb","notes":"7, 7"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"9, 7 (net 8, +1 rep)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"10 (+1) 3rd set superset 6"},"leg-extension":{"name":"Leg Extension","weight":"220lb","notes":"12"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42/32/27","notes":"12 on all"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"~","notes":"Skipped due to Time (see session notes)"}}},{"block":"m1","round":3,"phase":3,"savedAt":"2026-10-03T20:29:50.821Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"185, 205, 155","notes":"185 x 9, 205 x 9, 155 x 9\nother warm up sets as needed"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"2 x 10,\ngo up next week if you hit more than 10!"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb","notes":"10, 9"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"15 on all"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"assume bar weighs 20lb\n10.5, 10, 8"},"face-pull":{"name":"Face Pull","weight":"1x20lb;2x25lb","notes":"16; 13, 13"}}},{"block":"m1","round":3,"phase":5,"savedAt":"2026-10-08T15:32:40.022Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115lb, 115lb/95lb","notes":"9, 6/3"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"165lb, 155lb","notes":"8, 9; rest between legs"},"overhead-carry":{"name":"Overhead Carry","weight":"54lb","notes":"No rest between sides"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"135lb","notes":"2x10"},"woodchop":{"name":"Woodchop","weight":"37.5lb","notes":"10-11; Emphasize rotational power."}}},{"block":"m1","round":4,"phase":1,"savedAt":"2026-10-13T21:29:14.084Z","title":"Lift Block A","notes":"SLC Closed - Made up at Province but alternates used on many of these","exercises":{}},{"block":"m1","round":4,"phase":2,"savedAt":"2026-10-13T21:30:09.079Z","title":"Easy Run","notes":"6 miles performed.\n\nhttps://strava.app.link/vIk6GUfhd7b","exercises":{}},{"block":"m1","round":4,"phase":3,"savedAt":"2026-10-13T22:58:19.869Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"185/215/205/135","notes":"working sets 215/205"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"2 x 12 - go up next week for sure to 100lb"},"lat-pulldown":{"name":"Lat Pulldown","weight":"25lb","notes":"sub weighted pull; 8, 7.5"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"80lb","notes":"12, 10, 10"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"12.5, 11, 10.5"},"face-pull":{"name":"Face Pull","weight":"20.5/22.5","notes":"Seated - 1x 15/ 2x 12"}}},{"block":"m1","round":4,"phase":5,"savedAt":"2026-10-31T15:51:41.208Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115 ; 115->95","notes":"10;"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"*155lb","notes":"*sub bb bulgarian\n(lighter to be safe about the ankle)"},"overhead-carry":{"name":"Overhead Carry","weight":"62lb","notes":"3 sets down and back (SLC)"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"155; 175/125","notes":"11.5; 9/5.5"},"woodchop":{"name":"Woodchop","weight":"44; 42.5; 37.5","notes":"11; 12; 12"}}},{"block":"m1","round":5,"phase":1,"savedAt":"2026-11-06T13:58:37.808Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185lb","notes":"9, 10"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"9, 10/3/5 (205/185/135)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"12, 10/6ish/few negatives (25lb/BW)"},"leg-extension":{"name":"Leg Extension","weight":"2x250; 1x 220","notes":"11,10;11"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5lb","notes":"13, 12, 12"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"*32.5lb","notes":"sub pallopf"}}},{"block":"m1","round":5,"phase":3,"savedAt":"2026-11-11T01:07:13.857Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"215lb; 215/135","notes":"8, 8/8"},"t-bar-row":{"name":"T-Bar Row","weight":"100lb/55lb","notes":"10, 8/8"},"lat-pulldown":{"name":"Lat Pulldown","weight":"*35lb, 25lb/BW","notes":"*sub weighted pull up\n7, 7.5/5"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"85lb","notes":"13,12,12"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"65lb","notes":"10, 9, 8"},"face-pull":{"name":"Face Pull","weight":"25lb","notes":"13"}}},{"block":"m1","round":5,"phase":5,"savedAt":"2026-11-19T01:27:20.973Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"120lb /L95lb","notes":"8 @120\n 6@120/6@95"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"185lb/175lb","notes":"7@185\n8@175\n\nthese 25s and 45s feel awful heavy bro"},"overhead-carry":{"name":"Overhead Carry","weight":"62.5lb","notes":"3x"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"*8","notes":"*Sub BW GHR"},"woodchop":{"name":"Woodchop","weight":"42.5; 37.5","notes":"12; 2 x 12"}}},{"block":"m1","round":6,"phase":1,"savedAt":"2026-11-24T18:51:37.960Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"225lb; 135lb","notes":"8, 7"},"bench-press":{"name":"Bench Press","weight":"205; 185/135","notes":"9; 8/6"},"weighted-dip":{"name":"Weighted Dip","weight":"35; 35/BW","notes":"10; 7.5/3"},"leg-extension":{"name":"Leg Extension","weight":"250lb","notes":"3 x 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5; 37.5","notes":"10; 10, 9"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"*32.5; 37.5","notes":"*Sub Pallopf Press\n12; 12, 10"}}},{"block":"m1","round":6,"phase":3,"savedAt":"2026-12-02T00:29:09.154Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"*255;225","notes":"8; 2x10\n*Sub RDL"},"t-bar-row":{"name":"T-Bar Row","weight":"100; 100/55","notes":"11; 10.5/6.5"},"lat-pulldown":{"name":"Lat Pulldown","weight":"BW*","notes":"*BW Pull Ups"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"70lb","notes":"10,10,10"}}},{"block":"m1","round":6,"phase":5,"savedAt":"2026-12-03T01:53:50.291Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"120lb","notes":"7, 8, 6"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"205/185/135","notes":"6/8/9"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"*GHR BW","notes":"8,10,8"},"woodchop":{"name":"Woodchop","weight":"42.5; 37.5","notes":"12; 12, 12"}}},{"block":"m1","round":7,"phase":1,"savedAt":"2026-12-03T01:49:29.110Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"225lb; 225/135","notes":"9; 7/7"},"bench-press":{"name":"Bench Press","weight":"205lb; 205/135","notes":"10; 6/8"},"weighted-dip":{"name":"Weighted Dip","weight":"BW x 3sets","notes":"20, 17, 11"},"leg-extension":{"name":"Leg Extension","weight":"265; 235","notes":"10; 10, 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"*47.5,37.5","notes":"*Rope Pushdown\n10,10"}}}],"preview":{"sessions":{"0":{"done":true,"plyo":false,"notes":"","savedAt":"2026-12-18T13:40:58.588Z","row":null,"logs":{"zercher-squat":{"weight":"225","backoffWeight":"185","notes":"","sets":[{"weight":"","amount":"9","drops":[]},{"weight":"","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]}]},"bulgarian-split-squat":{"weight":"75","backoffWeight":"","notes":"Dumbbells.","sets":[{"weight":"","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]}]},"lying-leg-curl":{"weight":"185","backoffWeight":"","notes":"","sets":[{"weight":"","amount":"6","drops":[]},{"weight":"155","amount":"10","drops":[]},{"weight":"140","amount":"8","drops":[{"weight":"95","amount":"2"}]}]},"pallof-press":{"weight":"37.5","backoffWeight":"","notes":"","sets":[{"weight":"32.5","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]}]}}}},"soccer":{},"topSets":{"romanian-deadlift-rdl":{"weight":255,"reps":10},"bench-press":{"weight":225,"reps":7},"weighted-chin-up":{"weight":45,"reps":9},"t-bar-row":{"weight":115,"reps":8},"overhead-press":{"weight":120,"reps":9}},"lowerALogRevision":1}}</script>
   <script>
   "use strict";
   const workoutHistory = (() => {
@@ -1057,8 +1070,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const TOP_SET_NAMES = new Map([
     ["romanian-deadlift-rdl", "RDL"],
     ["bench-press", "Bench Press"],
-    ["weighted-chin-up", "Weighted Pull-Up"],
-    ["t-bar-row", "T-Bar Row"]
+    ["weighted-chin-up", "Weighted Chin-Up"],
+    ["t-bar-row", "T-Bar Row"],
+    ["overhead-press", "Overhead Press"]
   ]);
   // Keep the original rest slots in stored indices so earlier workout logs stay on their original phases.
   const WORKOUT_OFFSETS = PHASES.flatMap((phase, offset) => phase.type === "rest" ? [] : [offset]);
@@ -1234,7 +1248,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       plyoMovement: null,
       row: defaultRow(index),
       logs: Object.fromEntries((phase.exercises ?? []).map(exercise => [exercise.id,
-        { weight: "", backoffWeight: "", notes: "", bw: false, sub: "",
+        { weight: "", backoffWeight: "", notes: "", bw: false, sub: "", rpe: "",
           sets: Array.from({ length: planFor(index, exercise).sets }, blankSet) }
       ]))
     };
@@ -1654,12 +1668,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return [...sessions.values()].sort((first, second) => second.round - first.round || second.phase - first.phase);
   }
 
-  function historyTopSets() {
-    return { ...bundledTopSets, ...preview.topSets };
+  function mergeTopSets(existing, incoming) {
+    const merged = { ...existing };
+    for (const [id, set] of Object.entries(incoming)) {
+      if (!Object.hasOwn(merged, id) ||
+        historyBetterPoint(historyReferencePoint(set), historyReferencePoint(merged[id]))) {
+        merged[id] = set;
+      }
+    }
+    return merged;
   }
 
-  function formatTopSet(set) {
-    return set.weight + " lb × " + set.reps;
+  function historyTopSets() {
+    return mergeTopSets(preview.topSets, bundledTopSets);
+  }
+
+  function formatTopSet(set, exercise) {
+    const prefix = exercise.id === "weighted-chin-up" && set.weight > 0 ? "+" : "";
+    return prefix + set.weight + " lb × " + set.reps;
   }
 
   function formatSet(set, defaultWeight = "", exercise = {}, bodyweight = false) {
@@ -1708,7 +1734,39 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
     if (list.children.length) parent.append(list);
     else parent.append(node("p", "muted", "No sets logged."));
+    if (log.rpe) parent.append(node("p", "muted", "Effort · " + rpeLabel(log.rpe)));
     if (log.notes) parent.append(node("p", "muted notes", log.notes));
+  }
+
+  function rpeLabel(value) {
+    return "RPE " + (value === "7" ? "≤7" : value);
+  }
+
+  function effortControl(log, save) {
+    const control = node("div", "effort");
+    const options = node("div", "effort-pills");
+    options.setAttribute("role", "group");
+    options.setAttribute("aria-label", "Effort (RPE)");
+    const buttons = [];
+    for (const value of ["7", "7.5", "8", "8.5", "9", "9.5", "10"]) {
+      const choose = button(value === "7" ? "≤7" : value, () => {
+        log.rpe = isSelected(value) ? "" : value;
+        updatePressed();
+        save();
+      });
+      choose.setAttribute("aria-label", value === "7" ? "RPE 7 or less" : "RPE " + value);
+      buttons.push([value, choose]);
+      options.append(choose);
+    }
+    function isSelected(value) {
+      return value === "7" ? Boolean(log.rpe) && Number(log.rpe) <= 7 : log.rpe === value;
+    }
+    function updatePressed() {
+      for (const [value, choose] of buttons) choose.setAttribute("aria-pressed", String(isSelected(value)));
+    }
+    updatePressed();
+    control.append(node("h3", "", "Effort (RPE)"), options, node("p", "muted", "≤7 Easy · 8–8.5 Solid · 9.5–10 Max"));
+    return control;
   }
 
   function previousLog(index, exercise) {
@@ -1720,18 +1778,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const log = session?.logs[exercise.id];
         if (session?.done && log && recordedSets(log).length > 0) {
           const { block, round } = at(prior);
-          return { title: label + block + " · Round " + round, log, priorIndex: prior };
+          return { title: label + block + " · Round " + round, log, priorIndex: prior, sessionNotes: session.notes, sessions };
         }
       }
     }
     const topSet = historyTopSets()[exercise.id];
-    if (topSet) {
-      const isPullUp = exercise.id === "weighted-chin-up";
-      return { title: isPullUp ? "Weighted pull-up reference" : "Reported top set", topSet, isPullUp };
-    }
+    if (topSet) return { title: "Reported top set", topSet };
     for (const record of legacyHistory()) {
       const saved = record.exercises[exercise.id];
-      if (saved) return { title: "Macrocycle 1 · Week " + record.round, legacy: saved };
+      if (saved) return { title: "Macrocycle 1 · Week " + record.round, legacy: saved, sessionNotes: record.notes };
     }
     return null;
   }
@@ -1744,7 +1799,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     comparison.append(node("h3", "", previous.topSet ? previous.title : "Last logged · " + previous.title));
     if (previous.topSet) {
-      comparison.append(node("p", "", formatTopSet(previous.topSet)));
+      comparison.append(node("p", "", formatTopSet(previous.topSet, exercise)));
     } else if (previous.log) {
       logSummary(comparison, previous.log, exercise);
     } else {
@@ -1786,7 +1841,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function amountSteppers(control) {
       return withSteppers(control, { step: 1, max: exercise.distance ? 9999 : 999, decimal: exercise.distance });
     }
-    const nudge = node("p", "muted progression-nudge");
+    const nextTarget = node("p", "next-target");
+    const nextReason = node("p", "muted next-reason");
+    const applyTarget = button("Apply target", async () => {
+      const draft = recommendNext(index, exercise, log, previous);
+      const changes = [];
+      const targets = [["weight", draft?.weight]];
+      if (exercise.primary) targets.push(["backoffWeight", draft?.backoffWeight]);
+      for (const [key, value] of targets) {
+        if (!Number.isFinite(value)) continue;
+        const weight = String(value);
+        if (weightValue(weight) && coachingNumber(log[key]) !== value) changes.push([key, weight]);
+      }
+      if (!changes.length) return;
+      if (changes.some(([key]) => log[key] !== "") && !await confirmSheet({
+        title: "Replace entered weights?", message: "Set the suggested working weights. Reps and per-set overrides stay in place.",
+        confirmText: "Apply target", cancelText: "Keep my weights"
+      })) return;
+      for (const [key, weight] of changes) log[key] = weight;
+      if (refresh()) report("Target weights applied.", true);
+      render();
+    }, "link");
     const copy = button("Copy last", async () => {
       const draft = structuredClone(log);
       const copied = copyLastWorkout(draft, previous, exercise);
@@ -1834,9 +1909,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     tools.append(bodyweight, substitute);
     function updateCompare() {
       copy.hidden = !matchingLiftSetup(log, previous);
-      nudge.textContent = progressionNudge(index, exercise, log, previous);
+      const recommendation = recommendNext(index, exercise, log, previous);
+      nextTarget.textContent = recommendation ? "Next: " + recommendation.summary : "";
+      nextReason.textContent = recommendation?.rationale ?? "";
+      applyTarget.hidden = ![recommendation?.weight, recommendation?.backoffWeight].some(Number.isFinite);
     }
-    compare.append(nudge, copy);
+    const compareActions = node("div", "row");
+    compareActions.append(copy, applyTarget);
+    compare.append(nextTarget, nextReason, compareActions);
     updateCompare();
     updateLiveEstimate();
     card.append(tools, subField.label, liveEstimate);
@@ -2016,7 +2096,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     } else {
       card.append(topLoad);
     }
-    card.append(rows, notesField("Exercise notes", log.notes, value => { log.notes = value; refresh(); }));
+    card.append(rows, effortControl(log, refresh), notesField("Exercise notes", log.notes, value => { log.notes = value; refresh(); }));
     return card;
   }
 
@@ -2135,12 +2215,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           last.append(node("div", "", formatSet(set, defaultWeightFor(previous.log, exercise, index), exercise, previous.log.bw)));
         }
         if (sets.length > limit) last.append(node("div", "", "+" + (sets.length - limit) + " sets"));
+        if (previous.log.rpe) last.append(node("span", "table-subtitle", rpeLabel(previous.log.rpe)));
       } else if (previous?.topSet) {
-        last.append(node("div", "", formatTopSet(previous.topSet)));
-        if (previous.isPullUp) last.append(node("span", "table-subtitle", "Pull-up reference"));
+        last.append(node("div", "", formatTopSet(previous.topSet, exercise)));
       } else {
         last.textContent = previous?.legacy.weight || (previous?.legacy.notes ? "Notes" : "—");
       }
+      const lastTarget = node("span", "next-target");
+      last.append(lastTarget);
+      let lastSetup = null;
       const action = node("td", "row-action");
       const editor = node("tr", "lift-editor");
       const panel = node("td");
@@ -2169,6 +2252,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       toggle.setAttribute("aria-controls", drawer.id);
       toggle.setAttribute("aria-label", (editable ? "Log " : "View ") + exercise.name);
       function updateProgress() {
+        const setup = String(log.bw) + ":" + log.sub;
+        if (setup !== lastSetup) {
+          lastSetup = setup;
+          const recommendation = recommendNext(index, exercise, log, previous);
+          lastTarget.textContent = recommendation ? "Next: " + recommendation.summary : "";
+        }
         const count = plannedSetProgress(log, plan);
         progress.textContent = count + "/" + plan.sets + " sets";
         progress.className = "muted set-count" + (count === plan.sets ? " all-sets" : "");
@@ -2825,14 +2914,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         legacy.set(key, record);
         added++;
       }
-      const topSets = { ...incoming?.topSets, ...historyTopSets() };
-      for (const [key, entry] of Object.entries(incoming?.topSets ?? {})) {
-        if (!key.startsWith("best:")) continue;
-        const exercise = EXERCISES.get(key.slice(5));
-        if (historyBetterPoint(historyReferencePoint(exercise, entry), historyReferencePoint(exercise, topSets[key]), exercise)) {
-          topSets[key] = entry;
-        }
-      }
+      const topSets = mergeTopSets(historyTopSets(), incoming?.topSets ?? {});
       const restoredRevision = mergeActive && !hadLowerA && sessions[0]?.done ? incoming.lowerALogRevision : 0;
       const lowerALogRevision = Math.max(advance ? 0 : preview.lowerALogRevision, restoredRevision);
       const resumeIndex = (advance ? null : preview.resumeIndex) ?? (mergeActive ? incoming.resumeIndex : null);
@@ -2887,9 +2969,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (raw.substitute != null) check(validSubstituteName(raw.substitute));
     if (raw.bw != null && raw.bodyweight != null) check(raw.bw === raw.bodyweight);
     if (raw.sub != null && raw.substitute != null) check(raw.sub.trim() === raw.substitute.trim());
+    const rpe = Object.hasOwn(raw, "rpe") ? raw.rpe : "";
+    check(typeof rpe === "string" && /^(?:6(?:\.5)?|7(?:\.5)?|8(?:\.5)?|9(?:\.5)?|10)?$/.test(rpe));
     return {
       bw: raw.bw ?? raw.bodyweight ?? false,
-      sub: (raw.sub ?? raw.substitute ?? "").trim()
+      sub: (raw.sub ?? raw.substitute ?? "").trim(),
+      rpe
     };
   }
 
@@ -2899,7 +2984,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function matchingLiftSetup(log, previous) {
-    if (!previous || previous.isPullUp) return false;
+    if (!previous) return false;
     const currentSub = (log.sub ?? log.substitute ?? "").trim().toLowerCase();
     const currentBw = log.bw ?? log.bodyweight ?? false;
     if (previous.log) {
@@ -3049,30 +3134,237 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return Number.isFinite(number) ? number : null;
   }
 
-  function topOfRepRange(target) {
-    const values = target?.match(/\d+/g);
-    return values?.length ? Number(values.at(-1)) : null;
+  const SMALL_PROGRESSION_STEPS = new Set([
+    "overhead-rope-triceps-extension", "face-pull", "pallof-press", "cable-rotation"
+  ]);
+
+  function recommendationEffort(previous) {
+    const notes = [previous.log?.notes, previous.legacy?.notes].filter(Boolean).join(" ");
+    const shorthand = notes.match(/(?:\brpe\s*|@\s*)([6-9](?:\.5)?|10)\b(?!\.\d)/i)?.[1];
+    const recorded = previous.log?.rpe || shorthand;
+    const heavy = !recorded && /\b(?:awful heavy|too heavy|super heavy|felt heavy|felt weak|barely|grind(?:er)?|struggled|max(?:ed)?|form broke|ugly)\b/i.test(notes);
+    const easy = !recorded && !heavy && /\b(?:felt easy|very easy|too easy|too light|felt light|super smooth|fast|flying|go up)\b/i.test(notes);
+    return {
+      rpe: recorded ? Number(recorded) : heavy ? 9.5 : easy ? 7 : null,
+      heavy, easy,
+      caution: /\b(?:pain|hurt|tweaked|strain|bothered|safe about)\b/i.test(notes),
+      offDay: /\b(?:bad sleep|poor sleep|no sleep|sleep was bad|hrv|sick|ill|under the weather|felt pretty bad|exhausted)\b/i.test(previous.sessionNotes ?? "")
+    };
   }
 
-  function progressionNudge(index, exercise, currentLog, previous) {
-    const prior = previous?.log;
-    if (!prior || exercise.distance || currentLog.bw || prior.bw || currentLog.sub || prior.sub ||
-        isDeloadRound(at(index).round) || !Number.isInteger(previous.priorIndex)) return "";
-    const currentPlan = planFor(index, exercise);
-    const previousPlan = planFor(previous.priorIndex, exercise);
-    const planned = Number(previousPlan.sets);
-    if (!planned || planned !== currentPlan.sets) return "";
-    for (let setIndex = 0; setIndex < planned; setIndex++) {
-      const set = prior.sets[setIndex];
-      const currentTarget = exercise.primary ? (setIndex === 0 ? currentPlan.top : currentPlan.backoff) : currentPlan.target;
-      const previousTarget = exercise.primary ? (setIndex === 0 ? previousPlan.top : previousPlan.backoff) : previousPlan.target;
-      if (currentTarget !== previousTarget) return "";
-      const limit = topOfRepRange(previousTarget);
-      const reps = coachingNumber(set?.amount);
-      const load = coachingNumber(set?.weight || defaultWeightFor(prior, exercise, setIndex));
-      if (!limit || !reps || reps < limit || !(load > 0)) return "";
+  function recommendationBaseline(previous, exercise, currentLog) {
+    if (!Number.isInteger(previous.priorIndex) || !isDeloadRound(at(previous.priorIndex).round)) return previous;
+    const first = Math.floor(previous.priorIndex / BLOCK_LENGTH) * BLOCK_LENGTH;
+    for (let prior = previous.priorIndex - PHASES.length; prior >= first; prior -= PHASES.length) {
+      const session = previous.sessions?.[prior];
+      const log = session?.logs?.[exercise.id];
+      const reference = { log, priorIndex: prior, sessionNotes: session?.notes, sessions: previous.sessions };
+      if (session?.done && log?.sets.some(set => set.amount) && !isDeloadRound(at(prior).round) &&
+          recommendationSetupMatches(currentLog, reference, exercise)) return reference;
     }
-    return "Target hit last round · Ready for +5 lb";
+    return previous;
+  }
+
+  function recommendationSetupMatches(currentLog, previous, exercise) {
+    const namedBodyweightLift = exercise.id === "weighted-chin-up" || exercise.id === "weighted-dip";
+    const currentSetup = namedBodyweightLift ? { ...currentLog, bw: Boolean(previous.log?.bw) } : currentLog;
+    return matchingLiftSetup(currentSetup, previous);
+  }
+
+  function recommendationSet(log, exercise, setIndex) {
+    const set = log.sets[setIndex];
+    const reps = recommendationNumber(set?.amount);
+    const inferredBodyweight = exercise.id === "glute-ham-raise" || exercise.id === "weighted-chin-up" ||
+      exercise.id === "weighted-dip";
+    const weight = recommendationNumber(set?.weight || defaultWeightFor(log, exercise, setIndex));
+    return { reps, weight: weight ?? (log.bw || inferredBodyweight ? 0 : null) };
+  }
+
+  function recommendationNumber(value) {
+    return coachingNumber(typeof value === "string" ? value.replace(/[.,]$/, "") : value);
+  }
+
+  function recommendationRoundedLoad(value, step) {
+    return Math.min(Math.round(Math.max(0, value) / step), Math.floor(9999 / step)) * step;
+  }
+
+  function primaryProgression(topSet, backoffs, topRange, backRange, options) {
+    const [min, max] = topRange;
+    const [minBack, maxBack] = backRange;
+    const { step, easy, easyNote, offDay, topDropped, bodyweight, lowerPrimary } = options;
+    const topReps = topSet.reps;
+    const backoffsHit = target => backoffs.every(set => set.reps !== null && set.reps >= target);
+    const backoffsReady = backoffs.every(set => set.reps !== null) &&
+      backoffs.reduce((sum, set) => sum + set.reps, 0) / backoffs.length >= minBack;
+    const backoffTarget = backoffsReady
+      ? Math.max(minBack, Math.min(maxBack, Math.min(...backoffs.map(set => set.reps)) + 1)) : minBack;
+    if (topDropped || topReps <= min - 2) {
+      if (!topDropped && offDay && topReps === min - 2) {
+        return { status: "hold", rationale: "Hold load · Off-day noted last session" };
+      }
+      const cut = Math.max(step, recommendationRoundedLoad(topSet.weight * 0.05, step));
+      return { change: -cut, topTarget: min + "–" + (min + 1), status: "adjusted",
+        rationale: topDropped ? "Reduced load · Top-set weight dropped last round" : "Reduced load · Top set missed the rep range" };
+    }
+    if (easy && topReps >= max && backoffsHit(maxBack)) {
+      return { change: lowerPrimary && !bodyweight ? 2 * step : step,
+        rationale: easyNote ? "Easy effort last round · Exercise note" : "Easy effort last round · RPE ≤7" };
+    }
+    if (easy && !bodyweight && topReps >= Math.max(min, max - 1) && backoffsHit(Math.max(minBack, maxBack - 1))) {
+      return { change: step, rationale: "+" + step + " lb · Low RPE headroom" + (easyNote ? " from exercise note" : "") };
+    }
+    if (topReps >= max && (bodyweight ? backoffsHit(maxBack) : backoffsReady)) {
+      return { change: step, rationale: "Increased load · Top set and back-offs met the progression targets" };
+    }
+    if (topReps < min) return { status: "hold", rationale: "Consolidate load · Retry the bottom of the range" };
+    return {
+      topTarget: Math.min(max, topReps + 1), backoffTarget, status: "hold",
+      rationale: backoffsReady ? "Hold load · Build reps within the range" : "Hold load · Bring both back-offs up to " + minBack
+    };
+  }
+
+  function accessoryProgression(first, later, range, options) {
+    const [min, max] = range;
+    const { step, easy, easyNote, offDay, sets, topRangeOnly } = options;
+    const workingSets = [first, ...later.slice(0, sets - 1)].filter(set => set.reps !== null && set.weight === first.weight);
+    const allHit = target => workingSets.length === sets && workingSets.every(set => set.reps >= target);
+    if (first.reps < min) {
+      const recovery = later.find(set => set.weight !== null && set.weight < first.weight && set.reps >= min && set.reps <= max);
+      if (recovery) {
+        return { weight: recovery.weight, topTarget: min + "–" + (min + 1), status: "adjusted",
+          rationale: "Adjusted load · The lighter " + recovery.weight + " lb set reached the target range" };
+      }
+    }
+    const lowest = Math.min(...workingSets.map(set => set.reps));
+    if (lowest <= min - 2) {
+      if (offDay && lowest === min - 2) return { status: "hold", rationale: "Hold load · Off-day noted last session" };
+      const cut = Math.max(step, recommendationRoundedLoad(first.weight * 0.05, step));
+      return { change: -cut, status: "adjusted", rationale: "Reduced load · Reps fell below the target range" };
+    }
+    if (lowest === min - 1) return { status: "hold", rationale: "Consolidate load · Retry the bottom of the range" };
+    if (allHit(max)) {
+      return { change: step, rationale: easy ? (easyNote ? "Easy effort last round · Exercise note" :
+        "Easy effort last round · RPE ≤7") : "Increased load · All working sets reached the top of the range" };
+    }
+    if (easy && !topRangeOnly && allHit(Math.max(min, max - 1))) {
+      return { change: step, rationale: "+" + step + " lb · Low RPE headroom" + (easyNote ? " from exercise note" : "") };
+    }
+    const targets = [first, ...later.slice(0, sets - 1)].map(set => set.reps !== null && set.weight === first.weight
+      ? Math.min(max, set.reps + 1) : min);
+    return { topTarget: targets.every(target => target === targets[0]) ? targets[0] : targets.join("/"),
+      status: "hold", rationale: "Hold load · Build reps or distance within the range" };
+  }
+
+  function recommendNext(index, exercise, currentLog, previous) {
+    if (!previous || (!previous.log && !previous.topSet && !legacyNumericLoad(previous.legacy?.weight))) return null;
+    if (!recommendationSetupMatches(currentLog, previous, exercise)) {
+      return { weight: null, backoffWeight: null, topTarget: null, backoffTarget: null,
+        summary: "Exercise setup changed", rationale: "Exercise setup changed · Use a load for the current setup" };
+    }
+    const reference = recommendationBaseline(previous, exercise, currentLog);
+    const log = reference.log;
+    const plan = planFor(index, exercise);
+    const range = target => target.match(/\d+/g).slice(0, 2).map(Number);
+    const topRange = range(exercise.primary ? plan.top : plan.target);
+    const backRange = exercise.primary ? range(plan.backoff) : null;
+    const bodyweight = currentLog.bw || exercise.id === "glute-ham-raise" ||
+      exercise.id === "weighted-chin-up" || exercise.id === "weighted-dip";
+    const step = !bodyweight && !exercise.distance && SMALL_PROGRESSION_STEPS.has(exercise.id) ? 2.5 : 5;
+    const [min, max] = topRange;
+    const first = log ? recommendationSet(log, exercise, 0) : {
+      weight: reference.topSet?.weight ?? coachingNumber(legacyNumericLoad(reference.legacy?.weight)),
+      reps: reference.topSet?.reps ?? null
+    };
+    const later = log ? log.sets.slice(1).map((_, offset) => recommendationSet(log, exercise, offset + 1)) : [];
+    if (first.weight === null || (log && first.reps === null)) return null;
+
+    const backoffs = exercise.primary && log ? [later[0] ?? { reps: null }, later[1] ?? { reps: null }] : [];
+    const recordedBackoffs = backoffs.filter(set => set.reps !== null && set.weight !== null);
+    const fallbackBackoff = recommendationNumber(log?.backoffWeight) ?? recommendationRoundedLoad(first.weight * 0.86, step);
+    const backoffWeight = !exercise.primary ? null : recordedBackoffs.length
+      ? Math.min(...recordedBackoffs.map(set => set.weight)) : fallbackBackoff;
+    const effort = recommendationEffort(reference);
+    const recentEffort = reference === previous ? effort : recommendationEffort(previous);
+    const caution = effort.caution || recentEffort.caution;
+    const highEffort = (recentEffort.rpe ?? 0) >= 9.5 ? recentEffort : (effort.rpe ?? 0) >= 9.5 ? effort : null;
+    const deload = isDeloadRound(at(index).round);
+    const projection = reference.topSet || (exercise.primary && Number.isInteger(reference.priorIndex) &&
+      reference.priorIndex < BLOCK_LENGTH && index >= BLOCK_LENGTH);
+    const project = () => recommendationRoundedLoad(first.weight * (1 + first.reps / 30) * (min === 3 ? 0.88 : 0.82), step);
+    const renderLoad = weight => bodyweight ? (weight > 0 ? "+" + weight : "BW") : String(weight);
+    const clampWeight = weight => Math.min(9999.99, Math.max(0, Math.round(weight * 100) / 100));
+    function result(rationale, options = {}) {
+      const { change = 0, status = "", topTarget = min, backoffTarget = backRange?.[0] ?? null } = options;
+      const weight = clampWeight(options.weight ?? first.weight + change);
+      const backoff = exercise.primary ? clampWeight(options.backoffWeight ?? backoffWeight + change) : null;
+      const amount = topTarget + (exercise.distance ? " m" : "");
+      let summary = renderLoad(weight) + " × " + amount;
+      if (backoff !== null) summary += " · BO " + renderLoad(backoff) + " × " + backoffTarget;
+      if (status) summary += " (" + status + ")";
+      return { weight, backoffWeight: backoff, topTarget: String(topTarget),
+        backoffTarget: backoffTarget === null ? null : String(backoffTarget), summary, rationale };
+    }
+
+    if (deload) {
+      const useProjection = projection && !caution && !highEffort;
+      const normalWeight = useProjection ? project() : first.weight;
+      const normalBackoff = useProjection ? recommendationRoundedLoad(normalWeight * 0.86, step) : backoffWeight;
+      const deloadLoad = load => Math.min(load, recommendationRoundedLoad(load * 0.87, step));
+      return result("Deload · Target RPE 6–7" + (caution ? " · Caution noted last time" : ""), {
+        weight: deloadLoad(normalWeight), backoffWeight: exercise.primary ? deloadLoad(normalBackoff) : null, status: "deload"
+      });
+    }
+    if (caution) {
+      const weight = recentEffort.caution && reference !== previous
+        ? Math.min(first.weight, recommendationSet(previous.log, exercise, 0).weight ?? first.weight) : first.weight;
+      return result("Held load · Caution noted last time", { weight,
+        backoffWeight: backoffWeight === null ? null : Math.min(weight, backoffWeight), status: "hold · caution" });
+    }
+    if (highEffort) {
+      const guide = highEffort === effort ? reference : previous;
+      const lastPlan = Number.isInteger(guide.priorIndex) ? planFor(guide.priorIndex, exercise) : plan;
+      const [lastMin] = range(exercise.primary ? lastPlan.top : lastPlan.target);
+      const planned = exercise.primary ? 1 : plan.sets;
+      const redline = highEffort.rpe === 10 && guide.log && guide.log.sets.slice(0, planned).some((_, setIndex) => {
+        const set = recommendationSet(guide.log, exercise, setIndex);
+        return set.reps !== null && set.reps <= lastMin;
+      });
+      const recentWeight = guide === reference ? first.weight : recommendationSet(guide.log, exercise, 0).weight;
+      const heldWeight = Math.min(first.weight, recentWeight ?? first.weight);
+      const weight = heldWeight - (redline ? step : 0);
+      const reason = highEffort.heavy ? "heavy note" : "RPE " + highEffort.rpe;
+      return result((redline ? "Reduced load" : "Hold load") + " · High effort (" + reason + ") last round", {
+        weight, backoffWeight: backoffWeight === null ? null : Math.min(weight, backoffWeight - (redline ? step : 0)),
+        topTarget: redline ? min : Math.max(min, Math.min(max, first.reps ?? min)),
+        status: (redline ? "adjusted" : "hold") + " · " + reason
+      });
+    }
+    if (projection) {
+      const weight = project();
+      return result(reference.topSet ? "Projected working load from the reported top set" :
+        "Strength block · Projected working load for the lower rep range", {
+        weight, backoffWeight: recommendationRoundedLoad(weight * 0.86, step)
+      });
+    }
+    if (reference !== previous) {
+      return result("Returned to Round " + at(reference.priorIndex).round + " working load after the deload", { status: "post-deload" });
+    }
+    if (!log) return result("Starting load from the last recorded weight", { status: "hold" });
+
+    const options = { step, offDay: effort.offDay, easy: effort.rpe !== null && effort.rpe <= 7, easyNote: effort.easy };
+    const bodyweightReps = bodyweight && (currentLog.bw || log.bw || first.weight === 0);
+    let progression;
+    if (exercise.primary) {
+      const plannedWeight = recommendationNumber(log.weight);
+      progression = primaryProgression(first, backoffs, topRange, backRange, {
+        ...options, bodyweight: bodyweightReps, topDropped: plannedWeight !== null && first.weight < plannedWeight,
+        lowerPrimary: exercise.id === "zercher-squat" || exercise.id === "romanian-deadlift-rdl"
+      });
+    } else {
+      progression = accessoryProgression(first, later, topRange, { ...options, sets: plan.sets,
+        topRangeOnly: bodyweightReps || exercise.distance });
+    }
+    return result(progression.rationale, progression);
   }
 
   function plateBreakdown(exercise, value, log) {
@@ -3109,19 +3401,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function sessionLiftPerformance(log, exercise) {
-    if (!log || log.sub || (log.bw && exercise.id !== "weighted-chin-up")) return null;
-    const addedLoadOnly = exercise.id === "weighted-chin-up";
+    if (!log) return null;
     let best = null;
-    for (const [setIndex, set] of log.sets.entries()) {
-      const reps = coachingNumber(set.amount);
-      if (!Number.isInteger(reps) || reps < 1) continue;
-      const weight = coachingNumber(set.weight || defaultWeightFor(log, exercise, setIndex)) ??
-        (addedLoadOnly && log.bw ? 0 : null);
-      if (weight === null || weight < 0 || (weight === 0 && !addedLoadOnly)) continue;
-      const value = addedLoadOnly ? weight : weight * (1 + reps / 30);
-      if (!best || value > best.value || (value === best.value && reps > best.reps)) {
-        best = { value, weight, reps };
-      }
+    for (let setIndex = 0; setIndex < log.sets.length; setIndex++) {
+      const point = workoutRecordPoint(log, exercise, setIndex);
+      if (historyBetterPoint(point, best)) best = point;
     }
     return best;
   }
@@ -3137,7 +3421,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const values = points.map(point => point.value);
     const low = Math.min(...values);
     const high = Math.max(...values);
-    const statistic = exercise.id === "weighted-chin-up" ? "added load" : "estimated 1RM";
+    const statistic = exercise.id === "weighted-chin-up" ? "estimated added 1RM" : "estimated 1RM";
     svg.setAttribute("aria-label", exercise.name + " " + statistic + " in pounds, first to latest: " +
       values.map(roundedCoachingWeight).join(", "));
     const positions = values.map((value, i) => [
@@ -3166,8 +3450,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function liftPerformanceHistory(exercise, before = TOTAL) {
     const references = historyTopSets();
     return [
-      historyReferencePoint(exercise, references[exercise.id], true),
-      historyReferencePoint(exercise, references["best:" + exercise.id]),
+      historyReferencePoint(references[exercise.id]),
+      historyReferencePoint(references["best:" + exercise.id]),
       ...legacyLiftPoints(exercise),
       ...preview.cycles.flatMap(cycle => historyLiftPointsFrom(cycle.sessions, exercise)),
       ...historyLiftPointsFrom(preview.sessions, exercise, historyWorkoutIndices(preview.sessions).filter(index => index < before))
@@ -3175,11 +3459,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function liveLiftEstimate(exercise, log, prior) {
-    if (!exercise.primary || exercise.id === "weighted-chin-up") return "";
+    if (!exercise.primary) return "";
     const current = sessionLiftPerformance(log, exercise);
     if (!current) return "";
-    const best = prior.length && prior.every(point => current.value > point.value + 1e-7);
-    return "Est. 1RM " + roundedCoachingWeight(current.value) + " lb" + (best ? " · New best" : "");
+    const best = prior.length && historyBetterPoint(current, historyBestPoint(prior));
+    const estimate = exercise.id === "weighted-chin-up"
+      ? "Est. added 1RM +" + roundedCoachingWeight(current.value) + " lb"
+      : "Est. 1RM " + roundedCoachingWeight(current.value) + " lb";
+    return estimate + (best ? " · New best" : "");
   }
 
   function historyWorkoutIndices(sessions, newestFirst = false) {
@@ -3198,22 +3485,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return points;
   }
 
-  function historyReferencePoint(exercise, reference, isReported = false) {
-    if (!reference || (isReported && exercise.id === "weighted-chin-up")) return null;
+  function historyReferencePoint(reference) {
+    if (!reference) return null;
     const { reps, weight } = reference;
-    const addedLoad = exercise.id === "weighted-chin-up";
-    if (reps < 1 || weight < 0 || (!addedLoad && !weight)) return null;
-    return { weight, reps, value: addedLoad ? weight : weight * (1 + reps / 30) };
+    if (!(weight > 0) || !Number.isInteger(reps) || reps < 1) return null;
+    return { weight, reps, value: weight * (1 + reps / 30) };
   }
 
-  function historyBetterPoint(candidate, best, exercise) {
-    if (!candidate) return false;
-    return !best || candidate.value > best.value + 1e-7 ||
-      (exercise.id === "weighted-chin-up" && candidate.value === best.value && candidate.reps > best.reps);
+  function historyBetterPoint(candidate, best) {
+    return Boolean(candidate && (!best || candidate.value > best.value + 1e-7));
   }
 
-  function historyBestPoint(points, exercise) {
-    return points.reduce((best, candidate) => historyBetterPoint(candidate, best, exercise) ? candidate : best, null);
+  function historyBestPoint(points) {
+    return points.reduce((best, candidate) => historyBetterPoint(candidate, best) ? candidate : best, null);
   }
 
   async function archiveCurrentCycle() {
@@ -3241,14 +3525,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (const exercise of EXERCISES.values()) {
       if (!exercise.primary) continue;
       const key = "best:" + exercise.id;
-      const best = historyBestPoint(historyLiftPointsFrom(preview.sessions, exercise, indices), exercise);
+      const best = historyBestPoint(historyLiftPointsFrom(preview.sessions, exercise, indices));
       const previous = historyBestPoint([
-        historyReferencePoint(exercise, references[key]),
-        historyReferencePoint(exercise, references[exercise.id], true),
+        historyReferencePoint(references[key]),
+        historyReferencePoint(references[exercise.id]),
         ...legacyLiftPoints(exercise),
         ...archives.flatMap(([sessions, indices]) => historyLiftPointsFrom(sessions, exercise, indices))
-      ], exercise);
-      if (historyBetterPoint(best, previous, exercise)) {
+      ]);
+      if (historyBetterPoint(best, previous)) {
         topSets[key] = { weight: best.weight, reps: best.reps };
       }
     }
@@ -3325,8 +3609,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (!point) {
       cell.textContent = "—";
     } else if (exercise.id === "weighted-chin-up") {
-      const load = point.weight === 0 ? "BW" : "+" + roundedCoachingWeight(point.weight) + " lb";
-      cell.append(node("div", "", load + " × " + point.reps), node("small", "table-subtitle", "Added load"));
+      cell.append(
+        node("div", "", "+" + roundedCoachingWeight(point.value) + " lb est. added 1RM"),
+        node("small", "table-subtitle", "+" + roundedCoachingWeight(point.weight) + " × " + point.reps)
+      );
     } else {
       cell.append(
         node("div", "", roundedCoachingWeight(point.value) + " lb"),
@@ -3353,26 +3639,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (const exercise of EXERCISES.values()) {
       if (!exercise.primary) continue;
       const reference = references[exercise.id];
-      const reported = historyReferencePoint(exercise, reference, true);
-      const storedBest = historyReferencePoint(exercise, references["best:" + exercise.id]);
+      const reported = historyReferencePoint(reference);
+      const storedBest = historyReferencePoint(references["best:" + exercise.id]);
       const previous = [...legacyLiftPoints(exercise),
         ...archives.flatMap(([sessions, indices]) => historyLiftPointsFrom(sessions, exercise, indices))];
       const current = historyLiftPointsFrom(preview.sessions, exercise, currentIndices);
       const all = [...(reported ? [reported] : []), ...previous, ...current];
-      const best = historyBestPoint([...all, storedBest], exercise);
-      const cycleBest = historyBestPoint(current, exercise);
-      const earlierBest = historyBestPoint([reported, storedBest, ...previous], exercise);
+      const best = historyBestPoint([...all, storedBest]);
+      const cycleBest = historyBestPoint(current);
+      const earlierBest = historyBestPoint([reported, storedBest, ...previous]);
       const title = headingCell("th", exercise.name, "row");
       if (reference) {
-        const label = exercise.id === "weighted-chin-up" ? "Reported pull-up" : "Reported";
-        title.append(node("small", "table-subtitle", label + " · " + formatTopSet(reference)));
+        title.append(node("small", "table-subtitle", "Reported · " + formatTopSet(reference, exercise)));
       }
       const cycleCell = historyPerformanceCell(cycleBest, exercise);
-      if (earlierBest && historyBetterPoint(cycleBest, earlierBest, exercise)) {
+      if (earlierBest && historyBetterPoint(cycleBest, earlierBest)) {
         cycleCell.append(node("small", "set-count all-sets", "New best"));
       }
       const trend = node("td");
-      if (all.length >= 2) {
+      if (all.length) {
         const sparkline = liftSparkline(exercise, all);
         sparkline.setAttribute("height", "32");
         sparkline.setAttribute("class", "lift-sparkline history-sparkline");
@@ -3409,11 +3694,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const drops = set.drops.filter(drop => drop.amount).map(drop => formatSet(drop, "", exercise, log.bw));
       work.push(workSet + (drops.length ? " (drop " + drops.join(", ") + ")" : ""));
     }
-    if (!work.length && !log.notes) return "";
+    if (!work.length && !log.notes && !log.rpe) return "";
     const name = markdownWorkoutText(exercise.name);
     const alternate = log.sub ? " (sub " + markdownWorkoutText(log.sub) + ")" : "";
     return "- **" + name + "**" + alternate +
-      (work.length ? " · " + work.join(", ") : "") + (log.notes ? " · " + markdownWorkoutText(log.notes) : "");
+      (work.length ? " · " + work.join(", ") : "") + (log.rpe ? " · " + rpeLabel(log.rpe) : "") +
+      (log.notes ? " · " + markdownWorkoutText(log.notes) : "");
   }
 
   function workoutMarkdownSummary(now = new Date()) {
@@ -3917,12 +4203,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const records = [];
     for (const [id, log] of Object.entries(session.logs ?? {})) {
       const exercise = EXERCISES.get(id);
-      if (!exercise || exercise.distance || workoutIsAddedLoad(exercise) || log.bw || log.sub) continue;
+      if (!exercise) continue;
       const actual = sessionLiftPerformance(log, exercise);
       if (!actual) continue;
-      const earlier = liftPerformanceHistory(exercise, index).map(point => point.value).filter(Number.isFinite);
-      if (earlier.length && earlier.every(value => actual.value > value + 1e-7)) {
-        records.push({ name: exercise.name, value: actual.value });
+      const earlier = historyBestPoint(liftPerformanceHistory(exercise, index));
+      if (earlier && historyBetterPoint(actual, earlier)) {
+        records.push({ exercise, value: actual.value });
       }
     }
     return records;
@@ -4086,8 +4372,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const list = node("ul", "workout-completion-records");
           for (const record of records) {
             const item = node("li");
+            const estimate = record.exercise.id === "weighted-chin-up"
+              ? "+" + workoutNumber(record.value) + " lb est. added 1RM"
+              : workoutNumber(record.value) + " lb est. 1RM";
             item.append(node("span", "workout-pr-pill", "PR"),
-              node("span", "", record.name + " · " + workoutNumber(record.value) + " lb est. 1RM"));
+              node("span", "", record.exercise.name + " · " + estimate));
             list.append(item);
           }
           surface.append(list);
@@ -4255,13 +4544,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function workoutRecordPoint(log, exercise, setIndex) {
-    if (exercise.distance || workoutIsAddedLoad(exercise) || log.sub || log.bw || log.substitute || log.bodyweight) return null;
+    if (exercise.distance || exercise.id === "weighted-dip" || log.sub || log.substitute ||
+      (exercise.id !== "weighted-chin-up" && (log.bw || log.bodyweight))) return null;
     const set = log.sets[setIndex];
     if (!set) return null;
     const reps = coachingNumber(set.amount);
     const weight = coachingNumber(set.weight || defaultWeightFor(log, exercise, setIndex));
-    if (!(weight > 0) || !Number.isInteger(reps) || reps < 1) return null;
-    return { weight, reps, value: weight * (1 + reps / 30) };
+    return historyReferencePoint({ weight, reps });
   }
 
   function playWorkoutRecordChord() {
@@ -4304,10 +4593,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function updateSetPR({ index, exercise, log, setIndex, header, row, history, announce = false }) {
     const point = workoutRecordPoint(log, exercise, setIndex);
-    const previousBest = (history ?? []).reduce((best, prior) =>
-      Number.isFinite(prior?.value) && prior.value > best ? prior.value : best, 0);
+    const previousBest = historyBestPoint(history ?? []);
     let badge = workoutPRBadges.get(header);
-    if (!point || !previousBest || point.value <= previousBest + .000001) {
+    if (!previousBest || !historyBetterPoint(point, previousBest)) {
       if (badge) {
         badge.remove();
         workoutPRBadges.delete(header);
@@ -4337,17 +4625,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   const CONSISTENCY_DAY_MS = 86400000;
-  const CONSISTENCY_WEEKS = 16;
   const CONSISTENCY_WEEKDAYS = [
     ["Mon", "Monday"], ["Tue", "Tuesday"], ["Wed", "Wednesday"], ["Thu", "Thursday"],
     ["Fri", "Friday"], ["Sat", "Saturday"], ["Sun", "Sunday"]
   ];
   const CONSISTENCY_MODALITIES = {
-    lift: "Lift", cardio: "Row/Run", soccer: "Soccer", multi: "Multi-session day"
+    lift: "Lift", cardio: "Cardio", multi: "Multi-session"
   };
   const consistencyFullDate = new Intl.DateTimeFormat(undefined, { dateStyle: "full", timeZone: "UTC" });
-  const consistencyShortDate = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeZone: "UTC" });
-  const consistencyMonth = new Intl.DateTimeFormat(undefined, { month: "short", timeZone: "UTC" });
+  const consistencyMonth = new Intl.DateTimeFormat(undefined, { month: "long", year: "numeric", timeZone: "UTC" });
+  let consistencySelectedMonth = null;
 
   function consistencyDayNumber(value) {
     if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
@@ -4359,6 +4646,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function consistencyMonday(day) {
     const weekday = ((day + 3) % 7 + 7) % 7;
     return day - weekday;
+  }
+
+  function consistencyMonthStart(day, offset = 0) {
+    const date = new Date(day * CONSISTENCY_DAY_MS);
+    return date.setUTCMonth(date.getUTCMonth() + offset, 1) / CONSISTENCY_DAY_MS;
   }
 
   function consistencyCollect(today = localDate()) {
@@ -4376,7 +4668,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const index = Number(key);
         if (!isWorkoutIndex(index) || !session.done || !session.savedAt) continue;
         const { phase, block, round } = at(index);
-        const sport = phase.type === "lift" ? "lift" : "cardio";
+        const sport = phase.type === "lift" && session.method !== "soccer" ? "lift" : "cardio";
         append(consistencyDayNumber(localDate(new Date(session.savedAt))), {
           sport, source: archived === null ? "current" : "archived",
           title: phase.name, subtitle: [archived, block, "Round " + round].filter(Boolean).join(" · "),
@@ -4388,24 +4680,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (const cycle of preview.cycles ?? []) appendSessions(cycle.sessions, cycle.label);
     for (const entry of legacyHistory()) {
       if (!entry.savedAt || entry.phase === 4) continue;
-      const sport = [1, 3, 5].includes(entry.phase) ? "lift" : "cardio";
+      const sport = [1, 3, 5].includes(entry.phase) && entry.method !== "soccer" ? "lift" : "cardio";
       append(consistencyDayNumber(localDate(new Date(entry.savedAt))), {
         sport, source: "legacy", title: entry.title, subtitle: "Macrocycle 1 · Week " + entry.round,
         notes: entry.notes, entry
       });
     }
+    for (const [key, session] of Object.entries(preview.legacyPreview)) {
+      if (session.method !== "soccer" || !session.done || !session.savedAt) continue;
+      const { block, round } = at(Number(key));
+      append(consistencyDayNumber(localDate(new Date(session.savedAt))), {
+        sport: "cardio", source: "soccer", title: "Soccer",
+        subtitle: block + " · Round " + round, notes: session.notes
+      });
+    }
     for (const [date, notes] of Object.entries(preview.soccer)) {
-      append(consistencyDayNumber(date), { sport: "soccer", source: "soccer", title: "Soccer", notes });
+      append(consistencyDayNumber(date), { sport: "cardio", source: "soccer", title: "Soccer", notes });
     }
     const currentWeek = consistencyMonday(todayNumber);
     let week = activeWeeks.has(currentWeek) ? currentWeek : currentWeek - 7;
     let streak = 0;
     for (; activeWeeks.has(week); week -= 7) streak++;
-    return { activities, streak, today: todayNumber, start: currentWeek - 7 * (CONSISTENCY_WEEKS - 1) };
+    return { activities, streak, today: todayNumber };
   }
 
   function consistencyModality(entries) {
-    return entries.length > 1 ? "multi" : (entries[0]?.sport ?? "empty");
+    return entries.length > 1 ? "multi" : entries[0]?.sport;
   }
 
   function consistencyActivityDetails(activity) {
@@ -4415,7 +4715,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (activity.sport === "lift") {
         for (const exercise of activity.phase.exercises) {
           const log = activity.session.logs?.[exercise.id];
-          if (!log?.sets.some(set => set.amount) && !log?.notes) continue;
+          if (!log?.sets.some(set => set.amount) && !log?.notes && !log?.rpe) continue;
           const group = node("div");
           group.append(node("h3", "", exercise.name));
           logSummary(group, log, exercise);
@@ -4435,7 +4735,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
     }
     if (!content.childNodes.length) return null;
-    details.append(node("summary", "", activity.sport === "lift" ? "Exercise log" : "Row metrics"), content);
+    const label = activity.sport === "lift" ? "Exercise log" : activity.session?.row ? "Row metrics" : "Cardio log";
+    details.append(node("summary", "", label), content);
     return details;
   }
 
@@ -4473,74 +4774,54 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return mark;
   }
 
-  function consistencyDayLabel(day, entries, short = false) {
-    const format = short ? consistencyShortDate : consistencyFullDate;
+  function consistencyDayLabel(day, entries) {
     const category = CONSISTENCY_MODALITIES[consistencyModality(entries)];
     const count = entries.length > 1 ? " · " + entries.length + " sessions" : "";
-    return format.format(day * CONSISTENCY_DAY_MS) + " · " + category + count;
+    return consistencyFullDate.format(day * CONSISTENCY_DAY_MS) + " · " + category + count;
   }
 
-  function consistencyCalendar(model) {
+  function consistencyCalendar(model, month) {
     const table = node("table", "consistency-calendar");
-    table.setAttribute("aria-label", "16-week training calendar");
+    table.setAttribute("aria-labelledby", "consistency-month");
     const head = node("thead");
-    const months = node("tr");
-    const corner = node("td");
-    months.append(corner);
-    const leadingColumn = node("colgroup");
-    leadingColumn.append(node("col"));
-    table.append(leadingColumn);
-    let group = null;
-    const groups = [];
-    for (let column = 0; column < CONSISTENCY_WEEKS; column++) {
-      const start = model.start + column * 7;
-      const date = new Date(start * CONSISTENCY_DAY_MS);
-      const yearMonth = date.toISOString().slice(0, 7);
-      if (!group || group.key !== yearMonth) {
-        group = { key: yearMonth, label: consistencyMonth.format(date), count: 0 };
-        groups.push(group);
-      }
-      group.count++;
+    const weekdays = node("tr");
+    for (const [short, full] of CONSISTENCY_WEEKDAYS) {
+      const heading = node("th", "consistency-weekday", short);
+      heading.scope = "col";
+      heading.setAttribute("aria-label", full);
+      weekdays.append(heading);
     }
-    for (const { label, count } of groups) {
-      const columns = node("colgroup");
-      columns.span = count;
-      table.append(columns);
-      const month = node("th", "consistency-month", count > 1 ? label : "");
-      month.scope = "colgroup";
-      month.colSpan = count;
-      if (count === 1) month.setAttribute("aria-label", label);
-      months.append(month);
-    }
-    head.append(months);
+    head.append(weekdays);
     table.append(head);
     const body = node("tbody");
-    CONSISTENCY_WEEKDAYS.forEach(([short, full], weekday) => {
+    const last = consistencyMonthStart(month, 1) - 1;
+    for (let week = consistencyMonday(month); week <= last; week += 7) {
       const row = node("tr");
-      const heading = node("th", "consistency-weekday", short);
-      heading.scope = "row";
-      heading.setAttribute("aria-label", full);
-      row.append(heading);
-      for (let column = 0; column < CONSISTENCY_WEEKS; column++) {
-        const day = model.start + column * 7 + weekday;
+      for (let day = week; day < week + 7; day++) {
+        const date = new Date(day * CONSISTENCY_DAY_MS);
+        const dayLabel = String(date.getUTCDate());
         const entries = model.activities.get(day) ?? [];
         const cell = node("td", "consistency-cell");
+        if (day < month || day > last) cell.dataset.adjacent = "true";
         if (day > model.today) cell.dataset.future = "true";
         if (day === model.today) cell.dataset.today = "true";
-        const mark = consistencyMark(consistencyModality(entries));
+        let dayContent;
         if (entries.length) {
           const label = consistencyDayLabel(day, entries);
-          const action = button("", () => openConsistencyDay(day, entries), "consistency-day");
-          action.setAttribute("aria-label", label);
-          action.title = label;
-          if (day === model.today) action.setAttribute("aria-current", "date");
-          action.append(mark);
-          cell.append(action);
-        } else cell.append(mark);
+          dayContent = button(dayLabel, () => openConsistencyDay(day, entries), "consistency-day");
+          dayContent.dataset.modality = consistencyModality(entries);
+          dayContent.setAttribute("aria-label", label);
+          dayContent.title = label;
+        } else {
+          dayContent = node("time", "consistency-day", dayLabel);
+          dayContent.dateTime = date.toISOString().slice(0, 10);
+        }
+        if (day === model.today) dayContent.setAttribute("aria-current", "date");
+        cell.append(dayContent);
         row.append(cell);
       }
       body.append(row);
-    });
+    }
     table.append(body);
     return table;
   }
@@ -4551,7 +4832,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const heading = node("div", "row between");
     heading.append(node("h2", "", "Training consistency"), node("p", "muted",
       model.streak + "-week streak"));
-    card.append(heading, consistencyCalendar(model));
+    const currentMonth = consistencyMonthStart(model.today);
+    let month = Math.min(consistencySelectedMonth ?? currentMonth, currentMonth);
+    const controls = node("div", "consistency-controls");
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Calendar month");
+    const label = node("p", "consistency-month");
+    label.id = "consistency-month";
+    label.setAttribute("aria-live", "polite");
+    label.setAttribute("aria-atomic", "true");
+    const previous = button("‹", () => showMonth(consistencyMonthStart(month, -1)), "consistency-arrow");
+    const next = button("›", () => showMonth(consistencyMonthStart(month, 1)), "consistency-arrow");
+    const today = button("Today", () => showMonth(currentMonth));
+    previous.setAttribute("aria-label", "Previous month");
+    next.setAttribute("aria-label", "Next month");
+    controls.append(previous, label, next, today);
+    const calendar = node("div");
+    card.append(heading, controls, calendar);
+
+    function showMonth(selectedMonth) {
+      const focused = document.activeElement;
+      month = Math.min(selectedMonth, currentMonth);
+      consistencySelectedMonth = month === currentMonth ? null : month;
+      label.textContent = consistencyMonth.format(month * CONSISTENCY_DAY_MS);
+      next.disabled = month === currentMonth;
+      today.hidden = month === currentMonth;
+      calendar.replaceChildren(consistencyCalendar(model, month));
+      if ((focused === next && next.disabled) || (focused === today && today.hidden)) previous.focus({ preventScroll: true });
+    }
+    showMonth(month);
 
     const legend = node("ul", "consistency-legend");
     for (const [key, label] of Object.entries(CONSISTENCY_MODALITIES)) {
@@ -4560,25 +4869,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       legend.append(item);
     }
     card.append(legend);
-
-    const visibleDays = [...model.activities.keys()].filter(day => day >= model.start).sort((a, b) => b - a);
-    if (visibleDays.length) {
-      const picker = node("div", "consistency-picker");
-      const label = node("label", "", "Logged day");
-      const select = node("select");
-      for (const day of visibleDays) {
-        const option = node("option", "", consistencyDayLabel(day, model.activities.get(day), true));
-        option.value = String(day);
-        select.append(option);
-      }
-      label.append(select);
-      picker.append(label, button("View day", () => {
-        const day = Number(select.value);
-        const entries = model.activities.get(day);
-        if (entries && visibleDays.includes(day)) openConsistencyDay(day, entries);
-      }));
-      card.append(picker);
-    } else card.append(node("p", "muted", "No activity logged in the last 16 weeks."));
     return card;
   }
 
@@ -4588,6 +4878,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </script>
 </body>
 </html>
+
 
 
 
