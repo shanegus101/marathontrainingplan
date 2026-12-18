@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; font-src data:; style-src 'sha256-VEzDK6eG+W/BPAieXL/fefpop4hsKRVbujcyBi7BYA0='; script-src 'sha256-2ECUelk2NssB4r8OusnPcFXfmlbWABjtn9pJvVLZz7k='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; font-src data:; style-src 'sha256-eAhy552zJW7E5ctK78zrbPM7UdnbtI0cni0AcVHPwbw='; script-src 'sha256-zdQttjFiarW9sdTW+bJ2gAZJIpN6ubYbC91rmZFQKvQ='">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f2f5f9">
+  <meta name="theme-color" content="#f6f2ea">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <title>Workout Log</title>
   <!-- IBM Plex Sans license
@@ -114,22 +114,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     :root {
       color-scheme: light;
-      --canvas: #f2f5f9;
-      --panel: #fff;
-      --inset: #f7f9fc;
-      --caption: #edf2f8;
-      --ink: #15263b;
-      --text: #25364b;
-      --muted: #4d6078;
-      --line: #d9e2ee;
-      --control: #8192a9;
-      --blue: #1c53a5;
-      --blue-dark: #164485;
-      --blue-tint: #e8f1ff;
-      --green: #185b38;
-      --green-tint: #e5f4ea;
-      --green-line: #4a8867;
-      --radius: 10px;
+      --canvas: #f6f2ea;
+      --panel: #fcfaf5;
+      --inset: #efeae0;
+      --caption: #f2ede4;
+      --ink: #231f1d;
+      --text: #332c28;
+      --muted: #6e655f;
+      --line: #dcd4c6;
+      --control: #8d7a6c;
+      --accent: #c84b31;
+      --accent-ink: #a33722;
+      --accent-tint: #f3e8de;
+      --green: #4a6b53;
+      --green-tint: #e6ede2;
+      --radius: 4px;
       --gutter: clamp(12px, 3.6vw, 28px);
     }
 
@@ -141,13 +140,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       font: 1rem/1.5 "IBM Plex Sans", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
     }
     button, input, textarea, select, summary { font: inherit; }
-    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+    :focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
     button, summary { cursor: pointer; }
     button {
       min-height: 44px;
       padding: 8px 13px;
       border: 1px solid var(--control);
-      border-radius: 9px;
+      border-radius: var(--radius);
       background: var(--panel);
       color: var(--ink);
       font-weight: 600;
@@ -155,19 +154,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     button:disabled { opacity: .48; cursor: default; }
     .primary {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: white;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
     button[aria-pressed="true"]:not(.primary) {
-      background: var(--blue-tint);
-      border-color: var(--blue);
-      color: var(--blue-dark);
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent-ink);
     }
     button.link {
       border-color: transparent;
       background: transparent;
-      color: var(--blue);
+      color: var(--accent-ink);
     }
 
     header {
@@ -188,7 +187,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       align-items: center;
       justify-content: space-between;
       gap: 8px 20px;
-      padding-block: 10px;
+      padding-block: 4px 0;
     }
     nav { display: flex; gap: 6px; }
     .topbar nav {
@@ -198,15 +197,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .topbar nav button {
       flex: 1;
       padding-inline: 11px;
-      border-color: transparent;
-      border-radius: 8px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
       background: transparent;
       color: var(--muted);
       font-size: .92rem;
     }
     .topbar nav button[aria-current="page"] {
-      background: var(--blue-tint);
-      color: var(--blue-dark);
+      border-bottom-color: var(--accent);
+      color: var(--accent-ink);
     }
 
     main {
@@ -214,7 +214,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       padding-bottom: max(36px, env(safe-area-inset-bottom, 0px));
     }
     p, h1, h2, h3 { margin: 0; overflow-wrap: anywhere; }
-    h1, h2, h3 { color: var(--ink); line-height: 1.2; }
+    h1, h2, h3 { color: var(--ink); line-height: 1.2; font-family: Georgia, "Times New Roman", serif; }
     h1 {
       font-size: clamp(2rem, 7.5vw, 3rem);
       font-weight: 700;
@@ -228,7 +228,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .muted { color: var(--muted); font-size: .89rem; }
     .eyebrow {
       margin: 0 0 3px;
-      color: var(--blue-dark);
+      color: var(--accent-ink);
       font-size: .9rem;
       font-weight: 650;
     }
@@ -239,7 +239,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .notice {
       padding: 9px 12px;
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: var(--radius);
       background: var(--caption);
       color: var(--muted);
       font-size: .88rem;
@@ -252,12 +252,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       background: var(--panel);
     }
     .card { padding: clamp(12px, 3vw, 18px); }
+    .table-card { border: 0; border-radius: 0; }
     .set {
       display: grid;
       gap: 8px;
       padding: 11px;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: var(--radius);
       background: var(--inset);
     }
     .drop {
@@ -285,16 +286,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--control);
-      border-radius: 8px;
+      border-bottom-width: 2px;
+      border-radius: var(--radius);
       background: var(--panel);
       color: var(--ink);
       font-size: 1rem;
     }
     input, .progress, .progression-table, .row-results { font-variant-numeric: tabular-nums; }
+    ::placeholder { color: var(--muted); opacity: 1; }
     textarea { resize: vertical; }
     .compare {
-      padding: 7px 0 7px 11px;
-      border-left: 3px solid var(--blue);
+      padding: 8px 10px 8px 11px;
+      border-inline-start: 2px solid var(--accent);
+      background: var(--accent-tint);
     }
     .notes { white-space: pre-wrap; }
     .sticky {
@@ -303,10 +307,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       bottom: 0;
       padding: 8px 0 max(8px, env(safe-area-inset-bottom, 0px));
       background: var(--canvas);
+      border-top: 1px solid var(--line);
     }
     .sticky button { flex: 1; min-height: 48px; }
     .save-feedback { flex: 1 0 100%; }
     .save-feedback:empty { display: none; }
+    .rest-hud { flex: 1 0 100%; }
+    .rest-timer { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); padding: 2px 5px 2px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); }
+    .rest-clock { font-variant-numeric: tabular-nums; font-weight: 650; }
+    .rest-dismiss { border-color: transparent; border-radius: 999px; }
+    .backup-reminder { margin-bottom: 12px; padding: 8px 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; background: var(--caption); border-radius: var(--radius); }
+    .backup-reminder-actions, .field-steppers, .entry-tools { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .stepper-field { min-width: 0; display: grid; gap: 4px; }
+    .stepper-button { min-width: 44px; padding-inline: 5px; font-size: .86rem; }
+    .plate-breakdown:empty, .progression-nudge:empty { display: none; }
+    .set-count { display: block; margin-top: 3px; font-size: .75rem; font-variant-numeric: tabular-nums; }
+    .set-count.all-sets { color: var(--green); }
+    .lift-sparkline { display: block; width: 100%; max-width: 112px; height: 40px; color: var(--accent-ink); }
     summary { min-height: 44px; padding: 10px 0; color: var(--ink); font-weight: 650; }
     ol { margin: 0; padding-left: 24px; }
     li { margin: 0 0 4px; }
@@ -323,15 +340,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       overflow-wrap: anywhere;
     }
     .phase-picker .current-phase {
-      border: 2px solid var(--blue);
-      background: var(--blue-tint);
-      color: var(--blue-dark);
+      border: 2px solid var(--accent);
+      background: var(--accent-tint);
+      color: var(--accent-ink);
       font-weight: 700;
     }
     .phase-picker .phase-done,
     .phase-picker .phase-done[aria-pressed="true"]:not(.primary) {
       background: var(--green-tint);
-      border-color: var(--green-line);
+      border-color: var(--green);
       color: var(--green);
     }
     .phase-picker .phase-done[aria-pressed="true"]:not(.primary) {
@@ -348,6 +365,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     table { width: 100%; border-spacing: 0; table-layout: fixed; }
     caption {
       padding: 12px 10px;
+      border-top: 2px solid var(--ink);
       color: var(--ink);
       text-align: left;
       font-size: .91rem;
@@ -361,10 +379,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       overflow-wrap: anywhere;
     }
     th[scope="col"] {
-      background: var(--caption);
+      border-top: 2px solid var(--ink);
+      background: var(--panel);
       color: var(--muted);
       font-size: .8rem;
       font-weight: 650;
+      text-transform: uppercase;
+      letter-spacing: .045em;
     }
     th[scope="row"] { color: var(--ink); }
     tbody tr:last-child > * { border-bottom: 0; }
@@ -379,10 +400,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     .lift-target { display: block; margin-top: 4px; font-size: .84rem; font-weight: 650; }
     .lift-editor td { background: var(--inset); }
-    .lift-editor .card { padding: 10px; box-shadow: none; }
+    .lift-editor .card { padding: 10px; border: 0; }
     .warmup th[scope="row"] { width: 35%; }
     .check-option { display: flex; align-items: center; gap: 8px; min-height: 44px; }
-    .check-option input { width: 19px; min-height: 19px; accent-color: var(--blue); }
+    .check-option input { width: 19px; min-height: 19px; accent-color: var(--accent); }
     .progression-table th, .progression-table td { padding-inline: 6px; font-size: .82rem; }
     .progression-table th:first-child { width: 18%; }
     .row-results { color: var(--text); }
@@ -400,8 +421,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       .progression-table th, .progression-table td { padding-inline: 12px; font-size: .92rem; }
     }
     @media (hover: hover) {
-      button:not(:disabled):hover { border-color: var(--blue); }
-      button.primary:not(:disabled):hover { background: var(--blue-dark); }
+      button:not(:disabled):hover { border-color: var(--accent); }
+      button.primary:not(:disabled):hover { background: var(--accent-ink); }
       .phase-picker button.phase-done:not(:disabled):hover { border-color: var(--green); }
     }
     [hidden] { display: none !important; }
@@ -419,6 +440,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </header>
   <main>
     <p id="status" class="muted" role="status"></p>
+    <div id="backupHud" hidden></div>
     <div id="view"></div>
     <input id="backupFile" type="file" accept=".json,application/json" hidden>
   </main>
@@ -685,9 +707,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const TOTAL = BLOCKS.length * BLOCK_LENGTH;
   const LAST_WORKOUT = TOTAL - PHASES.length + WORKOUT_OFFSETS.at(-1);
   const LOWER_A_LOG_REVISION = 1;
+  const PLYO_DAYS = PHASES.flatMap((phase, offset) => phase.type === "lift" ? [offset] : []);
+  const PLYO_ROTATIONS = [
+    ["Box Jump", "Medicine Ball Slam", "Broad Jump", "Lateral Hops"],
+    ["Squat Jump", "Medicine Ball Chest Pass", "Low Hurdle Hops", "Medicine Ball Rotational Throw"],
+    ["Countermovement Jump", "Medicine Ball Scoop Toss", "Forward Line Hops", "Plyometric Push-Up"],
+    ["Seated Box Jump", "Overhead Medicine Ball Throw", "Pogo Hops", "Incline Plyometric Push-Up"]
+  ];
+  const PLYO_NAMES = new Set(PLYO_ROTATIONS.flat());
+  const PLYO_INTERVAL_DAYS = 28;
+  const UTC_DAY_MS = 86400000;
   const ROW_PROGRESSION = [
-    { zone2: [10, 12, 14, 12, 15, 16, 17, 14], long: [6, 6, 7, 5, 7, 7, 8, 6], short: [12, 12, 13, 10, 13, 14, 14, 12] },
-    { zone2: [14, 15, 16, 12, 15, 16, 17, 14], long: [6, 6, 6, 5, 7, 6, 7, 6], short: [12, 12, 13, 10, 13, 13, 14, 12] }
+    { zone2: [11, 13, 15, 12, 16, 17, 18, 14], long: [6, 6, 7, 5, 7, 7, 8, 6], short: [12, 12, 13, 10, 13, 14, 14, 12] },
+    { zone2: [15, 16, 17, 12, 16, 17, 18, 14], long: [6, 6, 6, 5, 7, 6, 7, 6], short: [12, 12, 13, 10, 13, 13, 14, 12] }
   ];
   const ROW_METRICS = [
     { key: "pieces", label: "Intervals completed", unit: " intervals", max: 99, length: 2 },
@@ -703,7 +735,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     History: document.getElementById("historyTab"),
     Program: document.getElementById("programTab")
   };
-  let preview = { sessions: {}, soccer: {}, topSets: {}, resumeIndex: null, lowerALogRevision: 0 };
+  let preview = { sessions: {}, soccer: {}, topSets: {}, resumeIndex: null, lowerALogRevision: 0, plyoStart: null };
   let bundledLegacy = [];
   let bundledTopSets = {};
   let importedLegacy = [];
@@ -797,6 +829,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return ROW_METRICS.some(metric => Boolean(row[metric.key]));
   }
 
+  function plyoStartDay() {
+    const today = localDate();
+    if (preview.plyoStart) return preview.plyoStart < today ? preview.plyoStart : today;
+    const first = Object.entries(preview.sessions).reduce((earliest, [index, session]) =>
+      isWorkoutIndex(Number(index)) && session.savedAt && (!earliest || session.savedAt < earliest)
+        ? session.savedAt : earliest, null);
+    const inferred = first ? localDate(new Date(first)) : today;
+    return inferred < today ? inferred : today;
+  }
+
+  function plyoWindow(start, today) {
+    const elapsed = Math.max(0, (Date.parse(today) - Date.parse(start)) / UTC_DAY_MS);
+    return Math.floor(elapsed / PLYO_INTERVAL_DAYS);
+  }
+
+  function plannedPlyo(index, today = localDate()) {
+    const day = PLYO_DAYS.indexOf(index % PHASES.length);
+    return PLYO_ROTATIONS[plyoWindow(plyoStartDay(), today) % PLYO_ROTATIONS.length][day];
+  }
+
+  function plyoForSession(index, session) {
+    if (session.plyoMovement) return session.plyoMovement;
+    if (session.done || session.plyo) return "Box Jump";
+    return plannedPlyo(index);
+  }
+
   function blankSet() {
     return { weight: "", amount: "", drops: [] };
   }
@@ -808,9 +866,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       notes: "",
       savedAt: null,
       plyo: false,
+      plyoMovement: null,
       row: defaultRow(index),
       logs: Object.fromEntries((phase.exercises ?? []).map(exercise => [exercise.id,
-        { weight: "", backoffWeight: "", notes: "", sets: Array.from({ length: planFor(index, exercise).sets }, blankSet) }
+        { weight: "", backoffWeight: "", notes: "", bodyweight: false, substitute: "",
+          sets: Array.from({ length: planFor(index, exercise).sets }, blankSet) }
       ]))
     };
   }
@@ -883,7 +943,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     for (const log of logs) {
       for (const set of log.sets) {
         check(set.amount || (!set.weight && !set.drops.length));
-        for (const drop of set.drops) check(drop.weight && drop.amount);
+        for (const drop of set.drops) check((drop.weight || log.bodyweight) && drop.amount);
       }
     }
   }
@@ -916,6 +976,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const { phase } = at(Number(key));
       check(typeof session.done === "boolean" && typeof session.plyo === "boolean" &&
         (!session.plyo || phase.type === "lift"));
+      const plyoMovement = session.plyoMovement ?? null;
+      check(plyoMovement === null || (phase.type === "lift" && PLYO_NAMES.has(plyoMovement)));
       const savedAt = session.savedAt;
       check(savedAt === null || (typeof savedAt === "string" &&
         /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(savedAt) &&
@@ -934,6 +996,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const sets = raw.sets.map(set => normalizeSet(set, exercise, true));
         while (sets.length < planFor(Number(key), exercise).sets) sets.push(blankSet());
         logs[id] = {
+          ...normalizeLiftExtras(raw),
           weight: raw.weight,
           backoffWeight,
           notes: textValue(raw.notes, MAX_NOTES),
@@ -941,7 +1004,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         };
       }
       check(Object.keys(logs).length === expected.size);
-      const normalized = { done: session.done, plyo: session.plyo, notes: textValue(session.notes, MAX_NOTES),
+      const normalized = { done: session.done, plyo: session.plyo, plyoMovement, notes: textValue(session.notes, MAX_NOTES),
         savedAt, row: normalizeRow(session.row, phase.type), logs };
       if (normalized.done) validateComplete(normalized);
       sessions[key] = normalized;
@@ -956,7 +1019,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const lowerALogRevision = snapshot.lowerALogRevision ?? 0;
     check(lowerALogRevision === 0 || lowerALogRevision === LOWER_A_LOG_REVISION);
     check(lowerALogRevision === 0 || sessions[0]?.done);
-    return { sessions, soccer, topSets: normalizeTopSets(snapshot.topSets ?? {}), resumeIndex, lowerALogRevision };
+    const plyoStart = snapshot.plyoStart ?? null;
+    check(plyoStart === null || (typeof plyoStart === "string" && validDate(plyoStart)));
+    return { sessions, soccer, topSets: normalizeTopSets(snapshot.topSets ?? {}), resumeIndex, lowerALogRevision, plyoStart };
   }
 
   function report(message) {
@@ -1006,6 +1071,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (existing) {
       merged.notes = existing.notes;
       merged.plyo = existing.plyo;
+      merged.plyoMovement = existing.plyoMovement;
       if (existing.done) merged.savedAt = existing.savedAt;
       for (const [id, log] of Object.entries(merged.logs)) {
         log.notes = existing.logs[id]?.notes || log.notes;
@@ -1058,7 +1124,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const resumeIndex = updated.done
       ? (preview.resumeIndex === index ? null : preview.resumeIndex)
       : index;
-    const next = { ...preview, sessions: { ...preview.sessions, [index]: updated }, resumeIndex };
+    const next = { ...preview, sessions: { ...preview.sessions, [index]: updated }, resumeIndex, plyoStart: plyoStartDay() };
     if (!store(next)) {
       if (!wasDone) {
         updated.done = false;
@@ -1131,9 +1197,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return set.weight + " lb × " + set.reps;
   }
 
-  function formatSet(set, defaultWeight = "", exercise = {}) {
+  function formatSet(set, defaultWeight = "", exercise = {}, bodyweight = false) {
     const weight = set.weight || defaultWeight;
     const amount = set.amount + (exercise.distance ? " m" : "");
+    if (bodyweight) return (coachingNumber(weight) > 0 ? "BW +" + weight : "BW") + " × " + amount;
     return weight ? weight + " × " + amount : amount + (exercise.distance ? "" : " reps");
   }
 
@@ -1164,13 +1231,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function logSummary(parent, log, exercise) {
+    if (log.substitute) parent.append(node("p", "muted", "Substitute · " + log.substitute));
     const list = node("ol", exercise.primary ? "logged-sets named-sets" : "logged-sets");
     log.sets.forEach((set, index) => {
       if (!set.amount) return;
       const item = node("li");
-      const result = formatSet(set, defaultWeightFor(log, exercise, index), exercise);
+      const result = formatSet(set, defaultWeightFor(log, exercise, index), exercise, log.bodyweight);
       item.append(node("span", "", exercise.primary ? setName(log, exercise, index) + " · " + result : result));
-      for (const drop of set.drops) item.append(node("div", "muted", "↳ Drop " + formatSet(drop, "", exercise)));
+      for (const drop of set.drops) item.append(node("div", "muted", "↳ Drop " + formatSet(drop, "", exercise, log.bodyweight)));
       list.append(item);
     });
     if (list.children.length) parent.append(list);
@@ -1184,7 +1252,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const log = session?.logs[exercise.id];
       if (session?.done && log && recordedSets(log).length > 0) {
         const { block, round } = at(prior);
-        return { title: block + " · Round " + round, log };
+        return { title: block + " · Round " + round, log, priorIndex: prior };
       }
     }
     const topSet = historyTopSets()[exercise.id];
@@ -1217,21 +1285,92 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return comparison;
   }
 
-  function renderLog(index, session, exercise, editable, previous) {
+  function renderLog(index, session, exercise, editable, previous, onProgress = () => {}) {
     const card = node("section", "card stack");
     const log = session.logs[exercise.id];
-    card.append(comparisonDetail(previous, exercise));
+    const compare = comparisonDetail(previous, exercise);
+    card.append(compare);
     if (!editable) {
       card.append(node("h3", "", "This round"));
       logSummary(card, log, exercise);
       return card;
     }
-    const refresh = () => update(index, session);
+    const refresh = () => {
+      const saved = update(index, session);
+      onProgress();
+      updateLiveEstimate();
+      return saved;
+    };
     const units = exercise.distance ? "Distance (m)" : "Reps";
     const plan = planFor(index, exercise);
+    const previousPerformance = exercise.primary ? liftPerformanceHistory(exercise, index) : [];
+    const liveEstimate = node("p", "muted plate-breakdown");
+    function updateLiveEstimate() {
+      liveEstimate.textContent = liveLiftEstimate(exercise, log, previousPerformance);
+    }
+    function recordAmount(value, oldValue) {
+      if (value && value !== oldValue && !session.done) startWorkoutRest(index, exercise.primary ? 150 : 90);
+    }
+    function weightSteppers(control) {
+      return withSteppers(control, { step: 5, max: 9999, decimal: true });
+    }
+    function amountSteppers(control) {
+      return withSteppers(control, { step: 1, max: exercise.distance ? 9999 : 999, decimal: exercise.distance });
+    }
+    const nudge = node("p", "muted progression-nudge");
+    const copy = button("Use last loads", () => {
+      if (!copyLastLoads(log, previous, exercise)) {
+        report("No empty loads to copy.");
+        return;
+      }
+      if (refresh()) report("Previous loads copied.");
+      render();
+    }, "link");
+    const tools = node("div", "entry-tools");
+    const bodyweight = button("BW", () => {
+      log.bodyweight = !log.bodyweight;
+      refresh();
+      render();
+    });
+    bodyweight.setAttribute("aria-pressed", String(Boolean(log.bodyweight)));
+    bodyweight.setAttribute("aria-label", "Bodyweight");
+    const subField = field("Substitute exercise", {
+      value: log.substitute || "", max: 80, validate: validSubstituteName,
+      change: value => {
+        log.substitute = value.trim();
+        refresh();
+        updateCompare();
+        updatePlateText();
+      }
+    });
+    subField.label.hidden = !log.substitute;
+    const substitute = button("Substitute", () => {
+      const opening = subField.label.hidden;
+      subField.label.hidden = !opening;
+      substitute.setAttribute("aria-pressed", String(opening));
+      if (opening) subField.input.focus();
+      else if (log.substitute) setInputValue(subField.input, "");
+    });
+    substitute.setAttribute("aria-pressed", String(!subField.label.hidden));
+    tools.append(bodyweight, substitute);
+    function updateCompare() {
+      copy.hidden = !matchingLiftSetup(log, previous);
+      nudge.textContent = progressionNudge(index, exercise, log, previous);
+    }
+    compare.append(nudge, copy);
+    updateCompare();
+    updateLiveEstimate();
+    card.append(tools, subField.label, liveEstimate);
+    if (log.bodyweight) card.append(node("p", "muted", "Enter added load, or leave the weight blank for bodyweight."));
     const rows = node("div", "stack");
     const listWeightInputs = [];
     const setTitles = [];
+    const topPlates = node("p", "muted plate-breakdown");
+    const backoffPlates = node("p", "muted plate-breakdown");
+    function updatePlateText() {
+      topPlates.textContent = plateBreakdown(exercise, log.weight, log);
+      backoffPlates.textContent = plateBreakdown(exercise, log.backoffWeight || log.weight, log);
+    }
     function updateSetTitles() {
       setTitles.forEach((title, index) => {
         title.textContent = setName(log, exercise, index);
@@ -1242,6 +1381,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         input.placeholder = defaultWeightFor(log, exercise, index) || "Default";
       });
       updateSetTitles();
+      updatePlateText();
       refresh();
     }
     const weight = setField(exercise.primary ? "Top-set weight" : "Default weight", log.weight, value => {
@@ -1282,11 +1422,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           refresh();
         }, defaultWeightFor(log, exercise, indexInLog) || "Default");
         listWeightInputs.push(override.input);
-        const reps = setField(units, set.amount, value => { set.amount = value; updateSetTitles(); refresh(); });
+        let copyReps = null;
+        const reps = setField(units, set.amount, value => {
+          const oldValue = set.amount;
+          set.amount = value;
+          if (copyReps) copyReps.hidden = Boolean(value);
+          updateSetTitles();
+          refresh();
+          recordAmount(value, oldValue);
+        });
         repInputs.push(reps.input);
         dropWeightInputs[indexInLog] = [];
-        fields.append(override.label, reps.label);
+        fields.append(weightSteppers(override), amountSteppers(reps));
         row.append(heading, fields);
+        const lastAmount = priorSetAmount(log, previous, exercise, indexInLog);
+        if (!set.amount && lastAmount) {
+          copyReps = button("Use last · " + lastAmount, () => {
+            if (set.amount || priorSetAmount(log, previous, exercise, indexInLog) !== lastAmount) return;
+            setInputValue(reps.input, String(lastAmount));
+            copyReps.hidden = true;
+          }, "link");
+          row.append(copyReps);
+        }
         set.drops.forEach((drop, dropIndex) => {
           const dropView = node("div", "drop");
           const dropHeading = node("div", "row between");
@@ -1301,7 +1458,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const dropFields = node("div", "fields");
           const dropWeight = setField("Drop weight", drop.weight, value => { drop.weight = value; refresh(); });
           dropWeightInputs[indexInLog].push(dropWeight.input);
-          dropFields.append(dropWeight.label, setField(units, drop.amount, value => { drop.amount = value; refresh(); }).label);
+          const dropReps = setField(units, drop.amount, value => {
+            const oldValue = drop.amount;
+            drop.amount = value;
+            refresh();
+            recordAmount(value, oldValue);
+          });
+          dropFields.append(weightSteppers(dropWeight), amountSteppers(dropReps));
           dropView.append(dropHeading, dropFields);
           row.append(dropView);
         });
@@ -1330,16 +1493,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     renderSets();
+    updatePlateText();
+    const topLoad = weightSteppers(weight);
+    topLoad.append(topPlates);
     if (exercise.primary) {
       const loads = node("div", "fields");
       const backoff = setField("Back-off weight", log.backoffWeight, value => {
         log.backoffWeight = value;
         refreshWeights();
       }, "Top-set weight if blank");
-      loads.append(weight.label, backoff.label);
-      card.append(loads, node("p", "muted", "The back-off weight applies to both back-off sets. An override changes just that set."));
+      const backoffLoad = weightSteppers(backoff);
+      backoffLoad.append(backoffPlates);
+      loads.append(topLoad, backoffLoad);
+      card.append(loads);
     } else {
-      card.append(weight.label);
+      card.append(topLoad);
     }
     card.append(rows, notesField("Exercise notes", log.notes, value => { log.notes = value; refresh(); }));
     return card;
@@ -1379,9 +1547,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const body = node("tbody");
     const jump = node("tr");
     const details = node("td");
-    const jumpTitle = node("div", "", "Box jump · Optional");
-    const ankleNote = node("p", "muted", "Training note. Deep ankle bend on landing has bothered you.");
-    details.append(jumpTitle, ankleNote);
+    const movement = plyoForSession(index, session);
+    details.append(node("div", "", movement + " · Optional"));
+    if (/jump|hop/i.test(movement)) {
+      details.append(node("p", "muted", "Landing note. Deep ankle bend has bothered you."));
+    }
     if (editable) {
       const label = node("label", "check-option");
       const checkbox = node("input");
@@ -1391,7 +1561,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         session.plyo = checkbox.checked;
         update(index, session);
       });
-      label.append(checkbox, node("span", "", "Include box jumps"));
+      label.append(checkbox, node("span", "", "Log this drill"));
       details.append(label);
     } else {
       details.append(node("p", "muted", session.plyo ? "Included" : "Skipped"));
@@ -1424,8 +1594,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     );
     header.append(headers);
     const body = node("tbody");
+    const editors = [];
     for (const exercise of phase.exercises) {
       const previous = previousLog(index, exercise);
+      const log = session.logs[exercise.id];
       const row = node("tr");
       const title = headingCell("th", exercise.name, "row");
       const plan = planFor(index, exercise);
@@ -1438,12 +1610,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         title.append(node("span", "lift-target", plan.sets + " sets · " + targetLabel(plan.target, exercise)));
       }
       if (exercise.optionalFinalDrop) title.append(node("span", "table-subtitle", "Optional final-set drop"));
+      const alternate = node("span", "table-subtitle");
+      title.append(alternate);
       const last = node("td", "muted");
       if (previous?.log) {
+        if (previous.log.substitute) last.append(node("span", "table-subtitle", "Used " + previous.log.substitute));
         const sets = previous.log.sets.flatMap((set, index) => set.amount ? [{ set, index }] : []);
         const limit = exercise.primary ? 3 : 2;
         for (const { set, index } of sets.slice(0, limit)) {
-          last.append(node("div", "", formatSet(set, defaultWeightFor(previous.log, exercise, index), exercise)));
+          last.append(node("div", "", formatSet(set, defaultWeightFor(previous.log, exercise, index), exercise, previous.log.bodyweight)));
         }
         if (sets.length > limit) last.append(node("div", "", "+" + (sets.length - limit) + " sets"));
       } else if (previous?.topSet) {
@@ -1459,20 +1634,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       panel.id = "editor-" + index + "-" + exercise.id;
       editor.append(panel);
       const key = index + ":" + exercise.id;
+      const progress = node("span", "muted set-count");
       const toggle = button(editable ? "Log" : "View", () => {
         if (openLogs.has(key)) openLogs.delete(key);
-        else openLogs.add(key);
+        else {
+          for (const other of editors) {
+            if (other.key !== key && openLogs.has(other.key) && other.isComplete()) {
+              openLogs.delete(other.key);
+              other.show();
+            }
+          }
+          openLogs.add(key);
+        }
         showEditor();
       });
       toggle.setAttribute("aria-controls", panel.id);
       toggle.setAttribute("aria-label", (editable ? "Log " : "View ") + exercise.name);
+      function updateProgress() {
+        const count = plannedSetProgress(log, plan);
+        progress.textContent = count + "/" + plan.sets + " sets";
+        progress.className = "muted set-count" + (count === plan.sets ? " all-sets" : "");
+        alternate.textContent = log.substitute ? "Substitute · " + log.substitute : "";
+      }
       function showEditor() {
         const open = openLogs.has(key);
         editor.hidden = !open;
+        progress.hidden = open || !editable;
+        updateProgress();
         toggle.setAttribute("aria-expanded", String(open));
-        if (open && !panel.children.length) panel.append(renderLog(index, session, exercise, editable, previous));
+        if (open && !panel.children.length) panel.append(renderLog(index, session, exercise, editable, previous, updateProgress));
       }
-      action.append(toggle);
+      editors.push({ key, isComplete: () => plannedSetProgress(log, plan) === plan.sets, show: showEditor });
+      action.append(toggle, progress);
       row.append(title, last, action);
       body.append(row, editor);
       showEditor();
@@ -1520,6 +1713,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const stored = pendingDrafts.get(index) ?? preview.sessions[index];
     const session = editingCompleted ? editing.session : stored ? structuredClone(stored) : blankSession(index);
     if (editable && isRowing(phase.type) && !session.row) session.row = defaultRow(index);
+    if (phase.type === "lift" && editable && !session.plyoMovement) session.plyoMovement = plyoForSession(index, session);
     const content = node("div", "stack");
     const title = node("div");
     title.append(node("p", "eyebrow", block + " · Round " + round + "/" + ROUNDS), node("h1", "", phase.name));
@@ -1564,9 +1758,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         update(index, session);
       }));
       const footer = node("div", "row sticky");
+      const restHud = node("div", "rest-hud");
+      restHud.id = "restHud";
+      restHud.hidden = true;
       const feedback = node("p", "muted save-feedback");
       feedback.id = "workoutSaveStatus";
-      footer.append(feedback);
+      footer.append(restHud, feedback);
       if (editingCompleted) {
         footer.append(button("Cancel editing", () => {
           if (editing.changed && !window.confirm("Discard these unsaved changes?")) return;
@@ -1593,6 +1790,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       content.append(node("p", "card notes", session.notes));
     }
     view.append(content);
+    if (editable && !completed) setRestContext(index);
   }
 
   function openWorkout(index, choose = false) {
@@ -1639,6 +1837,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return value + (metric.key === "pieces" && value === 1 ? " interval" : metric.unit);
     });
     if (items.length) parent.append(node("p", "", items.join(" · ")));
+    const split = concept2Split(row.watts);
+    if (split) parent.append(node("p", "muted", split));
+  }
+
+  function concept2Split(value) {
+    const watts = coachingNumber(value);
+    if (!(watts > 0)) return "";
+    const tenths = Math.round(5000 * Math.cbrt(2.8 / watts));
+    const minutes = Math.floor(tenths / 600);
+    const seconds = ((tenths % 600) / 10).toFixed(1).padStart(4, "0");
+    return minutes + ":" + seconds + " /500 m";
   }
 
   function rowingSession(index, session, editable) {
@@ -1695,15 +1904,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (editable) {
       const results = node("div", "row-results stack");
       results.append(node("h3", "", "Log your row (optional)"));
+      if (!session.done) {
+        results.append(button("Start " + durationLabel(plan.recovery) + " recovery", () => startWorkoutRest(index, plan.recovery), "link"));
+      }
       const fields = node("div", "fields");
       for (const metric of ROW_METRICS) {
-        fields.append(field(metric.label, {
+        const split = metric.key === "watts" ? node("p", "muted plate-breakdown", concept2Split(row.watts)) : null;
+        const control = field(metric.label, {
           value: row[metric.key],
           mode: metric.decimal ? "decimal" : "numeric",
           max: metric.length,
           validate: value => rowMetricValue(value, metric),
-          change: value => { row[metric.key] = value; update(index, session); }
-        }).label);
+          change: value => {
+            const prior = row[metric.key];
+            row[metric.key] = value;
+            update(index, session);
+            if (split) split.textContent = concept2Split(value);
+            if (metric.key === "pieces" && !session.done && Number(value) > Number(prior) && Number(value) < plan.pieces) {
+              startWorkoutRest(index, plan.recovery);
+            }
+          }
+        });
+        if (split) {
+          const group = node("div");
+          group.append(control.label, split);
+          fields.append(group);
+        } else fields.append(control.label);
       }
       results.append(fields);
       card.append(results);
@@ -1716,40 +1942,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return card;
   }
 
-  function localDate() {
-    const now = new Date();
+  function localDate(now = new Date()) {
     return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(part => String(part).padStart(2, "0")).join("-");
-  }
-
-  function soccerLog() {
-    const card = node("section", "card stack");
-    card.append(node("h2", "", "Soccer log"));
-    const dateLabel = node("label", "", "Date");
-    const date = node("input");
-    date.type = "date";
-    date.value = localDate();
-    dateLabel.append(date);
-    let value = "";
-    const notes = notesField("Soccer notes", value, text => { value = text; });
-    card.append(dateLabel, notes, button("Save soccer", () => {
-      const day = date.value;
-      if (!validDate(day)) {
-        report("Choose a date for this soccer session.");
-        return;
-      }
-      if (Object.hasOwn(preview.soccer, day) && !window.confirm("Replace the soccer notes for this date?")) return;
-      if (!store({ ...preview, soccer: { ...preview.soccer, [day]: value } })) return;
-      report("Soccer saved.");
-      render();
-    }));
-    const dates = Object.keys(preview.soccer).sort().reverse();
-    for (const day of dates) {
-      const session = node("details");
-      session.append(node("summary", "", day + " · Soccer"),
-        node("p", "notes", preview.soccer[day] || "No notes."));
-      card.append(session);
-    }
-    return card;
   }
 
   function topSetsTable() {
@@ -1783,7 +1977,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     actions.append(button("Export JSON", exportBackup), button("Restore JSON", () => backupFile.click()));
     backup.append(actions);
     const newHistory = node("section", "card stack");
-    newHistory.append(node("h2", "", "Bulk workouts"));
+    newHistory.append(node("h2", "", "Workouts"));
     const completed = Object.keys(preview.sessions).map(Number)
       .filter(index => preview.sessions[index].done && at(index).phase.type !== "rest");
     if (!completed.length) newHistory.append(node("p", "muted", "Complete a phase to see it here."));
@@ -1799,7 +1993,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     content.append(newHistory);
     if (topSets) content.append(topSets);
-    content.append(backup, soccerLog());
+    content.append(liftTrendsCard());
+    content.append(backup);
     const old = node("section", "card");
     const history = legacyHistory();
     old.append(node("h2", "", "Macrocycle 1 archive"), node("p", "muted", history.length + " saved phases found"));
@@ -1847,6 +2042,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return card;
   }
 
+  function plyometricRotationTable() {
+    const card = node("section", "table-card");
+    const table = node("table");
+    const header = node("thead");
+    const headings = node("tr");
+    const start = plyoStartDay();
+    const today = localDate();
+    const nextWindow = plyoWindow(start, today) + 1;
+    const nextDate = new Date(Date.parse(start) + nextWindow * PLYO_INTERVAL_DAYS * UTC_DAY_MS);
+    const nextDay = nextDate.toISOString().slice(0, 10);
+    const dateLabel = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", timeZone: "UTC" }).format(nextDate);
+    for (const label of ["Day", "Current drill", "From " + dateLabel]) headings.append(headingCell("th", label, "col"));
+    header.append(headings);
+    const body = node("tbody");
+    for (const offset of PLYO_DAYS) {
+      const row = node("tr");
+      row.append(headingCell("th", PHASES[offset].name, "row"),
+        node("td", "", plannedPlyo(offset, today)), node("td", "", plannedPlyo(offset, nextDay)));
+      body.append(row);
+    }
+    table.append(node("caption", "", "Plyometric rotation"), header, body);
+    card.append(table);
+    return card;
+  }
+
   function showProgram() {
     const content = node("div", "stack");
     content.append(node("h1", "", "Program"));
@@ -1880,7 +2100,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       order.append(item);
     }
     cycle.append(order);
-    content.append(blockCard, cycle, rowingProgressionTable(blockIndex));
+    content.append(blockCard, cycle, plyometricRotationTable(), rowingProgressionTable(blockIndex));
     view.append(content);
   }
 
@@ -1898,6 +2118,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     try {
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({ files: [file], title: "Workout log backup" });
+        noteBackupExport();
         report("Backup shared.");
         return;
       }
@@ -1912,6 +2133,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     link.click();
     link.remove();
     window.setTimeout(() => URL.revokeObjectURL(url), 30000);
+    noteBackupExport();
     report("Backup download started.");
   }
 
@@ -1949,7 +2171,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const restoredRevision = !hadLowerA && Object.hasOwn(sessions, 0) ? (data.preview?.lowerALogRevision ?? 0) : 0;
       const lowerALogRevision = Math.max(preview.lowerALogRevision, restoredRevision);
       const resumeIndex = preview.resumeIndex ?? data.preview?.resumeIndex ?? null;
-      if (!store({ sessions, soccer, topSets, resumeIndex, lowerALogRevision }, [...legacy.values()])) return;
+      const plyoStart = preview.plyoStart ?? data.preview?.plyoStart ?? null;
+      if (!store({ sessions, soccer, topSets, resumeIndex, lowerALogRevision, plyoStart }, [...legacy.values()])) return;
       pendingDrafts.clear();
       report(added + " phases and " + soccerAdded + " soccer sessions restored. Existing logs were kept.");
       render();
@@ -1959,6 +2182,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   });
 
   function render() {
+    setRestContext(null);
     for (const [name, tab] of Object.entries(tabs)) {
       if (name === selectedTab) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
@@ -1967,6 +2191,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (selectedTab === "Today") showToday();
     if (selectedTab === "History") showHistory();
     if (selectedTab === "Program") showProgram();
+    renderBackupReminder();
   }
 
   for (const [name, tab] of Object.entries(tabs)) {
@@ -1978,9 +2203,517 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
   }
 
+  function validSubstituteName(value) {
+    return typeof value === "string" && value.length <= 80 &&
+      /^[\p{L}\p{M}\p{N} .,'’&()+/\p{Pd}]*$/u.test(value);
+  }
+
+  function normalizeLiftExtras(raw) {
+    const bodyweight = raw.bodyweight ?? false;
+    const substitute = textValue(raw.substitute ?? "", 80);
+    check(typeof bodyweight === "boolean" && validSubstituteName(substitute));
+    return { bodyweight, substitute: substitute.trim() };
+  }
+
+  function legacyNumericLoad(value) {
+    if (typeof value !== "string") return "";
+    return /^(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:lbs?\.?)?$/i.exec(value.trim())?.[1] || "";
+  }
+
+  function matchingLiftSetup(log, previous) {
+    if (!previous || previous.isPullUp) return false;
+    const currentSub = (log.substitute ?? "").trim().toLowerCase();
+    if (previous.log) {
+      const lastSub = (previous.log.substitute ?? "").trim().toLowerCase();
+      return currentSub === lastSub && Boolean(log.bodyweight) === Boolean(previous.log.bodyweight);
+    }
+    if (currentSub || log.bodyweight) return false;
+    if (previous.topSet) return true;
+    if (!previous.legacy || !legacyNumericLoad(previous.legacy.weight)) return false;
+    // Legacy notes sometimes label loads from a different exercise or bodyweight.
+    return !/\b(?:sub(?:s|bed|stitute|stituted|stitution)?|bw|body ?weight)\b/i.test(previous.legacy.notes ?? "");
+  }
+
+  function copyLastLoads(log, previous, exercise) {
+    if (!matchingLiftSetup(log, previous)) return false;
+    let changed = false;
+    function useIfEmpty(target, key, load) {
+      if (target[key] || !load || !weightValue(load)) return;
+      target[key] = load;
+      changed = true;
+    }
+    if (!previous.log) {
+      const load = previous.topSet ? String(previous.topSet.weight) : legacyNumericLoad(previous.legacy.weight);
+      useIfEmpty(log, "weight", load);
+      return changed;
+    }
+
+    const knownLoads = log.sets.map((set, index) =>
+      (set.amount || set.drops.length) && (set.weight || defaultWeightFor(log, exercise, index)));
+    useIfEmpty(log, "weight", previous.log.weight);
+    const knownBackoffLoad = log.sets.some((set, index) =>
+      plannedBackoff(exercise, index) && knownLoads[index] && !set.weight);
+    if (exercise.primary && !knownBackoffLoad) {
+      useIfEmpty(log, "backoffWeight", previous.log.backoffWeight);
+    }
+    log.sets.forEach((set, index) => {
+      if (!knownLoads[index]) useIfEmpty(set, "weight", previous.log.sets[index]?.weight);
+    });
+    return changed;
+  }
+
+  function priorSetAmount(log, previous, exercise, setIndex) {
+    if (!matchingLiftSetup(log, previous)) return "";
+    const amount = previous.log ? (previous.log.sets[setIndex]?.amount ?? "") :
+      previous.topSet && setIndex === 0 && !exercise.distance ? String(previous.topSet.reps) : "";
+    return (exercise.distance ? weightValue(amount) : repValue(amount)) ? amount : "";
+  }
+
+  function setInputValue(input, value) {
+    if (input.value === value) return;
+    input.value = value;
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  function withSteppers(control, { step = 1, max = 999, decimal = false, label } = {}) {
+    const wrapper = node("div", "stepper-field");
+    const actions = node("div", "field-steppers");
+    const name = label || control.label.textContent.trim() || "value";
+    actions.setAttribute("role", "group");
+    actions.setAttribute("aria-label", "Adjust " + name);
+    const min = decimal ? 0 : 1;
+
+    function adjust(direction) {
+      const fieldValue = control.input.value;
+      const base = fieldValue && weightValue(fieldValue) ? fieldValue : legacyNumericLoad(control.input.placeholder ?? "");
+      if (!base && direction < 0) return;
+      const next = Math.min(max, Math.max(min, Number(base.replace(",", ".")) + direction * step));
+      const value = decimal ? Math.round(next * 100) / 100 : Math.round(next);
+      setInputValue(control.input, String(value));
+    }
+
+    for (const direction of [-1, 1]) {
+      const action = button((direction < 0 ? "−" : "+") + step, () => adjust(direction), "stepper-button");
+      action.setAttribute("aria-label", (direction < 0 ? "Decrease " : "Increase ") + name + " by " + step);
+      actions.append(action);
+    }
+    wrapper.append(control.label, actions);
+    return wrapper;
+  }
+
+  function plannedSetProgress(log, plan) {
+    return log.sets.slice(0, plan.sets).filter(set =>
+      set.amount && set.drops.every(drop => drop.amount && (drop.weight || log.bodyweight))).length;
+  }
+
+  function coachingNumber(value) {
+    if (typeof value === "number") return Number.isFinite(value) ? value : null;
+    if (typeof value !== "string" || !/^\d+(?:[.,]\d+)?$/.test(value.trim())) return null;
+    const number = Number(value.trim().replace(",", "."));
+    return Number.isFinite(number) ? number : null;
+  }
+
+  function topOfRepRange(target) {
+    const values = target?.match(/\d+/g);
+    return values?.length ? Number(values.at(-1)) : null;
+  }
+
+  function progressionNudge(index, exercise, currentLog, previous) {
+    const prior = previous?.log;
+    if (!prior || exercise.distance || currentLog.bodyweight || prior.bodyweight ||
+        !Number.isInteger(previous.priorIndex)) return "";
+    const currentSubstitute = (currentLog.substitute || "").trim().toLowerCase();
+    const previousSubstitute = (prior.substitute || "").trim().toLowerCase();
+    if (currentSubstitute !== previousSubstitute) return "";
+    const currentPlan = planFor(index, exercise);
+    const previousPlan = planFor(previous.priorIndex, exercise);
+    const planned = Number(previousPlan.sets);
+    if (!planned || planned !== currentPlan.sets) return "";
+    for (let setIndex = 0; setIndex < planned; setIndex++) {
+      const set = prior.sets[setIndex];
+      const currentTarget = exercise.primary ? (setIndex === 0 ? currentPlan.top : currentPlan.backoff) : currentPlan.target;
+      const previousTarget = exercise.primary ? (setIndex === 0 ? previousPlan.top : previousPlan.backoff) : previousPlan.target;
+      if (currentTarget !== previousTarget) return "";
+      const limit = topOfRepRange(previousTarget);
+      const reps = coachingNumber(set?.amount);
+      const load = coachingNumber(set?.weight || defaultWeightFor(prior, exercise, setIndex));
+      if (!limit || !reps || reps < limit || !(load > 0)) return "";
+    }
+    return "Target hit last round · Consider +5 lb";
+  }
+
+  function plateBreakdown(exercise, value, log) {
+    if (log?.bodyweight || log?.substitute) return "";
+    const weight = coachingNumber(value);
+    if (weight === null || weight < 0) return "";
+    const bars = {
+      "zercher-squat": 45,
+      "bench-press": 45,
+      "romanian-deadlift-rdl": 45,
+      "overhead-press": 45,
+      "ez-bar-curl": 20
+    };
+    const plateLoaded = exercise.id === "t-bar-row";
+    if (!plateLoaded && !Object.hasOwn(bars, exercise.id)) return "";
+    const barWeight = plateLoaded ? 0 : bars[exercise.id];
+    if (weight < barWeight) return "";
+    const each = plateLoaded ? weight : (weight - barWeight) / 2;
+    if (each === 0) return plateLoaded ? "" : barWeight + " lb bar only";
+    const plates = [45, 35, 25, 10, 5, 2.5, 1.25];
+    let remaining = each;
+    const parts = [];
+    for (const plate of plates) {
+      const count = Math.floor((remaining + 1e-7) / plate);
+      remaining -= plate * count;
+      if (count > 0) parts.push(count > 3 ? count + " × " + plate : Array(count).fill(plate).join(" + "));
+    }
+    if (Math.abs(remaining) > 1e-7) return "";
+    return parts.join(" + ") + (plateLoaded ? " lb in plates" : " lb per side (" + barWeight + " lb bar)");
+  }
+
+  function roundedCoachingWeight(value) {
+    return String(Math.round(value * 10) / 10);
+  }
+
+  function sessionLiftPerformance(log, exercise) {
+    if (!log || log.substitute || (log.bodyweight && exercise.id !== "weighted-chin-up")) return null;
+    const addedLoadOnly = exercise.id === "weighted-chin-up";
+    let best = null;
+    for (const [setIndex, set] of log.sets.entries()) {
+      const reps = coachingNumber(set.amount);
+      if (!Number.isInteger(reps) || reps < 1 || (!addedLoadOnly && reps > 12)) continue;
+      const weight = coachingNumber(set.weight || defaultWeightFor(log, exercise, setIndex)) ??
+        (addedLoadOnly && log.bodyweight ? 0 : null);
+      if (weight === null || weight < 0 || (weight === 0 && !addedLoadOnly)) continue;
+      const value = addedLoadOnly ? weight : weight * (1 + reps / 30);
+      if (!best || value > best.value || (value === best.value && reps > best.reps)) {
+        best = { value, weight, reps };
+      }
+    }
+    return best;
+  }
+
+  function liftSparkline(exercise, points) {
+    const namespace = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(namespace, "svg");
+    svg.setAttribute("class", "lift-sparkline");
+    svg.setAttribute("viewBox", "0 0 112 40");
+    svg.setAttribute("width", "112");
+    svg.setAttribute("height", "40");
+    svg.setAttribute("role", "img");
+    const values = points.map(point => point.value);
+    const low = Math.min(...values);
+    const high = Math.max(...values);
+    const statistic = exercise.id === "weighted-chin-up" ? "added load" : "estimated 1RM";
+    svg.setAttribute("aria-label", exercise.name + " " + statistic + " in pounds, first to latest: " +
+      values.map(roundedCoachingWeight).join(", "));
+    const positions = values.map((value, i) => [
+      values.length === 1 ? 56 : 4 + i * 104 / (values.length - 1),
+      high === low ? 20 : 35 - (value - low) * 30 / (high - low)
+    ]);
+    if (positions.length > 1) {
+      const line = document.createElementNS(namespace, "polyline");
+      line.setAttribute("points", positions.map(position => position.join(",")).join(" "));
+      line.setAttribute("fill", "none");
+      line.setAttribute("stroke", "currentColor");
+      line.setAttribute("stroke-width", "2");
+      line.setAttribute("stroke-linejoin", "round");
+      svg.append(line);
+    }
+    const [x, y] = positions.at(-1);
+    const dot = document.createElementNS(namespace, "circle");
+    dot.setAttribute("cx", x);
+    dot.setAttribute("cy", y);
+    dot.setAttribute("r", "3");
+    dot.setAttribute("fill", "currentColor");
+    svg.append(dot);
+    return svg;
+  }
+
+  function liftPerformanceHistory(exercise, before = TOTAL) {
+    const reference = historyTopSets()[exercise.id];
+    const points = [];
+    if (reference && exercise.id !== "weighted-chin-up" && reference.weight > 0 &&
+        reference.reps > 0 && reference.reps <= 12) {
+      points.push({ value: reference.weight * (1 + reference.reps / 30), ...reference });
+    }
+    const completed = Object.keys(preview.sessions).map(Number)
+      .filter(index => index < before && preview.sessions[index].done).sort((first, second) => first - second);
+    for (const index of completed) {
+      const point = sessionLiftPerformance(preview.sessions[index].logs[exercise.id], exercise);
+      if (point) points.push(point);
+    }
+    return points;
+  }
+
+  function liveLiftEstimate(exercise, log, prior) {
+    if (!exercise.primary || exercise.id === "weighted-chin-up") return "";
+    const current = sessionLiftPerformance(log, exercise);
+    if (!current) return "";
+    const best = prior.length && prior.every(point => current.value > point.value + 1e-7);
+    return "Est. 1RM " + roundedCoachingWeight(current.value) + " lb" + (best ? " · New best" : "");
+  }
+
+  function liftTrendsCard() {
+    const card = node("section", "table-card");
+    const table = node("table", "lift-trends");
+    const header = node("thead");
+    const headings = node("tr");
+    for (const title of ["Exercise", "Latest", "Trend"]) {
+      const heading = node("th", "", title);
+      heading.scope = "col";
+      headings.append(heading);
+    }
+    header.append(headings);
+    const body = node("tbody");
+    for (const exercise of EXERCISES.values()) {
+      if (!exercise.primary) continue;
+      const points = liftPerformanceHistory(exercise);
+      const addedLoadOnly = exercise.id === "weighted-chin-up";
+      const row = node("tr");
+      const lift = node("th", "", exercise.name);
+      lift.scope = "row";
+      const latestCell = node("td");
+      const trendCell = node("td");
+      const latest = points.at(-1);
+      if (latest) {
+        if (addedLoadOnly) {
+          const load = latest.weight === 0 ? "Bodyweight" : roundedCoachingWeight(latest.weight) + " lb";
+          latestCell.append(node("div", "", load + " × " + latest.reps), node("small", "muted", "Added load"));
+        } else {
+          latestCell.append(node("div", "", roundedCoachingWeight(latest.value) + " lb"), node("small", "muted", "Est. 1RM"));
+        }
+        if (points.length > 1 && points.slice(0, -1).every(point => latest.value > point.value + 1e-7)) {
+          latestCell.append(node("div", "muted", "New best"));
+        }
+        trendCell.append(liftSparkline(exercise, points));
+      } else {
+        latestCell.append(node("small", "muted", "No matching sets yet"));
+        trendCell.textContent = "—";
+      }
+      row.append(lift, latestCell, trendCell);
+      body.append(row);
+    }
+    table.append(node("caption", "", "Lift trends"), header, body);
+    card.append(table);
+    return card;
+  }
+
+  const {
+    initializeWorkoutTools, setRestContext, startWorkoutRest, renderBackupReminder, noteBackupExport
+  } = (() => {
+    const REST_KEY = "workoutLog:rest:v1";
+    const BACKUP_KEY = "workoutLog:backup-reminder:v1";
+    const MAX_REST_SECONDS = 1200;
+    const MAX_REST_AGE_MS = 60 * 60 * 1000;
+    const MAX_CLOCK_SKEW_MS = 5000;
+    const BACKUP_INTERVAL_MS = 14 * 24 * 60 * 60 * 1000;
+    const REMINDER_WORKOUTS = 4;
+    let initialized = false;
+    let rest = null;
+    let restContext = null;
+    let restInterval = null;
+    let restHost = null;
+    let restClock = null;
+    let backup = { lastExportedAt: 0, dismissedAt: 0 };
+    let reminderHost = null;
+    let reminderText = null;
+
+    function readMetadata(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw || raw.length > 256) return null;
+        const value = JSON.parse(raw);
+        return value && typeof value === "object" && !Array.isArray(value) ? value : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveMetadata(key, value) {
+      try {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        // The timer and reminder can still run in memory when storage is unavailable.
+      }
+    }
+
+    function validTimestamp(value, now) {
+      return Number.isSafeInteger(value) && value >= 0 && value <= now + MAX_CLOCK_SKEW_MS;
+    }
+
+    function validDuration(seconds) {
+      return Number.isInteger(seconds) && seconds > 0 && seconds <= MAX_REST_SECONDS;
+    }
+
+    function stopRestRefresh() {
+      if (restInterval === null) return;
+      window.clearInterval(restInterval);
+      restInterval = null;
+    }
+
+    function dismissRest() {
+      rest = null;
+      saveMetadata(REST_KEY, null);
+      paintRestTimer();
+    }
+
+    function bindRestHud(host) {
+      const pill = node("div", "rest-timer");
+      const dismiss = button("Dismiss", dismissRest, "rest-dismiss");
+      dismiss.setAttribute("aria-label", "Dismiss rest timer");
+      restClock = node("span", "rest-clock");
+      restClock.setAttribute("role", "timer");
+      restClock.setAttribute("aria-label", "Rest timer");
+      pill.append(restClock, dismiss);
+      host.replaceChildren(pill);
+      restHost = host;
+    }
+
+    function clockText(milliseconds) {
+      const overtime = milliseconds < 0;
+      const seconds = overtime ? Math.floor(-milliseconds / 1000) : Math.ceil(milliseconds / 1000);
+      const clock = Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+      return overtime && seconds ? "Over rest " + clock : "Rest " + clock;
+    }
+
+    function paintRestTimer() {
+      const host = document.getElementById("restHud");
+      const now = Date.now();
+      if (rest && (!validTimestamp(rest.startedAt, now) || now - rest.startedAt >= MAX_REST_AGE_MS)) {
+        rest = null;
+        saveMetadata(REST_KEY, null);
+      }
+      const visible = Boolean(host && rest && rest.index === restContext && !preview.sessions[rest.index]?.done);
+      if (host) host.hidden = !visible;
+      if (!visible) {
+        stopRestRefresh();
+        if (restHost !== host) {
+          restHost = null;
+          restClock = null;
+        }
+        return;
+      }
+      if (host !== restHost) bindRestHud(host);
+      const remaining = rest.seconds * 1000 - Math.max(0, now - rest.startedAt);
+      const label = clockText(remaining);
+      if (restClock.textContent !== label) restClock.textContent = label;
+      if (document.visibilityState === "hidden") stopRestRefresh();
+      else if (restInterval === null) restInterval = window.setInterval(paintRestTimer, 250);
+    }
+
+    function setRestContext(index) {
+      restContext = isWorkoutIndex(index) ? index : null;
+      paintRestTimer();
+    }
+
+    function startWorkoutRest(index, seconds) {
+      if (!isWorkoutIndex(index) || index !== restContext || preview.sessions[index]?.done || !validDuration(seconds)) return;
+      rest = { index, seconds, startedAt: Date.now() };
+      saveMetadata(REST_KEY, rest);
+      paintRestTimer();
+    }
+
+    function completedTimes(now) {
+      const times = [];
+      for (const [key, session] of Object.entries(preview.sessions)) {
+        if (!isWorkoutIndex(Number(key)) || !session?.done || typeof session.savedAt !== "string") continue;
+        const completed = Date.parse(session.savedAt);
+        if (validTimestamp(completed, now)) times.push(completed);
+      }
+      return times;
+    }
+
+    function backupMessage(now) {
+      const completed = completedTimes(now);
+      if (!completed.length) return "";
+      const exported = validTimestamp(backup.lastExportedAt, now) ? backup.lastExportedAt : 0;
+      const dismissed = validTimestamp(backup.dismissedAt, now) ? backup.dismissedAt : 0;
+      const checkpoint = Math.max(exported, dismissed);
+      const sinceCheckpoint = completed.filter(time => time > checkpoint).length;
+      if (sinceCheckpoint >= REMINDER_WORKOUTS) {
+        const sinceExport = completed.filter(time => time > exported).length;
+        return sinceExport + (exported ? " workouts since your last backup." : " workouts ready to back up.");
+      }
+      const since = checkpoint || Math.min(...completed);
+      if (now - since >= BACKUP_INTERVAL_MS) {
+        return exported ? "Your workout backup is due for a refresh." : "Back up your workout log.";
+      }
+      return "";
+    }
+
+    function dismissReminder() {
+      backup = { ...backup, dismissedAt: Date.now() };
+      saveMetadata(BACKUP_KEY, backup);
+      renderBackupReminder();
+    }
+
+    function renderBackupReminder() {
+      const host = document.getElementById("backupHud");
+      if (!host) return;
+      const message = backupMessage(Date.now());
+      host.hidden = !message;
+      if (host === reminderHost && message === reminderText) return;
+      reminderHost = host;
+      reminderText = message;
+      if (!message) {
+        host.replaceChildren();
+        return;
+      }
+      const banner = node("div", "backup-reminder");
+      const actions = node("div", "backup-reminder-actions");
+      const dismiss = button("Dismiss", dismissReminder, "link");
+      dismiss.setAttribute("aria-label", "Dismiss backup reminder");
+      actions.append(button("Export backup", exportBackup), dismiss);
+      banner.append(node("p", "muted", message), actions);
+      host.replaceChildren(banner);
+    }
+
+    function noteBackupExport() {
+      backup = { lastExportedAt: Date.now(), dismissedAt: 0 };
+      saveMetadata(BACKUP_KEY, backup);
+      renderBackupReminder();
+    }
+
+    function initializeWorkoutTools() {
+      if (initialized) return;
+      initialized = true;
+      const now = Date.now();
+      const savedRest = readMetadata(REST_KEY);
+      if (savedRest && isWorkoutIndex(savedRest.index) && validDuration(savedRest.seconds) &&
+          validTimestamp(savedRest.startedAt, now) && now - savedRest.startedAt < MAX_REST_AGE_MS) {
+        rest = { index: savedRest.index, seconds: savedRest.seconds, startedAt: savedRest.startedAt };
+      }
+      const savedBackup = readMetadata(BACKUP_KEY);
+      if (savedBackup) {
+        backup = {
+          lastExportedAt: validTimestamp(savedBackup.lastExportedAt, now) ? savedBackup.lastExportedAt : 0,
+          dismissedAt: validTimestamp(savedBackup.dismissedAt, now) ? savedBackup.dismissedAt : 0
+        };
+      }
+      paintRestTimer();
+      renderBackupReminder();
+      const refresh = () => { paintRestTimer(); renderBackupReminder(); };
+      document.addEventListener?.("visibilitychange", refresh);
+      window.addEventListener?.("pageshow", refresh);
+      window.addEventListener?.("focus", refresh);
+      try {
+        const request = navigator.storage?.persist?.();
+        if (request) Promise.resolve(request).catch(() => {});
+      } catch {
+        // Persistent storage support and permission vary by browser.
+      }
+    }
+
+    return { initializeWorkoutTools, setRestContext, startWorkoutRest, renderBackupReminder, noteBackupExport };
+  })();
+
   readInitialState();
   render();
+  initializeWorkoutTools();
   </script>
 </body>
 </html>
+
 
