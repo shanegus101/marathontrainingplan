@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; font-src data:; style-src 'sha256-oOc3rDsLdUmBqfZnSnK2xsHQcuWfZ9Txe3ARZAg9i54='; script-src 'sha256-eCk0tNc8IwPwESk7ruXHYkoUqCera4DDMrUb1pk4pFY='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; font-src data:; style-src 'sha256-VEzDK6eG+W/BPAieXL/fefpop4hsKRVbujcyBi7BYA0='; script-src 'sha256-2ECUelk2NssB4r8OusnPcFXfmlbWABjtn9pJvVLZz7k='">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f2f5f9">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -305,6 +305,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       background: var(--canvas);
     }
     .sticky button { flex: 1; min-height: 48px; }
+    .save-feedback { flex: 1 0 100%; }
+    .save-feedback:empty { display: none; }
     summary { min-height: 44px; padding: 10px 0; color: var(--ink); font-weight: 650; }
     ol { margin: 0; padding-left: 24px; }
     li { margin: 0 0 4px; }
@@ -384,6 +386,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .progression-table th, .progression-table td { padding-inline: 6px; font-size: .82rem; }
     .progression-table th:first-child { width: 18%; }
     .row-results { color: var(--text); }
+    .logged-sets { font-size: .93rem; font-variant-numeric: tabular-nums; }
+    .logged-sets.named-sets { list-style: none; padding-left: 0; }
 
     @media (min-width: 44rem) {
       .topbar nav { flex: 0 0 auto; }
@@ -418,7 +422,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div id="view"></div>
     <input id="backupFile" type="file" accept=".json,application/json" hidden>
   </main>
-  <script id="bundledHistory" type="application/json">{"format":"rolling-workout-backup","version":1,"legacy":[{"block":"m1","round":1,"phase":1,"savedAt":"2026-09-14T20:22:05.119Z","title":"Lift Block A","notes":"hrv was off this session and sleep was bad. felt pretty bad this night","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185","notes":"x8"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"x6 (felt weak)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"x8-9"},"leg-extension":{"name":"Leg Extension","weight":"175lb","notes":"x 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5lb","notes":"x 8-10"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"10lb","notes":"x 15"}}},{"block":"m1","round":1,"phase":3,"savedAt":"2026-09-15T21:46:18.439Z","title":"Lift Block B","notes":"Felt Ok!","exercises":{"good-morning":{"name":"Good Morning","weight":"185lb","notes":"2x, one back off at 135lb x 6 for form"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"10, 8 -> 45lb x 6"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb; 180lb","notes":"8 on each"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"12"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"10,10,10"},"face-pull":{"name":"Face Pull","weight":"17.5lb","notes":"12-15"}}},{"block":"m1","round":1,"phase":5,"savedAt":"2026-09-26T18:53:57.851Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115, 105/95lb","notes":"8 reps/ set, last set @95lb 3 reps"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"135lb","notes":"Front foot elevated. Rest between legs. 8 reps/side"},"overhead-carry":{"name":"Overhead Carry","weight":"53lb","notes":"Single Arm"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"140lb; 125lb","notes":"9, 9"},"woodchop":{"name":"Woodchop","weight":"25, 35, 42.5","notes":"10-12"}}},{"block":"m1","round":1,"phase":6,"savedAt":"2026-09-19T00:14:57.317Z","title":"Easy Run","notes":"","exercises":{}},{"block":"m1","round":1,"phase":7,"savedAt":"2026-09-22T21:51:58.296Z","title":"Base Long Run","notes":"5.4 miles cuz did extra milage earlier in the week, 9:40 155avg hr","exercises":{}},{"block":"m1","round":2,"phase":1,"savedAt":"2026-09-22T23:03:53.089Z","title":"Lift Block A","notes":"felt better than last week but my upper body needs to come back to life ","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185lb x 10,10","notes":"+2 reps"},"bench-press":{"name":"Bench Press","weight":"205lb x 7,7","notes":"+1 Rep"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb x 10, 8","notes":"+ 2 reps first set, matched 2nd (net of 9 reps). Did a body weight set after of 6"},"leg-extension":{"name":"Leg Extension","weight":"220, 250, 205","notes":"12, 10, 10.5 (final set slow and controlled)"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5, 32.5, 27.5","notes":"10,11,10"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"10lb","notes":"15, 18, 18"}}},{"block":"m1","round":2,"phase":3,"savedAt":"2026-10-03T20:27:19.961Z","title":"Lift Block B","notes":"Overall Improvements across the board! May need a more extensive warmup for Good mornings to find the groove.","exercises":{"good-morning":{"name":"Good Morning","weight":"185, 205, 135","notes":"x 9, 7, 8"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"9, 9 (barely, 8.75 lowk)"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb","notes":"10, 8"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"14, 13.5, 13.5"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"10, 10, 7.5 preacher - assume bar weighs 20lb"},"face-pull":{"name":"Face Pull","weight":"19, 20.5, 19","notes":"15, 13.5, 13.5"}}},{"block":"m1","round":2,"phase":4,"savedAt":"2026-09-26T17:24:21.961Z","title":"Active Rest","notes":"","exercises":{}},{"block":"m1","round":2,"phase":5,"savedAt":"2026-09-26T20:16:09.080Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115, 105/95lb","notes":"Strict press, 8/side, last set right after 2nd set, 3 reps."},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"135lb","notes":"8/side; rest between legs"},"overhead-carry":{"name":"Overhead Carry","weight":"53lb","notes":"Single Arm"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"160/145lb","notes":"Sub Seated Leg Curl// 10 reps each"},"woodchop":{"name":"Woodchop","weight":"32.5lb","notes":"Emphasize rotational power."}}},{"block":"m1","round":3,"phase":1,"savedAt":"2026-09-30T23:56:32.229Z","title":"Lift Block A","notes":"took a break after zercher to talk with maddy but workout felt great overall !","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"205lb","notes":"7, 7"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"9, 7 (net 8, +1 rep)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"10 (+1) 3rd set superset 6"},"leg-extension":{"name":"Leg Extension","weight":"220lb","notes":"12"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42/32/27","notes":"12 on all"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"~","notes":"Skipped due to Time (see session notes)"}}},{"block":"m1","round":3,"phase":3,"savedAt":"2026-10-03T20:29:50.821Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"185, 205, 155","notes":"185 x 9, 205 x 9, 155 x 9\nother warm up sets as needed"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"2 x 10,\ngo up next week if you hit more than 10!"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb","notes":"10, 9"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"15 on all"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"assume bar weighs 20lb\n10.5, 10, 8"},"face-pull":{"name":"Face Pull","weight":"1x20lb;2x25lb","notes":"16; 13, 13"}}},{"block":"m1","round":3,"phase":5,"savedAt":"2026-10-08T15:32:40.022Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115lb, 115lb/95lb","notes":"9, 6/3"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"165lb, 155lb","notes":"8, 9; rest between legs"},"overhead-carry":{"name":"Overhead Carry","weight":"54lb","notes":"No rest between sides"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"135lb","notes":"2x10"},"woodchop":{"name":"Woodchop","weight":"37.5lb","notes":"10-11; Emphasize rotational power."}}},{"block":"m1","round":4,"phase":1,"savedAt":"2026-10-13T21:29:14.084Z","title":"Lift Block A","notes":"SLC Closed - Made up at Province but alternates used on many of these","exercises":{}},{"block":"m1","round":4,"phase":2,"savedAt":"2026-10-13T21:30:09.079Z","title":"Easy Run","notes":"6 miles performed.\n\nhttps://strava.app.link/vIk6GUfhd7b","exercises":{}},{"block":"m1","round":4,"phase":3,"savedAt":"2026-10-13T22:58:19.869Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"185/215/205/135","notes":"working sets 215/205"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"2 x 12 - go up next week for sure to 100lb"},"lat-pulldown":{"name":"Lat Pulldown","weight":"25lb","notes":"sub weighted pull; 8, 7.5"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"80lb","notes":"12, 10, 10"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"12.5, 11, 10.5"},"face-pull":{"name":"Face Pull","weight":"20.5/22.5","notes":"Seated - 1x 15/ 2x 12"}}},{"block":"m1","round":4,"phase":5,"savedAt":"2026-10-31T15:51:41.208Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115 ; 115->95","notes":"10;"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"*155lb","notes":"*sub bb bulgarian\n(lighter to be safe about the ankle)"},"overhead-carry":{"name":"Overhead Carry","weight":"62lb","notes":"3 sets down and back (SLC)"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"155; 175/125","notes":"11.5; 9/5.5"},"woodchop":{"name":"Woodchop","weight":"44; 42.5; 37.5","notes":"11; 12; 12"}}},{"block":"m1","round":5,"phase":1,"savedAt":"2026-11-06T13:58:37.808Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185lb","notes":"9, 10"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"9, 10/3/5 (205/185/135)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"12, 10/6ish/few negatives (25lb/BW)"},"leg-extension":{"name":"Leg Extension","weight":"2x250; 1x 220","notes":"11,10;11"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5lb","notes":"13, 12, 12"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"*32.5lb","notes":"sub pallopf"}}},{"block":"m1","round":5,"phase":3,"savedAt":"2026-11-11T01:07:13.857Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"215lb; 215/135","notes":"8, 8/8"},"t-bar-row":{"name":"T-Bar Row","weight":"100lb/55lb","notes":"10, 8/8"},"lat-pulldown":{"name":"Lat Pulldown","weight":"*35lb, 25lb/BW","notes":"*sub weighted pull up\n7, 7.5/5"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"85lb","notes":"13,12,12"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"65lb","notes":"10, 9, 8"},"face-pull":{"name":"Face Pull","weight":"25lb","notes":"13"}}},{"block":"m1","round":5,"phase":5,"savedAt":"2026-11-19T01:27:20.973Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"120lb /L95lb","notes":"8 @120\n 6@120/6@95"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"185lb/175lb","notes":"7@185\n8@175\n\nthese 25s and 45s feel awful heavy bro"},"overhead-carry":{"name":"Overhead Carry","weight":"62.5lb","notes":"3x"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"*8","notes":"*Sub BW GHR"},"woodchop":{"name":"Woodchop","weight":"42.5; 37.5","notes":"12; 2 x 12"}}},{"block":"m1","round":6,"phase":1,"savedAt":"2026-11-24T18:51:37.960Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"225lb; 135lb","notes":"8, 7"},"bench-press":{"name":"Bench Press","weight":"205; 185/135","notes":"9; 8/6"},"weighted-dip":{"name":"Weighted Dip","weight":"35; 35/BW","notes":"10; 7.5/3"},"leg-extension":{"name":"Leg Extension","weight":"250lb","notes":"3 x 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5; 37.5","notes":"10; 10, 9"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"*32.5; 37.5","notes":"*Sub Pallopf Press\n12; 12, 10"}}},{"block":"m1","round":6,"phase":3,"savedAt":"2026-12-02T00:29:09.154Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"*255;225","notes":"8; 2x10\n*Sub RDL"},"t-bar-row":{"name":"T-Bar Row","weight":"100; 100/55","notes":"11; 10.5/6.5"},"lat-pulldown":{"name":"Lat Pulldown","weight":"BW*","notes":"*BW Pull Ups"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"70lb","notes":"10,10,10"}}},{"block":"m1","round":6,"phase":5,"savedAt":"2026-12-03T01:53:50.291Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"120lb","notes":"7, 8, 6"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"205/185/135","notes":"6/8/9"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"*GHR BW","notes":"8,10,8"},"woodchop":{"name":"Woodchop","weight":"42.5; 37.5","notes":"12; 12, 12"}}},{"block":"m1","round":7,"phase":1,"savedAt":"2026-12-03T01:49:29.110Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"225lb; 225/135","notes":"9; 7/7"},"bench-press":{"name":"Bench Press","weight":"205lb; 205/135","notes":"10; 6/8"},"weighted-dip":{"name":"Weighted Dip","weight":"BW x 3sets","notes":"20, 17, 11"},"leg-extension":{"name":"Leg Extension","weight":"265; 235","notes":"10; 10, 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"*47.5,37.5","notes":"*Rope Pushdown\n10,10"}}}],"preview":{"sessions":{},"soccer":{},"topSets":{"romanian-deadlift-rdl":{"weight":255,"reps":10},"bench-press":{"weight":225,"reps":7},"weighted-chin-up":{"weight":45,"reps":6},"t-bar-row":{"weight":115,"reps":8}}}}</script>
+  <script id="bundledHistory" type="application/json">{"format":"rolling-workout-backup","version":1,"legacy":[{"block":"m1","round":1,"phase":1,"savedAt":"2026-09-14T20:22:05.119Z","title":"Lift Block A","notes":"hrv was off this session and sleep was bad. felt pretty bad this night","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185","notes":"x8"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"x6 (felt weak)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"x8-9"},"leg-extension":{"name":"Leg Extension","weight":"175lb","notes":"x 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5lb","notes":"x 8-10"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"10lb","notes":"x 15"}}},{"block":"m1","round":1,"phase":3,"savedAt":"2026-09-15T21:46:18.439Z","title":"Lift Block B","notes":"Felt Ok!","exercises":{"good-morning":{"name":"Good Morning","weight":"185lb","notes":"2x, one back off at 135lb x 6 for form"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"10, 8 -> 45lb x 6"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb; 180lb","notes":"8 on each"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"12"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"10,10,10"},"face-pull":{"name":"Face Pull","weight":"17.5lb","notes":"12-15"}}},{"block":"m1","round":1,"phase":5,"savedAt":"2026-09-26T18:53:57.851Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115, 105/95lb","notes":"8 reps/ set, last set @95lb 3 reps"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"135lb","notes":"Front foot elevated. Rest between legs. 8 reps/side"},"overhead-carry":{"name":"Overhead Carry","weight":"53lb","notes":"Single Arm"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"140lb; 125lb","notes":"9, 9"},"woodchop":{"name":"Woodchop","weight":"25, 35, 42.5","notes":"10-12"}}},{"block":"m1","round":1,"phase":6,"savedAt":"2026-09-19T00:14:57.317Z","title":"Easy Run","notes":"","exercises":{}},{"block":"m1","round":1,"phase":7,"savedAt":"2026-09-22T21:51:58.296Z","title":"Base Long Run","notes":"5.4 miles cuz did extra milage earlier in the week, 9:40 155avg hr","exercises":{}},{"block":"m1","round":2,"phase":1,"savedAt":"2026-09-22T23:03:53.089Z","title":"Lift Block A","notes":"felt better than last week but my upper body needs to come back to life ","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185lb x 10,10","notes":"+2 reps"},"bench-press":{"name":"Bench Press","weight":"205lb x 7,7","notes":"+1 Rep"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb x 10, 8","notes":"+ 2 reps first set, matched 2nd (net of 9 reps). Did a body weight set after of 6"},"leg-extension":{"name":"Leg Extension","weight":"220, 250, 205","notes":"12, 10, 10.5 (final set slow and controlled)"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5, 32.5, 27.5","notes":"10,11,10"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"10lb","notes":"15, 18, 18"}}},{"block":"m1","round":2,"phase":3,"savedAt":"2026-10-03T20:27:19.961Z","title":"Lift Block B","notes":"Overall Improvements across the board! May need a more extensive warmup for Good mornings to find the groove.","exercises":{"good-morning":{"name":"Good Morning","weight":"185, 205, 135","notes":"x 9, 7, 8"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"9, 9 (barely, 8.75 lowk)"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb","notes":"10, 8"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"14, 13.5, 13.5"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"10, 10, 7.5 preacher - assume bar weighs 20lb"},"face-pull":{"name":"Face Pull","weight":"19, 20.5, 19","notes":"15, 13.5, 13.5"}}},{"block":"m1","round":2,"phase":4,"savedAt":"2026-09-26T17:24:21.961Z","title":"Active Rest","notes":"","exercises":{}},{"block":"m1","round":2,"phase":5,"savedAt":"2026-09-26T20:16:09.080Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115, 105/95lb","notes":"Strict press, 8/side, last set right after 2nd set, 3 reps."},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"135lb","notes":"8/side; rest between legs"},"overhead-carry":{"name":"Overhead Carry","weight":"53lb","notes":"Single Arm"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"160/145lb","notes":"Sub Seated Leg Curl// 10 reps each"},"woodchop":{"name":"Woodchop","weight":"32.5lb","notes":"Emphasize rotational power."}}},{"block":"m1","round":3,"phase":1,"savedAt":"2026-09-30T23:56:32.229Z","title":"Lift Block A","notes":"took a break after zercher to talk with maddy but workout felt great overall !","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"205lb","notes":"7, 7"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"9, 7 (net 8, +1 rep)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"10 (+1) 3rd set superset 6"},"leg-extension":{"name":"Leg Extension","weight":"220lb","notes":"12"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42/32/27","notes":"12 on all"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"~","notes":"Skipped due to Time (see session notes)"}}},{"block":"m1","round":3,"phase":3,"savedAt":"2026-10-03T20:29:50.821Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"185, 205, 155","notes":"185 x 9, 205 x 9, 155 x 9\nother warm up sets as needed"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"2 x 10,\ngo up next week if you hit more than 10!"},"lat-pulldown":{"name":"Lat Pulldown","weight":"200lb","notes":"10, 9"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"65lb","notes":"15 on all"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"assume bar weighs 20lb\n10.5, 10, 8"},"face-pull":{"name":"Face Pull","weight":"1x20lb;2x25lb","notes":"16; 13, 13"}}},{"block":"m1","round":3,"phase":5,"savedAt":"2026-10-08T15:32:40.022Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115lb, 115lb/95lb","notes":"9, 6/3"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"165lb, 155lb","notes":"8, 9; rest between legs"},"overhead-carry":{"name":"Overhead Carry","weight":"54lb","notes":"No rest between sides"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"135lb","notes":"2x10"},"woodchop":{"name":"Woodchop","weight":"37.5lb","notes":"10-11; Emphasize rotational power."}}},{"block":"m1","round":4,"phase":1,"savedAt":"2026-10-13T21:29:14.084Z","title":"Lift Block A","notes":"SLC Closed - Made up at Province but alternates used on many of these","exercises":{}},{"block":"m1","round":4,"phase":2,"savedAt":"2026-10-13T21:30:09.079Z","title":"Easy Run","notes":"6 miles performed.\n\nhttps://strava.app.link/vIk6GUfhd7b","exercises":{}},{"block":"m1","round":4,"phase":3,"savedAt":"2026-10-13T22:58:19.869Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"185/215/205/135","notes":"working sets 215/205"},"t-bar-row":{"name":"T-Bar Row","weight":"90lb","notes":"2 x 12 - go up next week for sure to 100lb"},"lat-pulldown":{"name":"Lat Pulldown","weight":"25lb","notes":"sub weighted pull; 8, 7.5"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"80lb","notes":"12, 10, 10"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"60lb","notes":"12.5, 11, 10.5"},"face-pull":{"name":"Face Pull","weight":"20.5/22.5","notes":"Seated - 1x 15/ 2x 12"}}},{"block":"m1","round":4,"phase":5,"savedAt":"2026-10-31T15:51:41.208Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"115 ; 115->95","notes":"10;"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"*155lb","notes":"*sub bb bulgarian\n(lighter to be safe about the ankle)"},"overhead-carry":{"name":"Overhead Carry","weight":"62lb","notes":"3 sets down and back (SLC)"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"155; 175/125","notes":"11.5; 9/5.5"},"woodchop":{"name":"Woodchop","weight":"44; 42.5; 37.5","notes":"11; 12; 12"}}},{"block":"m1","round":5,"phase":1,"savedAt":"2026-11-06T13:58:37.808Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"185lb","notes":"9, 10"},"bench-press":{"name":"Bench Press","weight":"205lb","notes":"9, 10/3/5 (205/185/135)"},"weighted-dip":{"name":"Weighted Dip","weight":"25lb","notes":"12, 10/6ish/few negatives (25lb/BW)"},"leg-extension":{"name":"Leg Extension","weight":"2x250; 1x 220","notes":"11,10;11"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5lb","notes":"13, 12, 12"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"*32.5lb","notes":"sub pallopf"}}},{"block":"m1","round":5,"phase":3,"savedAt":"2026-11-11T01:07:13.857Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"215lb; 215/135","notes":"8, 8/8"},"t-bar-row":{"name":"T-Bar Row","weight":"100lb/55lb","notes":"10, 8/8"},"lat-pulldown":{"name":"Lat Pulldown","weight":"*35lb, 25lb/BW","notes":"*sub weighted pull up\n7, 7.5/5"},"45-degree-hyperextension":{"name":"45\u00b0 Hyperextension","weight":"85lb","notes":"13,12,12"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"65lb","notes":"10, 9, 8"},"face-pull":{"name":"Face Pull","weight":"25lb","notes":"13"}}},{"block":"m1","round":5,"phase":5,"savedAt":"2026-11-19T01:27:20.973Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"120lb /L95lb","notes":"8 @120\n 6@120/6@95"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"185lb/175lb","notes":"7@185\n8@175\n\nthese 25s and 45s feel awful heavy bro"},"overhead-carry":{"name":"Overhead Carry","weight":"62.5lb","notes":"3x"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"*8","notes":"*Sub BW GHR"},"woodchop":{"name":"Woodchop","weight":"42.5; 37.5","notes":"12; 2 x 12"}}},{"block":"m1","round":6,"phase":1,"savedAt":"2026-11-24T18:51:37.960Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"225lb; 135lb","notes":"8, 7"},"bench-press":{"name":"Bench Press","weight":"205; 185/135","notes":"9; 8/6"},"weighted-dip":{"name":"Weighted Dip","weight":"35; 35/BW","notes":"10; 7.5/3"},"leg-extension":{"name":"Leg Extension","weight":"250lb","notes":"3 x 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"42.5; 37.5","notes":"10; 10, 9"},"weighted-russian-twist":{"name":"Weighted Russian Twist","weight":"*32.5; 37.5","notes":"*Sub Pallopf Press\n12; 12, 10"}}},{"block":"m1","round":6,"phase":3,"savedAt":"2026-12-02T00:29:09.154Z","title":"Lift Block B","notes":"","exercises":{"good-morning":{"name":"Good Morning","weight":"*255;225","notes":"8; 2x10\n*Sub RDL"},"t-bar-row":{"name":"T-Bar Row","weight":"100; 100/55","notes":"11; 10.5/6.5"},"lat-pulldown":{"name":"Lat Pulldown","weight":"BW*","notes":"*BW Pull Ups"},"ez-bar-curl":{"name":"EZ Bar Bicep Curl","weight":"70lb","notes":"10,10,10"}}},{"block":"m1","round":6,"phase":5,"savedAt":"2026-12-03T01:53:50.291Z","title":"Lift Block C","notes":"","exercises":{"overhead-press":{"name":"Overhead Press","weight":"120lb","notes":"7, 8, 6"},"barbell-reverse-lunge":{"name":"Barbell Reverse Lunge","weight":"205/185/135","notes":"6/8/9"},"lying-leg-curl":{"name":"Lying Leg Curl","weight":"*GHR BW","notes":"8,10,8"},"woodchop":{"name":"Woodchop","weight":"42.5; 37.5","notes":"12; 12, 12"}}},{"block":"m1","round":7,"phase":1,"savedAt":"2026-12-03T01:49:29.110Z","title":"Lift Block A","notes":"","exercises":{"zercher-squat":{"name":"Zercher Squat","weight":"225lb; 225/135","notes":"9; 7/7"},"bench-press":{"name":"Bench Press","weight":"205lb; 205/135","notes":"10; 6/8"},"weighted-dip":{"name":"Weighted Dip","weight":"BW x 3sets","notes":"20, 17, 11"},"leg-extension":{"name":"Leg Extension","weight":"265; 235","notes":"10; 10, 10"},"overhead-rope-triceps-extension":{"name":"Overhead Rope Tricep Extension","weight":"*47.5,37.5","notes":"*Rope Pushdown\n10,10"}}}],"preview":{"sessions":{"0":{"done":true,"plyo":false,"notes":"","savedAt":"2026-12-18T13:40:58.588Z","row":null,"logs":{"zercher-squat":{"weight":"225","backoffWeight":"185","notes":"","sets":[{"weight":"","amount":"9","drops":[]},{"weight":"","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]}]},"bulgarian-split-squat":{"weight":"75","backoffWeight":"","notes":"Dumbbells.","sets":[{"weight":"","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]}]},"lying-leg-curl":{"weight":"185","backoffWeight":"","notes":"","sets":[{"weight":"","amount":"6","drops":[]},{"weight":"155","amount":"10","drops":[]},{"weight":"140","amount":"8","drops":[{"weight":"95","amount":"2"}]}]},"pallof-press":{"weight":"37.5","backoffWeight":"","notes":"","sets":[{"weight":"32.5","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]},{"weight":"","amount":"10","drops":[]}]}}}},"soccer":{},"topSets":{"romanian-deadlift-rdl":{"weight":255,"reps":10},"bench-press":{"weight":225,"reps":7},"weighted-chin-up":{"weight":45,"reps":6},"t-bar-row":{"weight":115,"reps":8}},"lowerALogRevision":1}}</script>
   <script>
   "use strict";
   const workoutHistory = (() => {
@@ -680,6 +684,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const BLOCK_LENGTH = PHASES.length * ROUNDS;
   const TOTAL = BLOCKS.length * BLOCK_LENGTH;
   const LAST_WORKOUT = TOTAL - PHASES.length + WORKOUT_OFFSETS.at(-1);
+  const LOWER_A_LOG_REVISION = 1;
   const ROW_PROGRESSION = [
     { zone2: [10, 12, 14, 12, 15, 16, 17, 14], long: [6, 6, 7, 5, 7, 7, 8, 6], short: [12, 12, 13, 10, 13, 14, 14, 12] },
     { zone2: [14, 15, 16, 12, 15, 16, 17, 14], long: [6, 6, 6, 5, 7, 6, 7, 6], short: [12, 12, 13, 10, 13, 13, 14, 12] }
@@ -698,7 +703,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     History: document.getElementById("historyTab"),
     Program: document.getElementById("programTab")
   };
-  let preview = { sessions: {}, soccer: {}, topSets: {} };
+  let preview = { sessions: {}, soccer: {}, topSets: {}, resumeIndex: null, lowerALogRevision: 0 };
   let bundledLegacy = [];
   let bundledTopSets = {};
   let importedLegacy = [];
@@ -706,7 +711,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   let storageReadFailed = false;
   let selectedTab = "Today";
   let viewedIndex = null;
-  let pendingDraft = null;
+  let editing = null;
+  const pendingDrafts = new Map();
   let lastStoredSnapshot = null;
   let programBlock = null;
   const openLogs = new Set();
@@ -736,6 +742,22 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (PHASES[index % PHASES.length].type !== "rest" && !preview.sessions[index]?.done) return index;
     }
     return TOTAL;
+  }
+
+  function isWorkoutIndex(index) {
+    return Number.isInteger(index) && index >= 0 && index < TOTAL &&
+      WORKOUT_OFFSETS.includes(index % PHASES.length);
+  }
+
+  function sameRound(first, second) {
+    return isWorkoutIndex(first) && isWorkoutIndex(second) &&
+      Math.floor(first / PHASES.length) === Math.floor(second / PHASES.length);
+  }
+
+  function resumeWorkout() {
+    const first = cursor();
+    const selected = preview.resumeIndex;
+    return sameRound(selected, first) && !preview.sessions[selected]?.done ? selected : first;
   }
 
   function isRowing(type) {
@@ -929,20 +951,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       check(validDate(date) && Object.keys(soccer).length < 366);
       soccer[date] = textValue(notes, MAX_NOTES);
     }
-    return { sessions, soccer, topSets: normalizeTopSets(snapshot.topSets ?? {}) };
+    const resumeIndex = snapshot.resumeIndex ?? null;
+    check(resumeIndex === null || isWorkoutIndex(resumeIndex));
+    const lowerALogRevision = snapshot.lowerALogRevision ?? 0;
+    check(lowerALogRevision === 0 || lowerALogRevision === LOWER_A_LOG_REVISION);
+    check(lowerALogRevision === 0 || sessions[0]?.done);
+    return { sessions, soccer, topSets: normalizeTopSets(snapshot.topSets ?? {}), resumeIndex, lowerALogRevision };
   }
 
   function report(message) {
     if (status.textContent !== message) status.textContent = message;
+    const feedback = document.getElementById("workoutSaveStatus");
+    if (feedback && feedback.textContent !== message) feedback.textContent = message;
   }
 
   function readInitialState() {
+    let recordedLowerA = null;
     const bundled = document.getElementById("bundledHistory")?.textContent.trim();
     if (bundled && bundled !== "null") {
       try {
         const archive = workoutHistory.decodeBackup(bundled, normalizePreview);
         bundledLegacy = archive.legacy;
         bundledTopSets = archive.preview?.topSets ?? {};
+        if (archive.preview?.lowerALogRevision === LOWER_A_LOG_REVISION && archive.preview.sessions[0]?.done) {
+          recordedLowerA = archive.preview.sessions[0];
+        }
       } catch {
         report("The included workout archive could not be read.");
       }
@@ -964,6 +997,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     } catch {
       report("Workout storage could not be opened in this browser.");
     }
+    if (recordedLowerA && !preview.lowerALogRevision) applyRecordedLowerA(recordedLowerA);
+  }
+
+  function applyRecordedLowerA(recorded) {
+    const existing = preview.sessions[0];
+    const merged = structuredClone(recorded);
+    if (existing) {
+      merged.notes = existing.notes;
+      merged.plyo = existing.plyo;
+      if (existing.done) merged.savedAt = existing.savedAt;
+      for (const [id, log] of Object.entries(merged.logs)) {
+        log.notes = existing.logs[id]?.notes || log.notes;
+      }
+    }
+    const next = {
+      ...preview,
+      sessions: { ...preview.sessions, 0: merged },
+      resumeIndex: preview.resumeIndex === 0 ? null : preview.resumeIndex,
+      lowerALogRevision: LOWER_A_LOG_REVISION
+    };
+    if (!store(next)) preview = next;
   }
 
   function store(nextPreview, nextLegacy = importedLegacy) {
@@ -990,18 +1044,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
   }
 
-  function update(index, session, done = false) {
+  function update(index, session, action = "progress") {
+    if (action === "progress" && editing?.index === index) {
+      editing.changed = true;
+      return true;
+    }
+    const existing = preview.sessions[index];
+    const wasDone = Boolean(existing?.done);
+    const nowComplete = action === "complete";
     const updated = structuredClone(session);
-    updated.done = done;
-    updated.savedAt = new Date().toISOString();
-    const next = { ...preview, sessions: { ...preview.sessions, [index]: updated } };
+    updated.done = wasDone || nowComplete;
+    updated.savedAt = wasDone ? existing.savedAt : new Date().toISOString();
+    const resumeIndex = updated.done
+      ? (preview.resumeIndex === index ? null : preview.resumeIndex)
+      : index;
+    const next = { ...preview, sessions: { ...preview.sessions, [index]: updated }, resumeIndex };
     if (!store(next)) {
-      updated.done = false;
-      pendingDraft = { index, session: updated };
+      if (!wasDone) {
+        updated.done = false;
+        pendingDrafts.set(index, updated);
+      }
       return false;
     }
-    pendingDraft = null;
-    report(done ? "Phase complete." : "Draft saved on this device.");
+    pendingDrafts.delete(index);
+    report(wasDone ? "Workout changes saved." : nowComplete ? "Workout complete." : "Progress saved.");
     return true;
   }
 
@@ -1098,7 +1164,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   function logSummary(parent, log, exercise) {
-    const list = node("ol");
+    const list = node("ol", exercise.primary ? "logged-sets named-sets" : "logged-sets");
     log.sets.forEach((set, index) => {
       if (!set.amount) return;
       const item = node("li");
@@ -1281,15 +1347,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function showPhasePicker(index, active) {
     const picker = node("nav", "phase-picker");
-    picker.setAttribute("aria-label", "View a phase in this round");
+    picker.setAttribute("aria-label", "Choose a phase in this round");
     const start = index - (index % PHASES.length);
     for (const offset of WORKOUT_OFFSETS) {
       const phase = PHASES[offset];
       const target = start + offset;
-      const phaseButton = button(phase.name, () => {
-        viewedIndex = target === active ? null : target;
-        render();
-      });
+      const phaseButton = button(phase.name, () => openWorkout(target, true));
       phaseButton.setAttribute("aria-pressed", String(target === index));
       if (target === active) {
         phaseButton.classList.add("current-phase");
@@ -1419,8 +1482,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return card;
   }
 
+  function completedTrainingTable(phase, session) {
+    const card = node("section", "table-card");
+    const table = node("table");
+    const header = node("thead");
+    const headings = node("tr");
+    headings.append(headingCell("th", "Exercise", "col", "lift-name"),
+      headingCell("th", "Logged sets", "col"));
+    header.append(headings);
+    const body = node("tbody");
+    for (const exercise of phase.exercises) {
+      const row = node("tr");
+      const details = node("td");
+      logSummary(details, session.logs[exercise.id], exercise);
+      row.append(headingCell("th", exercise.name, "row"), details);
+      body.append(row);
+    }
+    table.append(node("caption", "", "Logged workout"), header, body);
+    card.append(table);
+    return card;
+  }
+
   function showToday() {
-    const active = cursor();
+    const active = resumeWorkout();
     const index = viewedIndex ?? active;
     if (index >= TOTAL) {
       const ending = node("section", "card stack");
@@ -1430,9 +1514,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return;
     }
     const { phase, round, block } = at(index);
-    const editable = index === active;
-    const stored = pendingDraft?.index === index ? pendingDraft.session : preview.sessions[index];
-    const session = stored ? structuredClone(stored) : blankSession(index);
+    const completed = Boolean(preview.sessions[index]?.done);
+    const editingCompleted = editing?.index === index;
+    const editable = editingCompleted || (!completed && sameRound(index, cursor()));
+    const stored = pendingDrafts.get(index) ?? preview.sessions[index];
+    const session = editingCompleted ? editing.session : stored ? structuredClone(stored) : blankSession(index);
     if (editable && isRowing(phase.type) && !session.row) session.row = defaultRow(index);
     const content = node("div", "stack");
     const title = node("div");
@@ -1448,12 +1534,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const next = button("Next round ›", () => { viewedIndex = index + PHASES.length; render(); });
     next.disabled = index + PHASES.length >= TOTAL;
     navigation.append(previous, next);
-    if (!editable) navigation.append(button("Back to Today", () => { viewedIndex = null; render(); }, "link"));
+    if (viewedIndex !== null && index !== active) {
+      navigation.append(button("Back to Today", () => { viewedIndex = null; render(); }, "link"));
+    }
     content.append(navigation, showPhasePicker(index, active));
-    if (!editable) content.append(node("p", "notice", session.done ? "Completed phase" : "Phase preview. Today is marked in blue."));
+    if (completed) {
+      const controls = node("div", "row");
+      controls.append(node("span", "muted", editingCompleted ? "Editing completed workout" : "Workout complete"));
+      if (!editingCompleted) controls.append(button("Edit workout", () => beginEdit(index)));
+      content.append(controls);
+    } else if (!editable) {
+      content.append(node("p", "notice", "Future round preview."));
+    }
 
     if (phase.type === "lift") {
-      content.append(warmupTable(index, phase, session, editable), trainingTable(index, phase, session, editable));
+      if (completed && !editingCompleted) {
+        content.append(completedTrainingTable(phase, session), warmupTable(index, phase, session, false));
+      } else {
+        content.append(warmupTable(index, phase, session, editable), trainingTable(index, phase, session, editable));
+      }
     }
     if (isRowing(phase.type)) {
       content.append(rowingSession(index, session, editable));
@@ -1465,24 +1564,63 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         update(index, session);
       }));
       const footer = node("div", "row sticky");
-      footer.append(button("Save & complete", () => {
-        try {
-          validateComplete(session);
-        } catch {
-          report("Log at least one complete work set. Fill in reps or distance for started sets and weight and reps or distance for each drop.");
-          return;
-        }
-        if (update(index, session, true)) {
-          viewedIndex = null;
+      const feedback = node("p", "muted save-feedback");
+      feedback.id = "workoutSaveStatus";
+      footer.append(feedback);
+      if (editingCompleted) {
+        footer.append(button("Cancel editing", () => {
+          if (editing.changed && !window.confirm("Discard these unsaved changes?")) return;
+          editing = null;
           render();
-          window.scrollTo(0, 0);
-        }
-      }, "primary"));
+        }), button("Save changes", () => {
+          if (logReady(session) && update(index, session, "edit")) {
+            editing = null;
+            render();
+          }
+        }, "primary"));
+      } else {
+        footer.append(button("Save progress", () => update(index, session)), button("Finish workout", () => {
+          if (!logReady(session) || !window.confirm("Mark this workout complete? You can edit it later.")) return;
+          if (update(index, session, "complete")) {
+            viewedIndex = null;
+            render();
+            window.scrollTo(0, 0);
+          }
+        }, "primary"));
+      }
       content.append(notes, footer);
     } else if (session.notes) {
       content.append(node("p", "card notes", session.notes));
     }
     view.append(content);
+  }
+
+  function openWorkout(index, choose = false) {
+    if (choose && sameRound(index, cursor()) && !preview.sessions[index]?.done &&
+        preview.resumeIndex !== index && store({ ...preview, resumeIndex: index })) {
+      viewedIndex = null;
+    } else {
+      viewedIndex = index === resumeWorkout() ? null : index;
+    }
+    render();
+  }
+
+  function beginEdit(index) {
+    if (!preview.sessions[index]?.done) return;
+    if (editing?.changed && !window.confirm("Discard unsaved changes to the other workout?")) return;
+    editing = { index, session: structuredClone(preview.sessions[index]), changed: false };
+    viewedIndex = index;
+    render();
+  }
+
+  function logReady(session) {
+    try {
+      validateComplete(session);
+      return true;
+    } catch {
+      report("Log at least one work set and finish entering any started sets or drops.");
+      return false;
+    }
   }
 
   function lastRow(index, format) {
@@ -1505,7 +1643,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function rowingSession(index, session, editable) {
     const card = node("section", "card stack");
-    if (session.done && !session.row) {
+    if (!editable && session.done && !session.row) {
       card.append(node("h2", "", "Completed row"), node("p", "muted", "This session was logged before interval tracking was added."));
       return card;
     }
@@ -1639,29 +1777,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const content = node("div", "stack");
     content.append(node("h1", "", "History"));
     const topSets = topSetsTable();
-    if (topSets) content.append(topSets);
     const backup = node("section", "card stack");
     backup.append(node("h2", "", "Workout backup"));
     const actions = node("div", "row");
     actions.append(button("Export JSON", exportBackup), button("Restore JSON", () => backupFile.click()));
     backup.append(actions);
-    content.append(backup);
-    content.append(soccerLog());
     const newHistory = node("section", "card stack");
     newHistory.append(node("h2", "", "Bulk workouts"));
     const completed = Object.keys(preview.sessions).map(Number)
       .filter(index => preview.sessions[index].done && at(index).phase.type !== "rest");
     if (!completed.length) newHistory.append(node("p", "muted", "Complete a phase to see it here."));
-    for (const index of completed.sort((first, second) => second - first)) {
+    const byCompletion = (first, second) =>
+      preview.sessions[second].savedAt.localeCompare(preview.sessions[first].savedAt) || second - first;
+    for (const index of completed.sort(byCompletion)) {
       const { phase, round, block } = at(index);
       newHistory.append(button(block + " · Round " + round + " · " + phase.name, () => {
         selectedTab = "Today";
-        viewedIndex = index;
-        render();
+        openWorkout(index);
         window.scrollTo(0, 0);
       }));
     }
     content.append(newHistory);
+    if (topSets) content.append(topSets);
+    content.append(backup, soccerLog());
     const old = node("section", "card");
     const history = legacyHistory();
     old.append(node("h2", "", "Macrocycle 1 archive"), node("p", "muted", history.length + " saved phases found"));
@@ -1714,7 +1852,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     content.append(node("h1", "", "Program"));
     const blockCard = node("section", "card stack");
     blockCard.append(node("h2", "", "Eight rounds per block"),
-      node("p", "muted", "Each round has six workout phases. Strength starts after Cardio B in muscle-building round 8. Rest on your own schedule."));
+      node("p", "muted", "Complete the six phases in any order. Strength starts after all six are done in muscle-building round 8."));
     const active = Math.min(cursor(), LAST_WORKOUT);
     const activeBlock = Math.floor(active / BLOCK_LENGTH);
     const blockIndex = programBlock ?? activeBlock;
@@ -1735,8 +1873,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const title = phase.name + (phase.detail ? " · " + phase.detail : "");
       item.append(button(title, () => {
         selectedTab = "Today";
-        viewedIndex = start + offset;
-        render();
+        openWorkout(start + offset, true);
         window.scrollTo(0, 0);
       }, "link"));
       if (phase.exercises) item.append(node("p", "muted", phase.exercises.map(exercise => exercise.name).join(" · ")));
@@ -1750,8 +1887,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   async function exportBackup() {
     let file;
     try {
-      const source = { ...preview, topSets: historyTopSets() };
-      if (pendingDraft) source.sessions = { ...preview.sessions, [pendingDraft.index]: pendingDraft.session };
+      const sessions = { ...preview.sessions, ...Object.fromEntries(pendingDrafts) };
+      const source = { ...preview, sessions, topSets: historyTopSets() };
       const json = workoutHistory.encodeBackup({ preview: source, legacy: legacyHistory() }, normalizePreview);
       file = new File([json], "workout-log-backup.json", { type: "application/json" });
     } catch {
@@ -1786,8 +1923,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       check(file.size <= 4 * workoutHistory.MAX_BACKUP_CHARS);
       const data = workoutHistory.decodeBackup(await file.text(), normalizePreview);
       if (!window.confirm("Restore this backup? Existing logs take priority when a phase already has data.")) return;
-      const sessions = { ...preview.sessions };
-      if (pendingDraft) sessions[pendingDraft.index] = pendingDraft.session;
+      const sessions = { ...preview.sessions, ...Object.fromEntries(pendingDrafts) };
+      const hadLowerA = Object.hasOwn(sessions, 0);
       let added = 0;
       for (const [index, session] of Object.entries(data.preview?.sessions ?? {})) {
         if (Object.hasOwn(sessions, index)) continue;
@@ -1809,8 +1946,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         added++;
       }
       const topSets = { ...data.preview?.topSets, ...historyTopSets() };
-      if (!store({ sessions, soccer, topSets }, [...legacy.values()])) return;
-      pendingDraft = null;
+      const restoredRevision = !hadLowerA && Object.hasOwn(sessions, 0) ? (data.preview?.lowerALogRevision ?? 0) : 0;
+      const lowerALogRevision = Math.max(preview.lowerALogRevision, restoredRevision);
+      const resumeIndex = preview.resumeIndex ?? data.preview?.resumeIndex ?? null;
+      if (!store({ sessions, soccer, topSets, resumeIndex, lowerALogRevision }, [...legacy.values()])) return;
+      pendingDrafts.clear();
       report(added + " phases and " + soccerAdded + " soccer sessions restored. Existing logs were kept.");
       render();
     } catch {
@@ -1843,3 +1983,4 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </script>
 </body>
 </html>
+
